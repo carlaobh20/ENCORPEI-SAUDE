@@ -56,3 +56,36 @@ test('personalização do personal não oferece permissão de cardiologia', () =
   assert.doesNotMatch(app.innerHTML, /value="cardiaco"/);
   assert.doesNotMatch(app.innerHTML, /value="medicamentos"/);
 });
+
+test('edição é limitada a registros manuais e preserva a origem dos dispositivos', () => {
+  const { views, app } = loadViews();
+  Object.assign(views.state, {
+    user: { id: 'p' }, profile: { display_name: 'Paciente' }, mode: 'patient', selectedLink: '',
+    names: {}, orientations: [], links: [], editingEntry: 'm',
+    entries: [
+      { id: 'm', category: 'peso', label: 'Peso "atual"', value: '80 kg', source: 'manual', recorded_at: '2026-12-08T12:00:00Z' },
+      { id: 'w', category: 'cardiaco', label: 'Relógio', value: '70 bpm', source: 'wearable', recorded_at: '2026-12-08T12:00:00Z' }
+    ]
+  });
+  views.patientPage();
+  assert.match(app.innerHTML, /Editar registro/);
+  assert.match(app.innerHTML, /value="Peso &quot;atual&quot;"/);
+  assert.match(app.innerHTML, /data-action="edit-entry" data-id="m"/);
+  assert.doesNotMatch(app.innerHTML, /data-action="edit-entry" data-id="w"/);
+  assert.match(app.innerHTML, /data-action="delete-entry" data-id="w"/);
+  assert.match(app.innerHTML, /Alterar a categoria pode mudar quais profissionais veem/);
+});
+
+test('edição de modelo explica que convites anteriores e vínculos são preservados', () => {
+  const { views, app } = loadViews();
+  Object.assign(views.state, {
+    user: { id: 'pro' }, profile: { display_name: 'Profissional' }, mode: 'professional',
+    professional: { specialty: 'personal' }, selectedPatient: '', links: [], entries: [], names: {},
+    editingTemplate: 't', templates: [{ id: 't', name: 'Treino "leve"', modules: ['treino'], requested_scopes: ['treino'] }]
+  });
+  views.professionalPage();
+  assert.match(app.innerHTML, /value="Treino &quot;leve&quot;"/);
+  assert.match(app.innerHTML, /Convites já criados e vínculos existentes mantêm suas escolhas anteriores/);
+  assert.match(app.innerHTML, /data-action="delete-template" data-id="t"/);
+  assert.doesNotMatch(app.innerHTML, /value="cardiaco"/);
+});

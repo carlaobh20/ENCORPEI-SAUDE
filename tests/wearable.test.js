@@ -18,7 +18,8 @@ test('sem Bluetooth não inventa conexão nem leituras', async () => {
   const result = await api.conectarH59({ onSample: () => samples++ });
   assert.equal(result.ok, false);
   assert.equal(samples, 0);
-  assert.match(result.reason, /não permite Web Bluetooth/);
+  assert.match(result.reason, /não oferece Web Bluetooth/);
+  assert.match(result.reason, /integração com o app Saúde ainda não está disponível/);
 });
 
 test('decodifica frequência GATT recebida e desconecta o dispositivo', async () => {

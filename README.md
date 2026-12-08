@@ -10,9 +10,9 @@ Plataforma em construção para acompanhamento da pessoa e conexão com profissi
 - Cadastro e autenticação por Supabase Auth; recuperação de acesso e configuração de nome.
 - Solicitação de acesso profissional sujeita à verificação por responsável. O usuário não pode aprovar a própria solicitação.
 - Segundo fator TOTP na área profissional; no banco, o acesso profissional exige autenticação com nível `aal2` e registro ativo.
-- Modelo configurável por profissional: áreas exibidas ao paciente e categorias solicitadas. O modelo é individualizado por vínculo e o paciente pode visualizar os próprios dados completos.
+- Modelos por profissional, com criação, edição e exclusão: áreas exibidas ao paciente e categorias solicitadas. Edições valem para novos convites; convites já criados e vínculos existentes não são alterados automaticamente. O modelo é individualizado por vínculo e o paciente pode visualizar os próprios dados completos.
 - Convite com código aleatório, validade de sete dias e uso único; o paciente escolhe quais categorias solicitadas quer compartilhar. É possível reduzir permissões, encerrar o vínculo e aceitar um novo convite para revisar as escolhas.
-- Registros pessoais simples, visões autorizadas ao profissional e orientações registradas pelo profissional. Não há alertas clínicos automáticos ou promessa de monitoramento contínuo.
+- Registros pessoais simples, com edição de informações manuais e exclusão pelo próprio paciente; visões autorizadas ao profissional e orientações registradas pelo profissional. Leituras de dispositivo não são editáveis, preservando a indicação da fonte. Não há alertas clínicos automáticos ou promessa de monitoramento contínuo.
 - Conexão experimental Web Bluetooth para frequência cardíaca em dispositivos e navegadores compatíveis, além de importação de CSV com prévia, limite de tamanho e deduplicação. Datas de CSV sem fuso usam o horário local do dispositivo que faz a importação. Sem finalidade diagnóstica, sem sincronização em segundo plano e ainda sem validação em aparelhos físicos.
 
 O código tenta conectar as telas ao Supabase informado. A jornada completa ainda precisa ser testada no ambiente publicado com contas de teste reais do Auth, confirmação de e-mail, aprovação profissional e TOTP. Não há integração implementada com Apple HealthKit, Android Health Connect, fornecedores de wearables, IA, prontuários externos ou telemedicina.
@@ -36,7 +36,7 @@ node --check plataforma/platform.js
 node --test tests/*.test.js
 ```
 
-`tests/db_security.sql` contém testes transacionais com identidades fictícias. Deve ser executado em uma transação que termine em `ROLLBACK`, em um projeto de teste com a estrutura já aplicada. Ele cobre bloqueio sem MFA, separação entre pacientes, restrição de categorias por profissão, aceite único, renovação e revogação de compartilhamento. Não constitui pentest nem substitui revisão independente.
+`tests/db_security.sql` contém testes transacionais com identidades fictícias. Deve ser executado em uma transação que termine em `ROLLBACK`, em um projeto de teste com a estrutura já aplicada. Ele cobre bloqueio sem MFA, separação entre pacientes inclusive para edição e exclusão, restrição de categorias por profissão, aceite único, renovação e revogação de compartilhamento. Os testes JavaScript também verificam a limpeza da sessão e a proteção contra respostas atrasadas entre contas. Não constituem pentest nem substituem revisão independente.
 
 ## Bloqueios antes de pacientes reais
 

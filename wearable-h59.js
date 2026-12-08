@@ -113,7 +113,7 @@
     if (!navigator.bluetooth) {
       var ua = navigator.userAgent || "";
       if (/iPhone|iPad|iPod/i.test(ua)) {
-        return "O iPhone não permite Web Bluetooth pelo navegador. Use a opção Importar CSV ao lado ou o app nativo (HealthKit).";
+        return "O navegador do iPhone não oferece Web Bluetooth. A integração com o app Saúde ainda não está disponível; por enquanto é possível importar CSV.";
       }
       return "Este navegador não oferece Web Bluetooth. Use Chrome ou Edge no Android/computador, ou importe o CSV da pulseira.";
     }

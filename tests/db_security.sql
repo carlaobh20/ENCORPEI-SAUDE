@@ -1,5 +1,5 @@
--- Executar APENAS dentro da mesma transação que cria a estrutura de teste,
--- terminando em ROLLBACK. Os usuários e dados abaixo são totalmente fictícios.
+-- Executar APENAS em projeto de testes dentro de uma transação terminada em
+-- ROLLBACK. Os usuários e dados abaixo são totalmente fictícios.
 insert into auth.users(id) values
  ('00000000-0000-4000-8000-000000000001'),
  ('00000000-0000-4000-8000-000000000002'),
@@ -32,9 +32,15 @@ do $$ declare blocked boolean := false; begin
 end $$;
 
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2","is_anonymous":false}',true);
-do $$ declare blocked boolean := false; begin
+do $$ declare blocked boolean := false; affected integer; begin
   begin update public.es_professionals set verification_status = 'active' where user_id = auth.uid(); exception when others then blocked := true; end;
   if not blocked then raise exception 'FAIL: user can update verification status'; end if;
+  update public.es_templates set name = 'Indevido' where id = '10000000-0000-4000-8000-000000000001';
+  get diagnostics affected = row_count;
+  if affected <> 0 then raise exception 'FAIL: professional modified another professional template'; end if;
+  delete from public.es_templates where id = '10000000-0000-4000-8000-000000000001';
+  get diagnostics affected = row_count;
+  if affected <> 0 then raise exception 'FAIL: professional deleted another professional template'; end if;
   blocked := false;
   begin
     insert into public.es_templates(professional_id,name,modules,requested_scopes)
@@ -61,6 +67,24 @@ do $$ declare v_link uuid; blocked boolean := false; begin
   blocked := false;
   begin perform public.es_accept_invite(current_setting('test.invite'),array['peso']); exception when others then blocked := true; end;
   if not blocked then raise exception 'FAIL: invite accepted twice'; end if;
+end $$;
+-- UPDATE/DELETE de outro paciente devem afetar zero linhas; políticas RLS
+-- podem bloquear silenciosamente sem lançar uma exceção.
+do $$ declare affected integer; begin
+  update public.es_entries set value = 'alterado' where patient_id = '00000000-0000-4000-8000-000000000004';
+  get diagnostics affected = row_count;
+  if affected <> 0 then raise exception 'FAIL: patient updated another patient record'; end if;
+  delete from public.es_entries where patient_id = '00000000-0000-4000-8000-000000000004';
+  get diagnostics affected = row_count;
+  if affected <> 0 then raise exception 'FAIL: patient deleted another patient record'; end if;
+  insert into public.es_entries(id,patient_id,category,label,value) values
+    ('20000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001','peso','Temporário','1');
+  update public.es_entries set value = '2' where id = '20000000-0000-4000-8000-000000000001';
+  get diagnostics affected = row_count;
+  if affected <> 1 then raise exception 'FAIL: patient could not edit own record'; end if;
+  delete from public.es_entries where id = '20000000-0000-4000-8000-000000000001';
+  get diagnostics affected = row_count;
+  if affected <> 1 then raise exception 'FAIL: patient could not delete own record'; end if;
 end $$;
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-000000000002","role":"authenticated","aal":"aal2","is_anonymous":false}',true);
 do $$ declare blocked boolean := false; begin
