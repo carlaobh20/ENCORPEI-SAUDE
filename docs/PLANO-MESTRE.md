@@ -1,5 +1,11 @@
 # Plano Mestre — Encorpei Saúde v2
 
+> **Documento histórico de visão e demonstração.** Algumas integrações,
+> capacidades clínicas, custos, preços, prazos e alegações regulatórias abaixo
+> são hipóteses ou simulações e não estão comprovados no produto. Para o estado
+> real da implementação e os bloqueios atuais, consulte [PLANO-EXECUTOR.md](PLANO-EXECUTOR.md)
+> e o README. Não utilizar os dados de demonstração para atendimento.
+
 **Ecossistema B2B2C de Acompanhamento Contínuo de Saúde, Performance e Longevidade**  
 *App do Paciente (PF) + Painel Saúde Multidisciplinar (Profissionais e Clínicas) + Hardware Pulseira H59 + IA Assistiva*
 
@@ -323,3 +329,4 @@ Quando subirmos o banco real em produção, devemos importar diretamente do repo
 - **Fragmentação em 23 telas do paciente e 13 do médico:** mantemos nosso cockpit de tela única (8 módulos do paciente e 6 do médico) para evitar abandono por fadiga de navegação.
 - **Resíduos legados de obstetrícia ("Encorpei Mamãe"):** ícones, textos de pré-natal e emojis removidos da origem.
 - **Escores clínicos não homologados (ex.: HAS-BLED com campos fixos) e gamificação infantil:** substituídos por índices transparentes e conquistas/métricas adultas baseadas em dados reais.
+

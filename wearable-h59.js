@@ -29,6 +29,14 @@
 
   var activeConnection = null;
 
+  function desconectarH59() {
+    var current = activeConnection;
+    activeConnection = null;
+    if (current && current.device && current.device.gatt && current.device.gatt.connected) {
+      try { current.device.gatt.disconnect(); } catch (err) { /* already disconnected */ }
+    }
+  }
+
   function pacoteColmi(cmd, args) {
     var p = new Uint8Array(16);
     p[0] = cmd & 0xff;
@@ -336,6 +344,8 @@
     motivoIndisponivel: motivoIndisponivel,
     classificarFalhaBluetooth: classificarFalhaBluetooth,
     conectarH59: conectarH59,
+    desconectarH59: desconectarH59,
     parseWearableCsv: parseWearableCsv
   };
 })();
+
