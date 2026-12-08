@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encorpei Saúde · Prévia de Identidade (Midnight Navy + Azul Gelo + Ouro Champagne)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #0B121B;
+      --bg-mid: #0F1926;
+      --surface: #111C29;
+      --surface-2: #152130;
+      --surface-subtle: #182536;
+      --input-bg: #162230;
+      --topbar-bg: rgba(11, 18, 27, 0.88);
+      --border: rgba(167, 199, 220, 0.16);
+      --border-strong: rgba(167, 199, 220, 0.28);
+      --border-gold: rgba(232, 202, 132, 0.45);
+      --text-primary: #F5F8FC;
+      --text-secondary: #AFC0D1;
+      --text-muted: #7F95AA;
+      --ice: #A7C7DC;
+      --ice-soft: rgba(167, 199, 220, 0.13);
+      --gold: #E6C478;
+      --gold-light: #F7E5B4;
+      --gold-grad: linear-gradient(90deg, #F3DC9F 0%, #DFBC71 52%, #CCA14D 100%);
+      --gold-grad-hover: linear-gradient(90deg, #FAF0CF 0%, #E9CA82 52%, #D7AF5D 100%);
+      --gold-text: #0B121B;
+      --ok: #3AD195;
+      --ok-soft: rgba(58, 209, 149, 0.15);
+      --warn: #E8B14C;
+      --warn-soft: rgba(232, 177, 76, 0.16);
+      --alert: #F06C6C;
+      --alert-soft: rgba(240, 108, 108, 0.16);
+      --shadow-card: 0 18px 44px -10px rgba(3, 8, 15, 0.72), 0 4px 20px -4px rgba(230, 196, 120, 0.10), inset 0 1px 0 rgba(247, 229, 180, 0.16);
+      --shadow-hover: 0 22px 52px -10px rgba(3, 8, 15, 0.80), 0 8px 28px -4px rgba(230, 196, 120, 0.20), inset 0 1px 0 rgba(247, 229, 180, 0.26);
+      --contour-stroke: rgba(167, 199, 220, 0.065);
+      --grid-stroke: rgba(167, 199, 220, 0.032);
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-deep: #F4F7FA;
+      --bg-mid: #EDF2F7;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --surface-subtle: #EFF4F9;
+      --input-bg: #FFFFFF;
+      --topbar-bg: rgba(255, 255, 255, 0.90);
+      --border: rgba(45, 78, 107, 0.14);
+      --border-strong: rgba(45, 78, 107, 0.24);
+      --border-gold: rgba(196, 154, 72, 0.48);
+      --text-primary: #0E1824;
+      --text-secondary: #3E5266;
+      --text-muted: #63788D;
+      --ice: #35688D;
+      --ice-soft: rgba(53, 104, 141, 0.11);
+      --gold: #B88D38;
+      --gold-light: #E4C37A;
+      --gold-grad: linear-gradient(90deg, #F6E5B6 0%, #E2C075 52%, #CCA14D 100%);
+      --gold-grad-hover: linear-gradient(90deg, #FCF0CE 0%, #ECCC85 52%, #D7AE5B 100%);
+      --gold-text: #111822;
+      --ok: #0D7E5F;
+      --ok-soft: #E4F5EE;
+      --warn: #AE620E;
+      --warn-soft: #FDF2E2;
+      --alert: #C13535;
+      --alert-soft: #FCEAEA;
+      --shadow-card: 0 12px 32px -8px rgba(14, 30, 48, 0.10), 0 4px 16px -4px rgba(196, 154, 72, 0.16), inset 0 1px 0 #FFFFFF;
+      --shadow-hover: 0 18px 40px -8px rgba(14, 30, 48, 0.14), 0 8px 24px -4px rgba(196, 154, 72, 0.24), inset 0 1px 0 #FFFFFF;
+      --contour-stroke: rgba(53, 104, 141, 0.08);
+      --grid-stroke: rgba(53, 104, 141, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Architectural Midnight Navy Wave Backdrop (exact DNA from Encorpei Escritorios) */
+    .bg-architecture {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 75% 48% at 50% -8%, rgba(230, 196, 120, 0.10), transparent 68%),
+        radial-gradient(ellipse 65% 55% at 85% 95%, rgba(167, 199, 220, 0.08), transparent 70%),
+        linear-gradient(var(--grid-stroke) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-stroke) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+    .bg-contours {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* Sticky Preview Topbar */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-bar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wordmark-inline {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .wordmark-inline .ice { color: var(--ice); }
+    .palette-chips {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .dot-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.28); }
+    .bar-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .bar-link {
+      color: var(--ice);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: opacity 150ms var(--ease);
+    }
+    .bar-link:hover { opacity: 0.78; }
+    .theme-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      cursor: pointer;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+    .theme-icon-btn:hover { border-color: var(--border-gold); background-color: var(--ice-soft); transform: translateY(-1px); }
+    .theme-icon-btn svg { width: 17px; height: 17px; display: block; }
+
+    /* Sections */
+    .sec { padding-top: 34px; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ice);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 4px 0 0;
+      color: var(--text-primary);
+    }
+    .sec-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 4px 0 0;
+      max-width: 72ch;
+    }
+
+    /* Card with luminous gold top rim (exact signature from Encorpei Escritorios) */
+    .enc-card {
+      position: relative;
+      background: linear-gradient(168deg, var(--surface) 0%, var(--bg-mid) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 180ms var(--ease), box-shadow 200ms var(--ease), transform 180ms var(--ease);
+    }
+    .enc-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), var(--gold), transparent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    [data-theme="light"] .enc-card {
+      background: linear-gradient(168deg, #FFFFFF 0%, #FAFBFD 100%);
+    }
+
+    /* Logo Options Grid + Filter Pills + 4-Size Application Strip */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .logo-filter-bar {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .logo-card {
+      cursor: pointer;
+      padding: 16px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .logo-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .logo-card.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1.5px var(--gold), var(--shadow-hover);
+    }
+    .logo-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .logo-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(230, 196, 120, 0.14);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .logo-tag { color: var(--ice); font-weight: 600; font-size: 11px; }
+    .logo-tag.is-3d { color: var(--gold-light); }
+    .logo-stage {
+      padding: 6px 0 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+    }
+    .logo-mark-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .emblem-3d-img {
+      display: block;
+      object-fit: cover;
+      border-radius: 50%;
+      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+      mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+      mix-blend-mode: lighten;
+      pointer-events: none;
+      user-select: none;
+    }
+    .emblem-3d-medallion {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0B121B;
+      border: 1px solid rgba(230, 196, 120, 0.45);
+      border-radius: 24%;
+      overflow: hidden;
+      box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
+    }
+    .emblem-3d-medallion .emblem-3d-img {
+      border-radius: 0;
+      -webkit-mask-image: none;
+      mask-image: none;
+      mix-blend-mode: normal;
+      transform: scale(1.06);
+    }
+    [data-theme="light"] .logo-mark-box.is-3d-box {
+      background-color: #0B121B;
+      border: 1px solid rgba(196, 154, 72, 0.52);
+      border-radius: 24%;
+      padding: 4px;
+      box-shadow: 0 8px 20px -6px rgba(14, 24, 36, 0.28);
+    }
+    [data-theme="light"] .logo-mark-box.is-3d-box .emblem-3d-img {
+      border-radius: 18%;
+      -webkit-mask-image: none;
+      mask-image: none;
+      mix-blend-mode: normal;
+    }
+
+    /* 4-Application Live Test Strip */
+    .apps-strip {
+      margin-top: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .apps-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .apps-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .app-use-box {
+      padding: 14px;
+      border-radius: 14px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 118px;
+      text-align: center;
+    }
+    .app-use-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .favicon-tab-mock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px 10px 4px 4px;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .logo-wordmark-stack {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .logo-wordmark-stack .ice { color: var(--ice); }
+    .logo-subline {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .logo-name { font-weight: 700; font-size: 13.5px; color: var(--text-primary); }
+    .logo-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+    .logo-pick-pill {
+      margin-top: auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ice);
+    }
+    .logo-card.is-active .logo-pick-pill { color: var(--gold); }
+
+    /* Section 2: Faithful Login Showcase (exact twin of Encorpei Escritorios) */
+    .login-showcase-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .login-stage {
+      padding: 36px 24px 30px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(230, 196, 120, 0.11), transparent 62%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .login-brand-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .login-brand-hero .big-wm {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.05;
+    }
+    .login-brand-hero .big-wm .ice { color: var(--ice); }
+    .login-brand-hero .big-sub {
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 410px;
+      padding: 28px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .login-box-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 0;
+      color: var(--text-primary);
+    }
+    .login-box-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin: -6px 0 4px;
+    }
+    .field-lbl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .ice-link {
+      color: var(--ice);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .ice-link:hover { text-decoration: underline; }
+    .enc-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--input-bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+    .enc-input:focus {
+      border-color: var(--ice);
+      box-shadow: 0 0 0 3px var(--ice-soft);
+    }
+    .btn-gold {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--gold-grad);
+      color: var(--gold-text);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px -4px rgba(230, 196, 120, 0.34), inset 0 1px 0 rgba(255, 252, 240, 0.65);
+      transition: background 160ms var(--ease), transform 150ms var(--ease), box-shadow 160ms var(--ease);
+    }
+    .btn-gold:hover {
+      background: var(--gold-grad-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -4px rgba(230, 196, 120, 0.46), inset 0 1px 0 rgba(255, 252, 240, 0.8);
+    }
+    .btn-gold-sm {
+      height: auto;
+      width: auto;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+    .login-bottom-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .login-foot-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .login-role-pills {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 11px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .pill-btn.is-active {
+      background: var(--gold-grad);
+      color: var(--gold-text);
+      font-weight: 700;
+    }
+
+    /* Palette Rationale Card */
+    .spec-card { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .swatch-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .swatch-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Section 3: App Screens Re-Skinned Preview */
+    .app-preview-shell {
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-deep);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .mock-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .mock-body {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 16px;
+      align-items: start;
+    }
+    .mock-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .mock-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .mock-card { padding: 14px 16px; }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .kpi-val { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 3px; }
+    .kpi-ice { color: var(--ice); }
+    .kpi-gold { color: var(--gold); }
+    .kpi-ok { color: var(--ok); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-ice { background-color: var(--ice-soft); color: var(--ice); }
+    .badge-ok { background-color: var(--ok-soft); color: var(--ok); }
+    .badge-warn { background-color: var(--warn-soft); color: var(--warn); }
+    .badge-alert { background-color: var(--alert-soft); color: var(--alert); }
+    .prog-track { width: 100%; height: 6px; border-radius: 999px; background-color: rgba(167, 199, 220, 0.14); overflow: hidden; margin-top: 7px; }
+    .prog-fill { height: 100%; border-radius: 999px; background: var(--gold-grad); }
+    .prog-fill-ice { background: linear-gradient(90deg, #7DA8C8 0%, #B8D6EA 100%); }
+    .prog-fill-ok { background: var(--ok); }
+
+    .mock-week-7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .mock-day {
+      padding: 9px 8px;
+      border-radius: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mock-day.is-sel {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(230, 196, 120, 0.14), rgba(167, 199, 220, 0.06));
+      box-shadow: 0 8px 20px -6px rgba(230, 196, 120, 0.25);
+    }
+    .mock-day.is-rest { border-style: dashed; opacity: 0.72; }
+
+    /* Mini Phone Companion */
+    .mini-phone {
+      border-radius: 30px;
+      border: 6px solid #1C2938;
+      background-color: var(--bg-deep);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    [data-theme="light"] .mini-phone { border-color: #C7D4E0; }
+    .mini-phone-top {
+      padding: 10px 14px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mini-phone-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mini-app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: radial-gradient(circle at 25% 15%, rgba(230, 196, 120, 0.22), transparent 60%), linear-gradient(150deg, #162333 0%, #0A111A 100%);
+      border: 1px solid var(--border-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.6), 0 4px 14px -4px rgba(230, 196, 120, 0.25);
+    }
+
+    .ecg-box {
+      width: 100%;
+      height: 78px;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: #091019;
+    }
+    [data-theme="light"] .ecg-box { background-color: #F6F9FC; }
+
+    @media (max-width: 1060px) {
+      .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .apps-strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .login-showcase-wrap { grid-template-columns: 1fr; }
+      .mock-body { grid-template-columns: 1fr; }
+      .mock-week-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .logo-grid, .apps-strip-grid { grid-template-columns: 1fr; }
+      .mock-grid-3, .mock-grid-2, .swatch-grid { grid-template-columns: 1fr; }
+      .mock-week-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-architecture" aria-hidden="true"></div>
+  <svg class="bg-contours" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 160 C 260 95, 540 230, 920 145 C 1180 85, 1340 135, 1480 110" fill="none" stroke="var(--contour-stroke)" stroke-width="1.4"/>
+    <path d="M-40 310 C 310 250, 620 385, 980 285 C 1220 220, 1360 270, 1480 245" fill="none" stroke="var(--contour-stroke)" stroke-width="1.2"/>
+    <path d="M-40 520 C 240 465, 580 585, 960 495 C 1200 440, 1350 485, 1480 460" fill="none" stroke="var(--contour-stroke)" stroke-width="1.2"/>
+    <path d="M-40 740 C 300 680, 660 800, 1020 715 C 1240 665, 1370 710, 1480 690" fill="none" stroke="var(--contour-stroke)" stroke-width="1.4"/>
+  </svg>
+
+  <!-- Sticky Control Topbar -->
+  <header class="preview-bar">
+    <div class="preview-bar-inner">
+      <div class="bar-brand">
+        <div id="topbar-logo-slot"></div>
+        <div class="wordmark-inline">Encorpei <span class="ice">Saúde</span></div>
+        <span class="palette-chips">
+          <span class="dot-swatch" style="background:#0B121B;"></span>
+          <span class="dot-swatch" style="background:#A7C7DC;"></span>
+          <span class="dot-swatch" style="background:#E6C478;"></span>
+          <span>Prévia Família Encorpei</span>
+        </span>
+      </div>
+      <nav class="bar-nav">
+        <a class="bar-link" href="#sec-logos">1. Logos (#09–#24)</a>
+        <a class="bar-link" href="#sec-login">2. Tela de Login</a>
+        <a class="bar-link" href="#sec-app">3. Telas do App</a>
+        <button type="button" class="theme-icon-btn" id="theme-toggle-btn" title="Alternar tema Escuro / Claro" aria-label="Alternar tema"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- SECTION 1: 16 NEW LOGO OPTIONS (#09-#24) + LEGACY (#01-#08) -->
+    <section class="sec" id="sec-logos">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Passo 1 · 16 Novas Propostas de Emblema (Acabamento 3D Studio + Vetor Esculpido)</div>
+          <h1 class="sec-title">Escolha o Novo Símbolo do Encorpei Saúde</h1>
+          <p class="sec-sub">Paleta <strong>Midnight Navy + Azul Gelo + Ouro Champagne</strong> aprovada. Clique em qualquer opção abaixo para testar o emblema ao vivo em <strong>4 tamanhos</strong>, na <strong>Tela de Login</strong>, no <strong>App do Paciente</strong> e no <strong>Ícone do Celular</strong>.</p>
+        </div>
+        <span class="badge badge-ice" id="active-logo-badge">Ativa: #09 · Coroa Vital 360°</span>
+      </div>
+
+      <div class="filter-row">
+        <div class="logo-filter-bar" role="tablist" aria-label="Filtrar coleções de logo">
+          <button type="button" class="pill-btn is-active" data-logo-filter="new">Todas as 16 Novas (#09–#24)</button>
+          <button type="button" class="pill-btn" data-logo-filter="studio3d">3D Metálico Studio (#09–#16)</button>
+          <button type="button" class="pill-btn" data-logo-filter="sculpted">Vetor Esculpido SVG (#17–#24)</button>
+          <button type="button" class="pill-btn" data-logo-filter="legacy">Anteriores (#01–#08)</button>
+        </div>
+        <span style="font-size:12.5px;color:var(--text-muted);" id="logo-count-label">Exibindo 16 novas opções</span>
+      </div>
+
+      <div class="logo-grid" id="logo-grid"></div>
+
+      <!-- 4-Size Live Application Test Strip -->
+      <div class="enc-card apps-strip" id="apps-strip">
+        <div class="apps-strip-head">
+          <div>
+            <div class="sec-kicker">Teste em 4 Aplicações Reais</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:1.02rem;margin-top:2px;" id="strip-active-title">#09 · Coroa Vital 360° — Teste de legibilidade do destaque ao favicon</div>
+          </div>
+          <a class="bar-link" href="#sec-login">Ver na Tela de Login &darr;</a>
+        </div>
+        <div class="apps-strip-grid">
+          <div class="app-use-box">
+            <div class="app-use-lbl">Login Hero</div>
+            <div id="strip-hero-logo"></div>
+            <div class="logo-wordmark-stack" style="font-size:1.02rem;">Encorpei <span class="ice">Saúde</span></div>
+            <div class="logo-subline" style="margin-top:-4px;">LONGEVIDADE 360°</div>
+          </div>
+          <div class="app-use-box">
+            <div class="app-use-lbl">Header Horizontal</div>
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:12px;background:var(--bg-deep);border:1px solid var(--border-strong);">
+              <div id="strip-header-logo"></div>
+              <div class="wordmark-inline">Encorpei <span class="ice">Saúde</span></div>
+            </div>
+          </div>
+          <div class="app-use-box">
+            <div class="app-use-lbl">Ícone App iOS / Android</div>
+            <div class="mini-app-icon" id="strip-app-icon" style="width:58px;height:58px;"></div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Encorpei Saúde</div>
+          </div>
+          <div class="app-use-box">
+            <div class="app-use-lbl">Favicon / Aba</div>
+            <div class="favicon-tab-mock">
+              <div id="strip-favicon-logo"></div>
+              <span>Encorpei Saúde · Portal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: EXACT LOGIN PORTAL PREVIEW -->
+    <section class="sec" id="sec-login">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Passo 2 · Identidade do Portal (Espelho do Encorpei Escritórios)</div>
+          <h2 class="sec-title">Tela de Login com o Novo Jogo de Cores</h2>
+          <p class="sec-sub">Mesmo DNA visual do print enviado: fundo Midnight Navy com curvas sutis, card elevado com filete dourado superior, <strong>Encorpei</strong> em branco + <strong>Saúde</strong> em Azul Gelo, links em Azul Gelo e botão Ouro Champagne.</p>
+        </div>
+        <div class="login-role-pills" role="tablist">
+          <button type="button" class="pill-btn is-active" data-login-role="pro">Portal profissional</button>
+          <button type="button" class="pill-btn" data-login-role="patient">Portal do paciente</button>
+        </div>
+      </div>
+
+      <div class="login-showcase-wrap">
+        <div class="login-stage">
+          <div class="login-brand-hero">
+            <div id="login-logo-slot"></div>
+            <div class="big-wm">Encorpei <span class="ice">Saúde</span></div>
+            <div class="big-sub" id="login-brand-sub">ACOMPANHAMENTO CLÍNICO E LONGEVIDADE 360°</div>
+          </div>
+
+          <div class="enc-card login-box">
+            <h3 class="login-box-title" id="login-card-title">Portal profissional</h3>
+            <p class="login-box-sub" id="login-card-sub">Acompanhe pacientes autorizados, revise exames no seu alvo e conduza sua carteira clínica.</p>
+
+            <div>
+              <div class="field-lbl-row"><span id="login-email-lbl">E-mail profissional</span></div>
+              <input class="enc-input" type="email" value="teste@teste.com.br" readonly />
+            </div>
+
+            <div>
+              <div class="field-lbl-row">
+                <span>Senha</span>
+                <span class="ice-link">Esqueci minha senha</span>
+              </div>
+              <input class="enc-input" type="password" value="123456" readonly />
+            </div>
+
+            <button type="button" class="btn-gold">Entrar no portal &rarr;</button>
+
+            <div class="login-bottom-links">
+              <span class="ice-link" id="login-aux-1">Credenciar clínica</span>
+              <span style="color:var(--text-muted);">&middot;</span>
+              <span class="ice-link">Ver demonstração</span>
+            </div>
+          </div>
+
+          <div class="login-foot-note">
+            <span>Acesso protegido por LGPD Art. 11 e confirmação de identidade</span>
+            <span class="ice-link" style="text-decoration:underline;text-underline-offset:4px;" id="login-switch-foot">&larr; Voltar para acesso do paciente</span>
+          </div>
+        </div>
+
+        <aside class="enc-card spec-card">
+          <div>
+            <div class="sec-kicker">Anatomia da Paleta</div>
+            <h3 style="font-family:var(--font-display);font-size:1.15rem;margin:4px 0 6px;">Por que esse jogo de cores eleva o Encorpei Saúde</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin:0;">
+              Unifica o ecossistema com o <strong>Encorpei Escritórios</strong> (mesmo prestígio executivo), enquanto o <strong>Azul Gelo (#A7C7DC)</strong> traz a calma clínica da saúde e o <strong>Ouro Champagne (#E6C478)</strong> destaca ações principais, prontidão e metas.
+            </p>
+          </div>
+          <div class="swatch-grid">
+            <div class="swatch-box">
+              <span class="swatch-chip" style="background:linear-gradient(135deg,#0F1926,#0B121B);"></span>
+              <div><div style="font-weight:700;font-size:12.5px;">Midnight Navy</div><div style="font-size:11.5px;color:var(--text-muted);">#0B121B · Fundo</div></div>
+            </div>
+            <div class="swatch-box">
+              <span class="swatch-chip" style="background:#111C29;"></span>
+              <div><div style="font-weight:700;font-size:12.5px;">Slate Card</div><div style="font-size:11.5px;color:var(--text-muted);">#111C29 · Cards</div></div>
+            </div>
+            <div class="swatch-box">
+              <span class="swatch-chip" style="background:#A7C7DC;"></span>
+              <div><div style="font-weight:700;font-size:12.5px;">Azul Gelo</div><div style="font-size:11.5px;color:var(--text-muted);">#A7C7DC · Saúde/Links</div></div>
+            </div>
+            <div class="swatch-box">
+              <span class="swatch-chip" style="background:linear-gradient(135deg,#F3DC9F,#CCA14D);"></span>
+              <div><div style="font-weight:700;font-size:12.5px;">Ouro Champagne</div><div style="font-size:11.5px;color:var(--text-muted);">#E6C478 · CTAs/Logo</div></div>
+            </div>
+          </div>
+          <div style="padding:12px;border-radius:12px;background-color:var(--surface-2);border:1px solid var(--border);font-size:12.5px;color:var(--text-secondary);">
+            <strong style="color:var(--gold);">Dica:</strong> Teste o ícone de <strong>Sol / Lua</strong> no canto superior direito para conferir como a versão clara (Porcelana Glaciar + Azul Aço + Ouro) também acompanha essa mesma família visual.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FULL APP PREVIEW -->
+    <section class="sec" id="sec-app">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Passo 3 · Simulação Real do Aplicativo</div>
+          <h2 class="sec-title">Como o App do Paciente, Treinos e Painel Médico Ficam nessa Paleta</h2>
+          <p class="sec-sub">Alterne entre as 3 telas abaixo para aprovar o visual antes de aplicarmos em todo o sistema e na Vercel.</p>
+        </div>
+        <div class="login-role-pills" role="tablist">
+          <button type="button" class="pill-btn is-active" data-app-tab="hoje">App · Hoje &amp; ECG</button>
+          <button type="button" class="pill-btn" data-app-tab="treinos">App · Treinos Semana</button>
+          <button type="button" class="pill-btn" data-app-tab="medico">Painel do Médico</button>
+        </div>
+      </div>
+
+      <div class="app-preview-shell">
+        <div class="mock-topbar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div id="app-topbar-logo"></div>
+            <div class="wordmark-inline">Encorpei <span class="ice">Saúde</span></div>
+            <span style="color:var(--text-muted);font-size:12.5px;" id="mock-topbar-context">&middot; Área do Paciente · Carlos Eduardo</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="badge badge-ice">Pulseira H9/H59 · 82%</span>
+            <button type="button" class="btn-gold btn-gold-sm">Prato IA</button>
+          </div>
+        </div>
+
+        <div class="mock-body">
+          <div id="mock-main-pane"></div>
+
+          <!-- Mini Mobile Preview -->
+          <div class="mini-phone">
+            <div class="mini-phone-top">
+              <span>09:41</span>
+              <span style="color:var(--ice);">Encorpei Saúde</span>
+              <span style="color:var(--gold);">82%</span>
+            </div>
+            <div class="mini-phone-body">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="mini-app-icon" id="mini-phone-icon"></div>
+                <div>
+                  <div style="font-family:var(--font-display);font-weight:800;font-size:13.5px;">Encorpei <span style="color:var(--ice);">Saúde</span></div>
+                  <div style="font-size:11.5px;color:var(--text-muted);">Ícone iOS / Android</div>
+                </div>
+              </div>
+              <div class="enc-card" style="padding:11px;border-radius:13px;">
+                <div class="kpi-label">Prontidão hoje</div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:2px;">
+                  <span class="kpi-val kpi-gold" style="font-size:1.3rem;">84/100</span>
+                  <span class="badge badge-ok">Ótimo</span>
+                </div>
+                <div class="prog-track"><div class="prog-fill" style="width:84%;"></div></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div style="padding:9px;border-radius:11px;background:var(--surface);border:1px solid var(--border);">
+                  <div class="kpi-label">FC Repouso</div>
+                  <div class="kpi-val kpi-ice" style="font-size:1.05rem;">58 bpm</div>
+                </div>
+                <div style="padding:9px;border-radius:11px;background:var(--surface);border:1px solid var(--border);">
+                  <div class="kpi-label">HRV</div>
+                  <div class="kpi-val kpi-gold" style="font-size:1.05rem;">64 ms</div>
+                </div>
+              </div>
+              <button type="button" class="btn-gold btn-gold-sm" style="width:100%;">Registrar refeição &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      function metallicDefs(id) {
+        return (
+          '<defs>' +
+            '<linearGradient id="' + id + '_gold" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#FFF8DE"/>' +
+              '<stop offset="28%" stop-color="#F3DC9F"/>' +
+              '<stop offset="56%" stop-color="#DFBA68"/>' +
+              '<stop offset="82%" stop-color="#A97D2B"/>' +
+              '<stop offset="100%" stop-color="#6E4E14"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '_gold_hi" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#FFFCEE"/>' +
+              '<stop offset="50%" stop-color="#E6C478"/>' +
+              '<stop offset="100%" stop-color="#9A7125"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '_gold_dark" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#C89F4A"/>' +
+              '<stop offset="100%" stop-color="#5E4212"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '_ring" x1="15%" y1="0%" x2="85%" y2="100%">' +
+              '<stop offset="0%" stop-color="#FFF6D8"/>' +
+              '<stop offset="50%" stop-color="#DFBC70"/>' +
+              '<stop offset="100%" stop-color="#9A7125"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '_ice" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#E8F6FF"/>' +
+              '<stop offset="48%" stop-color="#A7C7DC"/>' +
+              '<stop offset="100%" stop-color="#5A88A8"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '_ice_dark" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#8BB5D1"/>' +
+              '<stop offset="100%" stop-color="#355B76"/>' +
+            '</linearGradient>' +
+            '<filter id="' + id + '_glow" x="-25%" y="-25%" width="150%" height="150%">' +
+              '<feDropShadow dx="0" dy="3" stdDeviation="2.6" flood-color="#050A12" flood-opacity="0.65"/>' +
+              '<feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="#E6C478" flood-opacity="0.22"/>' +
+            '</filter>' +
+          '</defs>'
+        );
+      }
+
+      function orbitRing(id) {
+        return (
+          '<circle cx="32" cy="32" r="22" fill="none" stroke="url(#' + id + '_ring)" stroke-width="3.2"/>' +
+          '<path d="M9 36 C 14 48, 48 44, 56 26" fill="none" stroke="url(#' + id + '_gold)" stroke-width="3.4" stroke-linecap="round"/>'
+        );
+      }
+
+      var LOGOS = [
+        /* ====== COLECAO A: 8 EMBLEMAS 3D METALICOS STUDIO (#09 - #16) ====== */
+        {
+          id: "09",
+          group: "studio3d",
+          kind: "img",
+          src: "assets/logos/logo-09.jpg",
+          tag: "3D Studio · Irmã Escritórios",
+          name: "Coroa Vital 360°",
+          desc: "Coração esculpido metade ouro escovado e metade cristal azul gelo abraçado pelo anel orbital 3D da família Encorpei."
+        },
+        {
+          id: "10",
+          group: "studio3d",
+          kind: "img",
+          src: "assets/logos/logo-10.jpg",
+          tag: "3D Studio · Monograma",
+          name: "Brasão E-Pulse",
+          desc: "Monograma E arquitetural chanfrado em ouro champagne escovado com haste central transformada em pulso ECG azul gelo."
+        },
+        {
+          id: "11",
+          group: "studio3d",
+          kind: "img",
+          src: "assets/logos/logo-11.jpg",
+          tag: "3D Studio · Autoridade Médica",
+          name: "Escudo Longevidade",
+          desc: "Escudo executivo em navy fosco com armadura dourada chanfrada abrigando cruz de cristal azul gelo com batimento cardíaco."
+        },
+        {
+          id: "12",
+          group: "studio3d",
+          kind: "img",
+          src: "assets/logos/logo-12.jpg",
+          tag: "3D Studio · Longevidade",
+          name: "Hélice & Vitalidade",
+          desc: "Dupla hélice 3D entrelaçando fita ouro escovado e fita azul gelo translúcida — medicina de precisão, exames e DNA."
+        },
+        {
+          id: "13",
+          group: "studio3d",
+          kind: "img",
+          src: "assets/logos/logo-13.jpg",
+          tag: "3D Studio · Pulseira H9/H59",
+          name: "Anel Biométrico H9",
+          desc: "Dois anéis metálicos entrelaçados estilo alta relojoaria cercando esfera óptica azul gelo com traço ECG dourado."
+        },
+        {
+          id: "14",
+          group: "studio3d",
+          kind: "img",
+          src: "assets/logos/logo-14.jpg",
+          tag: "3D Studio · Força & Elevação",
+          name: "Vértice Vital",
+          desc: "Lâminas ascendentes simétricas em ouro champagne emoldurando diamante azul gelo — performance humana sem clichê hospitalar."
+        },
+        {
+          id: "15",
+          group: "studio3d",
+          kind: "img",
+          src: "assets/logos/logo-15.jpg",
+          tag: "3D Studio · Clínica Suíça",
+          name: "Cruz Diamante 360°",
+          desc: "Quatro facetas douradas chanfradas formando cruz médica em espaço negativo com halo orbital azul gelo inclinado."
+        },
+        {
+          id: "16",
+          group: "studio3d",
+          kind: "img",
+          src: "assets/logos/logo-16.jpg",
+          tag: "3D Studio · Nexo Humano",
+          name: "Nexo Humano 360°",
+          desc: "Toro metálico aberto envolvendo arco ascendente de vitalidade humana coroado por centelha radiante em azul gelo."
+        },
+
+        /* ====== COLECAO B: 8 EMBLEMAS VETORIAIS SVG ESCULPIDOS (#17 - #24) ====== */
+        {
+          id: "17",
+          group: "sculpted",
+          kind: "svg",
+          vb: "0 0 80 80",
+          tag: "Vetor Esculpido · Irmã",
+          name: "Órbita 3D + Pulso Sólido",
+          desc: "Versão vetorial esculpida do anel orbital Encorpei envolvendo fita poligonal de pulso ascendente e estrela azul gelo.",
+          draw: function (id) {
+            return (
+              '<g filter="url(#' + id + '_glow)">' +
+                '<path d="M40 10 C23.4 10 10 23.4 10 40 C10 56.6 23.4 70 40 70 C56.6 70 70 56.6 70 40 C70 23.4 56.6 10 40 10 Z M40 16.5 C53 16.5 63.5 27 63.5 40 C63.5 53 53 63.5 40 63.5 C27 63.5 16.5 53 16.5 40 C16.5 27 27 16.5 40 16.5 Z" fill="url(#' + id + '_gold_dark)"/>' +
+                '<path d="M16 47 C24 61 52 58 67 32 C69 28.5 72.5 29.5 70.5 34.5 C57 65 22 68 11.5 50.5 C9.8 47.5 13.8 43.2 16 47 Z" fill="url(#' + id + '_gold)"/>' +
+                '<path d="M18 42 H29 L34 25 L41 51 L47 34 L52 39 L60 24 L56.5 23 L64 19.5 L62.5 27.5 L60.2 25.5 L51.5 43.5 L46.2 38 L40.2 56.5 L33.4 31.8 L29.8 45.2 H18 Z" fill="url(#' + id + '_gold_hi)"/>' +
+                '<path d="M62 15 L63.8 19.2 L68 21 L63.8 22.8 L62 27 L60.2 22.8 L56 21 L60.2 19.2 Z" fill="url(#' + id + '_ice)"/>' +
+              '</g>'
+            );
+          }
+        },
+        {
+          id: "18",
+          group: "sculpted",
+          kind: "svg",
+          vb: "0 0 80 80",
+          tag: "Vetor Esculpido · Monograma",
+          name: "Monograma ES Arquitetural",
+          desc: "Octógono chanfrado em ouro champagne abrigando monograma E maciço entrelaçado com S fluido em cristal azul gelo.",
+          draw: function (id) {
+            return (
+              '<g filter="url(#' + id + '_glow)">' +
+                '<polygon points="26,8 54,8 72,26 72,54 54,72 26,72 8,54 8,26" fill="#0D1622" stroke="url(#' + id + '_gold)" stroke-width="3.6"/>' +
+                '<polygon points="28,13 52,13 67,28 67,52 52,67 28,67 13,52 13,28" fill="none" stroke="url(#' + id + '_gold_dark)" stroke-width="1.1"/>' +
+                '<path d="M21 22 H44 L41 28 H28 V37 H40 L37.5 43 H28 V52 H44 L41 58 H21 Z" fill="url(#' + id + '_gold)"/>' +
+                '<path d="M58 24 C50 22 43 26.5 44 33 C45 38.5 55 39 56.5 44.5 C57.8 49.5 52 53 45 51.5 L43 57 C53 60 63.5 54 62.5 44 C61.5 36.5 51 36 50 31.8 C49.4 29 52.8 27.5 57.5 29 Z" fill="url(#' + id + '_ice)"/>' +
+              '</g>'
+            );
+          }
+        },
+        {
+          id: "19",
+          group: "sculpted",
+          kind: "svg",
+          vb: "0 0 80 80",
+          tag: "Vetor Esculpido · Origami",
+          name: "Coração Facetado Ouro & Gelo",
+          desc: "Coração geométrico lapidado em planos metálicos de ouro champagne e azul gelo com corte diagonal negativo de pulso.",
+          draw: function (id) {
+            return (
+              '<g filter="url(#' + id + '_glow)">' +
+                '<path d="M40 25 L26 14 L11 26 L16 44 L40 67 Z" fill="url(#' + id + '_gold)"/>' +
+                '<path d="M40 25 L26 14 L24 34 L40 67 Z" fill="url(#' + id + '_gold_dark)" opacity="0.45"/>' +
+                '<path d="M40 25 L54 14 L69 26 L64 44 L40 67 Z" fill="url(#' + id + '_ice)"/>' +
+                '<path d="M40 25 L54 14 L56 34 L40 67 Z" fill="url(#' + id + '_ice_dark)" opacity="0.42"/>' +
+                '<polygon points="14,41 30,41 35,28 42,49 48,36 54,41 66,41 64,45 52,45 48,41 42,56 35,36 31,45 16,45" fill="#0B121B"/>' +
+                '<polygon points="16,42.2 30.8,42.2 35.1,30.5 41.8,51.2 47.7,37.8 53,42.2 64.5,42.2 63.5,44 52.2,44 47.9,40.4 41.9,54.2 35,34.4 31.5,44 17,44" fill="url(#' + id + '_gold_hi)"/>' +
+              '</g>'
+            );
+          }
+        },
+        {
+          id: "20",
+          group: "sculpted",
+          kind: "svg",
+          vb: "0 0 80 80",
+          tag: "Vetor Esculpido · Clínica VIP",
+          name: "Cruz Suíça + Anel Cronógrafo",
+          desc: "Cruz médica esculpida em 4 braços chanfrados com relevo metálico, núcleo cristal azul gelo e aro cronógrafo dourado.",
+          draw: function (id) {
+            return (
+              '<g filter="url(#' + id + '_glow)">' +
+                '<path d="M40 8 A32 32 0 0 1 70 29" fill="none" stroke="url(#' + id + '_gold)" stroke-width="3.6" stroke-linecap="round"/>' +
+                '<path d="M70 51 A32 32 0 0 1 40 72" fill="none" stroke="url(#' + id + '_gold)" stroke-width="3.6" stroke-linecap="round"/>' +
+                '<path d="M40 72 A32 32 0 0 1 10 51" fill="none" stroke="url(#' + id + '_ice)" stroke-width="2.6" stroke-linecap="round"/>' +
+                '<path d="M10 29 A32 32 0 0 1 40 8" fill="none" stroke="url(#' + id + '_ice)" stroke-width="2.6" stroke-linecap="round"/>' +
+                '<polygon points="34,18 46,18 48,32 62,34 62,46 48,48 46,62 34,62 32,48 18,46 18,34 32,32" fill="url(#' + id + '_gold)"/>' +
+                '<polygon points="40,18 46,18 48,32 62,34 62,40 40,40" fill="url(#' + id + '_gold_hi)" opacity="0.72"/>' +
+                '<polygon points="40,40 62,40 62,46 48,48 46,62 40,62" fill="url(#' + id + '_gold_dark)" opacity="0.58"/>' +
+                '<polygon points="40,32 48,40 40,48 32,40" fill="url(#' + id + '_ice)"/>' +
+              '</g>'
+            );
+          }
+        },
+        {
+          id: "21",
+          group: "sculpted",
+          kind: "svg",
+          vb: "0 0 80 80",
+          tag: "Vetor Esculpido · Grupo Encorpei",
+          name: "Colunas Encorpei + Arco Vital",
+          desc: "Ponte visual direta com as 3 barras do Encorpei Escritórios: 3 pilares de ouro (Sono · Treino · Exames) + arco vital azul gelo.",
+          draw: function (id) {
+            return (
+              '<g filter="url(#' + id + '_glow)">' +
+                '<circle cx="40" cy="40" r="30" fill="#0E1724" stroke="url(#' + id + '_gold)" stroke-width="3.2"/>' +
+                '<rect x="23" y="42" width="9" height="16" rx="3" fill="url(#' + id + '_gold_dark)"/>' +
+                '<rect x="23" y="42" width="4.5" height="16" rx="2" fill="url(#' + id + '_gold)"/>' +
+                '<rect x="35.5" y="34" width="9" height="24" rx="3" fill="url(#' + id + '_gold_dark)"/>' +
+                '<rect x="35.5" y="34" width="4.5" height="24" rx="2" fill="url(#' + id + '_gold_hi)"/>' +
+                '<rect x="48" y="25" width="9" height="33" rx="3" fill="url(#' + id + '_gold_dark)"/>' +
+                '<rect x="48" y="25" width="4.5" height="33" rx="2" fill="url(#' + id + '_gold_hi)"/>' +
+                '<path d="M14 48 C25 58 55 52 67 27 C69.5 22.5 64 21 61 25.5 C50 44 27 49 17 42.5 C13.5 40.5 11 45 14 48 Z" fill="url(#' + id + '_ice)"/>' +
+                '<polygon points="62,19 69,18 67,25" fill="url(#' + id + '_ice)"/>' +
+              '</g>'
+            );
+          }
+        },
+        {
+          id: "22",
+          group: "sculpted",
+          kind: "svg",
+          vb: "0 0 80 80",
+          tag: "Vetor Esculpido · 24/7",
+          name: "Infinito Metabólico",
+          desc: "Laço infinito 3D esculpido em fitas sobrepostas de ouro champagne e azul gelo — acompanhamento contínuo 24h.",
+          draw: function (id) {
+            return (
+              '<g filter="url(#' + id + '_glow)">' +
+                '<path d="M12 40 C12 24 27 18 37 31 L43 39 C53 52 68 46 68 40 C68 24 53 18 43 31 L37 39 C27 52 12 46 12 40 Z" fill="none" stroke="url(#' + id + '_gold)" stroke-width="8.5" stroke-linecap="round"/>' +
+                '<path d="M40 35 C49 22 68 24 68 40 C68 56 49 58 40 45" fill="none" stroke="url(#' + id + '_ice)" stroke-width="8.5" stroke-linecap="round"/>' +
+                '<path d="M35 33 L45 47" stroke="#0B121B" stroke-width="11" stroke-linecap="round"/>' +
+                '<path d="M32 29 L48 51" stroke="url(#' + id + '_gold_hi)" stroke-width="8.5" stroke-linecap="round"/>' +
+              '</g>'
+            );
+          }
+        },
+        {
+          id: "23",
+          group: "sculpted",
+          kind: "svg",
+          vb: "0 0 80 80",
+          tag: "Vetor Esculpido · App Icon",
+          name: "Hexágono Biomédico + Vértice",
+          desc: "Gema hexagonal lapidada em ouro escovado abrigando chevron ascendente de força e nó biométrico azul gelo.",
+          draw: function (id) {
+            return (
+              '<g filter="url(#' + id + '_glow)">' +
+                '<polygon points="40,7 69,23.5 69,56.5 40,73 11,56.5 11,23.5" fill="url(#' + id + '_gold)"/>' +
+                '<polygon points="40,13.5 63.5,26.8 63.5,53.2 40,66.5 16.5,53.2 16.5,26.8" fill="#0D1623"/>' +
+                '<polygon points="40,22 57,48 49,48 40,34 31,48 23,48" fill="url(#' + id + '_gold_hi)"/>' +
+                '<polygon points="40,42 48,54 40,59 32,54" fill="url(#' + id + '_ice)"/>' +
+              '</g>'
+            );
+          }
+        },
+        {
+          id: "24",
+          group: "sculpted",
+          kind: "svg",
+          vb: "0 0 80 80",
+          tag: "Vetor Esculpido · Wellness",
+          name: "Horizonte & Pulso Vital",
+          desc: "Sol metálico dourado nascendo sobre onda de telemetria azul gelo — estética calma, humana e ultra-premium.",
+          draw: function (id) {
+            return (
+              '<g filter="url(#' + id + '_glow)">' +
+                '<circle cx="40" cy="40" r="31" fill="#0E1826" stroke="url(#' + id + '_gold)" stroke-width="2.8"/>' +
+                '<path d="M21 44 A19 19 0 0 1 59 44 Z" fill="url(#' + id + '_gold)"/>' +
+                '<path d="M27 44 A13 13 0 0 1 53 44 Z" fill="url(#' + id + '_gold_hi)" opacity="0.65"/>' +
+                '<path d="M13 48 H27 L32.5 34 L39 55 L45 41 L49.5 48 H67 L64.5 53.5 H47.5 L44.8 49.2 L38.8 62.5 L32.2 42.5 L28.5 53.5 H15.5 Z" fill="url(#' + id + '_ice)"/>' +
+              '</g>'
+            );
+          }
+        },
+
+        /* ====== COLECAO ANTERIOR (#01 - #08) ====== */
+        {
+          id: "01",
+          group: "legacy",
+          kind: "svg",
+          vb: "0 0 64 64",
+          tag: "Anterior · Irmã Escritórios",
+          name: "Órbita ECG 360°",
+          desc: "Mesmo anel orbital dourado do Encorpei Escritórios com pulso ECG ascendente + seta de longevidade.",
+          draw: function (id) {
+            return orbitRing(id) +
+              '<path d="M16 33 H23 L26.5 23 L31 40 L35 28 L39 32 L45 22" fill="none" stroke="url(#' + id + '_gold)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<path d="M40.5 21.5 H46 V27" fill="none" stroke="url(#' + id + '_gold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+          }
+        },
+        {
+          id: "02",
+          group: "legacy",
+          kind: "svg",
+          vb: "0 0 64 64",
+          tag: "Anterior · Irmã Escritórios",
+          name: "Órbita Coração Vital",
+          desc: "Anel orbital metálico envolvendo coração geométrico limpo com traço de batimento cardíaco.",
+          draw: function (id) {
+            return orbitRing(id) +
+              '<path d="M32 42 C32 42 20 34.5 20 26.5 C20 22.5 23 19.5 26.5 19.5 C29 19.5 31 21 32 22.8 C33 21 35 19.5 37.5 19.5 C41 19.5 44 22.5 44 26.5 C44 34.5 32 42 32 42 Z" fill="none" stroke="url(#' + id + '_gold)" stroke-width="2.5" stroke-linejoin="round"/>' +
+              '<path d="M23 29 H28 L30 24.5 L33.5 33.5 L36 29 H41" fill="none" stroke="url(#' + id + '_ice)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+          }
+        },
+        {
+          id: "03",
+          group: "legacy",
+          kind: "svg",
+          vb: "0 0 64 64",
+          tag: "Anterior · Autoridade Médica",
+          name: "Órbita Escudo Clínico",
+          desc: "Anel orbital da família Encorpei abraçando escudo médico minimalista com pulso central.",
+          draw: function (id) {
+            return orbitRing(id) +
+              '<path d="M32 16 L43 20.5 V30.5 C43 38 38.2 43 32 45.5 C25.8 43 21 38 21 30.5 V20.5 Z" fill="none" stroke="url(#' + id + '_gold)" stroke-width="2.5" stroke-linejoin="round"/>' +
+              '<path d="M24.5 30 H28.5 L30.5 24.5 L33.5 35.5 L35.5 30 H39.5" fill="none" stroke="url(#' + id + '_ice)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+          }
+        },
+        {
+          id: "04",
+          group: "legacy",
+          kind: "svg",
+          vb: "0 0 64 64",
+          tag: "Anterior · Monograma E",
+          name: "Órbita Monograma E-Pulse",
+          desc: "Anel orbital dourado envolvendo o monograma E arquitetural com pico de batimento na haste central.",
+          draw: function (id) {
+            return orbitRing(id) +
+              '<path d="M24 21 H40 M24 41 H40 M24 21 V41" fill="none" stroke="url(#' + id + '_gold)" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<path d="M24 31 H29 L31.5 25.5 L34.5 35.5 L36.8 31 H41" fill="none" stroke="url(#' + id + '_ice)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+          }
+        },
+        {
+          id: "05",
+          group: "legacy",
+          kind: "svg",
+          vb: "0 0 64 64",
+          tag: "Anterior · Longevidade",
+          name: "Órbita DNA & Performance",
+          desc: "Anel orbital dourado com dupla hélice elegante evocando exames, longevidade e medicina de precisão.",
+          draw: function (id) {
+            return orbitRing(id) +
+              '<path d="M25 18 C25 26 39 26 39 32 C39 38 25 38 25 46" fill="none" stroke="url(#' + id + '_gold)" stroke-width="2.6" stroke-linecap="round"/>' +
+              '<path d="M39 18 C39 26 25 26 25 32 C25 38 39 38 39 46" fill="none" stroke="url(#' + id + '_ice)" stroke-width="2.2" stroke-linecap="round"/>' +
+              '<line x1="27" y1="32" x2="37" y2="32" stroke="url(#' + id + '_gold)" stroke-width="1.9" stroke-linecap="round"/>';
+          }
+        },
+        {
+          id: "06",
+          group: "legacy",
+          kind: "svg",
+          vb: "0 0 64 64",
+          tag: "Anterior · Clínicas VIP",
+          name: "Órbita Cruz de Precisão",
+          desc: "Anel orbital dourado com cruz médica lapidada e centro iluminado em azul gelo.",
+          draw: function (id) {
+            return orbitRing(id) +
+              '<rect x="29" y="18" width="6" height="10" rx="2" fill="url(#' + id + '_gold)"/>' +
+              '<rect x="29" y="36" width="6" height="10" rx="2" fill="url(#' + id + '_gold)"/>' +
+              '<rect x="18" y="29" width="10" height="6" rx="2" fill="url(#' + id + '_gold)"/>' +
+              '<rect x="36" y="29" width="10" height="6" rx="2" fill="url(#' + id + '_gold)"/>' +
+              '<circle cx="32" cy="32" r="2.6" fill="url(#' + id + '_ice)"/>';
+          }
+        },
+        {
+          id: "07",
+          group: "legacy",
+          kind: "svg",
+          vb: "0 0 64 64",
+          tag: "Anterior · Clean",
+          name: "E-Pulse Arquitetural",
+          desc: "Monograma E aberto em ouro champagne com batimento cardíaco e ponto de telemetria azul gelo.",
+          draw: function (id) {
+            return (
+              '<rect x="14" y="13" width="36" height="4.8" rx="2.4" fill="url(#' + id + '_gold)"/>' +
+              '<rect x="14" y="46.2" width="36" height="4.8" rx="2.4" fill="url(#' + id + '_gold)"/>' +
+              '<rect x="14" y="13" width="4.8" height="38" rx="2.4" fill="url(#' + id + '_gold)"/>' +
+              '<path d="M18.8 32 H27 L31.2 21.5 L36.5 41.5 L40.5 32 H48" fill="none" stroke="url(#' + id + '_ice)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<circle cx="49" cy="32" r="2.8" fill="url(#' + id + '_gold)"/>'
+            );
+          }
+        },
+        {
+          id: "08",
+          group: "legacy",
+          kind: "svg",
+          vb: "0 0 64 64",
+          tag: "Anterior · H9/H59",
+          name: "Anel Biométrico H9",
+          desc: "Arcos concêntricos do sensor óptico H9/H59 com batimento dourado central e LED azul gelo.",
+          draw: function (id) {
+            return (
+              '<circle cx="32" cy="32" r="23" fill="none" stroke="url(#' + id + '_ring)" stroke-width="2.9" stroke-dasharray="112 33" stroke-linecap="round"/>' +
+              '<circle cx="32" cy="32" r="16.5" fill="none" stroke="url(#' + id + '_ice)" stroke-width="1.5" opacity="0.65"/>' +
+              '<path d="M17 33 H25 L28.5 22.5 L33.5 41.5 L37.5 33 H47" fill="none" stroke="url(#' + id + '_gold)" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<circle cx="50.5" cy="18" r="3.2" fill="url(#' + id + '_ice)"/>'
+            );
+          }
+        }
+      ];
+
+      var state = {
+        theme: "dark",
+        logoId: "09",
+        logoFilter: "new",
+        loginRole: "pro",
+        appTab: "hoje"
+      };
+
+      function renderMark(logo, size, salt, forceMedallion) {
+        if (logo.kind === "img") {
+          if (forceMedallion) {
+            return '<span class="emblem-3d-medallion" style="width:' + size + 'px;height:' + size + 'px;"><img class="emblem-3d-img" src="' + logo.src + '" alt="' + logo.name + '" width="' + size + '" height="' + size + '" style="width:' + size + 'px;height:' + size + 'px;"/></span>';
+          }
+          return '<span class="logo-mark-box is-3d-box"><img class="emblem-3d-img" src="' + logo.src + '" alt="' + logo.name + '" width="' + size + '" height="' + size + '" style="width:' + size + 'px;height:' + size + 'px;"/></span>';
+        }
+        var uid = "lg_" + logo.id + "_" + salt;
+        var vb = logo.vb || "0 0 64 64";
+        return '<span class="logo-mark-box"><svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="' + vb + '" fill="none" role="img" aria-label="' + logo.name + '">' +
+          metallicDefs(uid) + logo.draw(uid) + '</svg></span>';
+      }
+
+      function renderThemeIcon() {
+        var btn = document.getElementById("theme-toggle-btn");
+        var isLight = state.theme === "light";
+        btn.innerHTML = isLight
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>';
+      }
+
+      function getFilteredLogos() {
+        if (state.logoFilter === "studio3d") return LOGOS.filter(function (l) { return l.group === "studio3d"; });
+        if (state.logoFilter === "sculpted") return LOGOS.filter(function (l) { return l.group === "sculpted"; });
+        if (state.logoFilter === "legacy") return LOGOS.filter(function (l) { return l.group === "legacy"; });
+        return LOGOS.filter(function (l) { return l.group !== "legacy"; });
+      }
+
+      function renderLogoGrid() {
+        var active = LOGOS.find(function (l) { return l.id === state.logoId; }) || LOGOS[0];
+        document.getElementById("active-logo-badge").textContent = "Ativa: #" + active.id + " · " + active.name;
+        document.getElementById("topbar-logo-slot").innerHTML = renderMark(active, 32, "top", active.kind === "img");
+        document.getElementById("login-logo-slot").innerHTML = renderMark(active, 82, "lgn", false);
+        document.getElementById("app-topbar-logo").innerHTML = renderMark(active, 30, "apt", active.kind === "img");
+        document.getElementById("mini-phone-icon").innerHTML = renderMark(active, 44, "mph", active.kind === "img");
+
+        /* Update 4-size live application strip */
+        document.getElementById("strip-active-title").textContent = "#" + active.id + " · " + active.name + " — Teste de legibilidade do destaque ao favicon";
+        document.getElementById("strip-hero-logo").innerHTML = renderMark(active, 62, "sth", false);
+        document.getElementById("strip-header-logo").innerHTML = renderMark(active, 34, "sthd", active.kind === "img");
+        document.getElementById("strip-app-icon").innerHTML = renderMark(active, 48, "stap", active.kind === "img");
+        document.getElementById("strip-favicon-logo").innerHTML = renderMark(active, 20, "stfv", active.kind === "img");
+
+        document.querySelectorAll("[data-logo-filter]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-logo-filter") === state.logoFilter);
+        });
+
+        var list = getFilteredLogos();
+        document.getElementById("logo-count-label").textContent = "Exibindo " + list.length + " opções";
+
+        document.getElementById("logo-grid").innerHTML = list.map(function (l) {
+          var isAct = l.id === state.logoId;
+          return (
+            '<article class="enc-card logo-card ' + (isAct ? "is-active" : "") + '" data-select-logo="' + l.id + '">' +
+              '<div class="logo-card-top"><span class="logo-num">#' + l.id + '</span><span class="logo-tag ' + (l.kind === "img" ? "is-3d" : "") + '">' + l.tag + '</span></div>' +
+              '<div class="logo-stage">' +
+                renderMark(l, 90, "grd", false) +
+                '<div>' +
+                  '<div class="logo-wordmark-stack">Encorpei <span class="ice">Saúde</span></div>' +
+                  '<div class="logo-subline">LONGEVIDADE 360°</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="logo-name">' + l.name + '</div>' +
+              '<div class="logo-desc">' + l.desc + '</div>' +
+              '<div class="logo-pick-pill">' + (isAct ? "Selecionada na prévia" : "Aplicar na prévia") + '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function renderLoginCard() {
+        var isPro = state.loginRole === "pro";
+        document.getElementById("login-card-title").textContent = isPro ? "Portal profissional" : "Portal do paciente";
+        document.getElementById("login-card-sub").textContent = isPro
+          ? "Acompanhe pacientes autorizados, revise exames no seu alvo e conduza sua carteira clínica."
+          : "Acompanhe sua pulseira H9/H59, treinos semanais, refeições por foto e exames no alvo do seu médico.";
+        document.getElementById("login-email-lbl").textContent = isPro ? "E-mail profissional" : "E-mail ou CPF";
+        document.getElementById("login-aux-1").textContent = isPro ? "Tenho um convite da clínica" : "Primeiro acesso com código médico";
+        document.getElementById("login-switch-foot").textContent = isPro ? "← Voltar para acesso do paciente" : "→ Ir para portal do profissional";
+        document.querySelectorAll("[data-login-role]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-login-role") === state.loginRole);
+        });
+      }
+
+      function renderAppPane() {
+        document.querySelectorAll("[data-app-tab]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-app-tab") === state.appTab);
+        });
+        var pane = document.getElementById("mock-main-pane");
+        var ctx = document.getElementById("mock-topbar-context");
+
+        if (state.appTab === "hoje") {
+          ctx.textContent = "· Área do Paciente · Carlos Eduardo";
+          pane.innerHTML =
+            '<div style="display:flex;flex-direction:column;gap:12px;">' +
+              '<div class="mock-grid-3">' +
+                '<div class="enc-card mock-card">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;"><span class="kpi-label">Prontidão Encorpei</span><span class="badge badge-ok">Ótima</span></div>' +
+                  '<div class="kpi-val kpi-gold" style="font-size:1.7rem;">84 <span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">/ 100</span></div>' +
+                  '<div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Sono 92% · HRV +6 ms vs. 14d · ACWR 1.08</div>' +
+                  '<div class="prog-track"><div class="prog-fill" style="width:84%;"></div></div>' +
+                '</div>' +
+                '<div class="enc-card mock-card">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;"><span class="kpi-label">Hidratação</span><span class="badge badge-ice">77%</span></div>' +
+                  '<div class="kpi-val kpi-ice">2.150 ml</div>' +
+                  '<div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Meta 2.800 ml · +500 ml rápido</div>' +
+                  '<div class="prog-track"><div class="prog-fill prog-fill-ice" style="width:77%;"></div></div>' +
+                '</div>' +
+                '<div class="enc-card mock-card">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;"><span class="kpi-label">Proteína · Prato IA</span><span class="badge badge-ok">TACO</span></div>' +
+                  '<div class="kpi-val">114 g <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">/ 160 g</span></div>' +
+                  '<div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">1.355 kcal somadas hoje</div>' +
+                  '<div class="prog-track"><div class="prog-fill" style="width:71%;"></div></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mock-grid-2">' +
+                '<div class="enc-card mock-card">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+                    '<strong style="font-family:var(--font-display);font-size:14px;">ECG Derivação I · Pulseira H9/H59</strong>' +
+                    '<span class="badge badge-ok">58 bpm · 0 FA</span>' +
+                  '</div>' +
+                  '<canvas id="preview-ecg-canvas" class="ecg-box"></canvas>' +
+                  '<div style="font-size:12px;color:var(--text-muted);margin-top:6px;">Ritmo sinusal fisiológico · 25 mm/s · Visível ao Paciente e Cardiologista</div>' +
+                '</div>' +
+                '<div class="enc-card mock-card">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+                    '<strong style="font-family:var(--font-display);font-size:14px;">Parecer IA &amp; Equipe Clínica</strong>' +
+                    '<span class="badge badge-ice">CFM 2.454/26</span>' +
+                  '</div>' +
+                  '<p style="font-size:12.5px;color:var(--text-secondary);margin:0;">Idade biológica estimada em <strong style="color:var(--gold);">34,2 anos (-3,8a)</strong>. Nos dias com sono &gt;= 7h e proteína &gt;= 150g, sua HRV subiu +7 ms. No ritmo atual, meta de 78,0 kg em Mar/27.</p>' +
+                  '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ice);">Dr. Ricardo Mendes (Cardio): Teto de treino liberado até 158 bpm.</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          startPreviewEcg();
+        } else if (state.appTab === "treinos") {
+          stopPreviewEcg();
+          ctx.textContent = "· Treinos, Programação Semanal e Cargas";
+          var days = [
+            { d: "Segunda", s: "Treino A", f: "Peito e Tríceps", st: "Hoje", sel: true },
+            { d: "Terça", s: "Treino B", f: "Costas e Bíceps", st: "Concluído" },
+            { d: "Quarta", s: "Cardio + Core", f: "Zona 2 e Fisio", st: "Concluído" },
+            { d: "Quinta", s: "Treino C", f: "Pernas e Glúteo", st: "Concluído" },
+            { d: "Sexta", s: "Treino D", f: "Ombros e Braços", st: "Previsto" },
+            { d: "Sábado", s: "Cardio Z2", f: "Escada e Bike", st: "Previsto" },
+            { d: "Domingo", s: "Sem treino", f: "Recuperação", st: "Descanso", rest: true }
+          ];
+          pane.innerHTML =
+            '<div style="display:flex;flex-direction:column;gap:12px;">' +
+              '<div class="mock-week-7">' +
+                days.map(function (it) {
+                  return '<div class="mock-day ' + (it.sel ? "is-sel" : "") + ' ' + (it.rest ? "is-rest" : "") + '">' +
+                    '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);"><span>' + it.d + '</span><span style="color:' + (it.sel ? "var(--gold)" : "var(--ice)") + ';font-weight:700;">' + it.st + '</span></div>' +
+                    '<div style="font-family:var(--font-display);font-weight:800;font-size:13px;color:' + (it.sel ? "var(--gold)" : "var(--text-primary)") + ';">' + it.s + '</div>' +
+                    '<div style="font-size:11.5px;color:var(--text-secondary);">' + it.f + '</div>' +
+                  '</div>';
+                }).join("") +
+              '</div>' +
+              '<div class="enc-card mock-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+                  '<div><strong style="font-family:var(--font-display);font-size:14.5px;">1. Supino Inclinado com Halteres (por lado)</strong><div style="font-size:12px;color:var(--ice);">Halteres + Banco 30° · Peito · 4x 8-10 · Descanso 120s</div></div>' +
+                  '<div style="display:flex;gap:6px;"><span class="badge badge-ok">PR +2kg</span><span class="badge badge-ice">3/4 séries</span></div>' +
+                '</div>' +
+                '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12.5px;">' +
+                  '<div style="padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);"><span style="color:var(--text-muted);">Série 1 (W)</span><div style="font-weight:700;">18 kg × 12 · OK</div></div>' +
+                  '<div style="padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);"><span style="color:var(--text-muted);">Série 2</span><div style="font-weight:700;color:var(--gold);">30 kg × 10 · OK</div></div>' +
+                  '<div style="padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border-gold);"><span style="color:var(--ice);">Próxima série</span><div style="font-weight:700;">30 kg × 9 · RPE 9</div></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        } else {
+          stopPreviewEcg();
+          ctx.textContent = "· Painel Saúde · Dr. Ricardo Mendes (Cardiologia · CRM-SP 142.819)";
+          pane.innerHTML =
+            '<div style="display:flex;flex-direction:column;gap:12px;">' +
+              '<div style="padding:10px 14px;border-radius:12px;background:var(--ice-soft);border:1px solid var(--border-strong);font-size:12.5px;color:var(--text-secondary);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
+                '<span><strong style="color:var(--ice);">Escopo RBAC LGPD · Cardiologia:</strong> ECG, Arritmia, MRPA, ApoB/LDL e Teto de FC liberados.</span>' +
+                '<span class="badge badge-ok">MFA AAL2 Ativo</span>' +
+              '</div>' +
+              '<div class="mock-grid-3">' +
+                '<div class="enc-card mock-card"><div class="kpi-label">Carteira monitorada</div><div class="kpi-val kpi-ice">68 pacientes</div><div style="font-size:12px;color:var(--text-muted);">54 pulseiras H9/H59 ativas</div></div>' +
+                '<div class="enc-card mock-card"><div class="kpi-label">Alertas críticos</div><div class="kpi-val" style="color:var(--alert);">2 abertos</div><div style="font-size:12px;color:var(--text-muted);">MRPA 146x92 em avaliação</div></div>' +
+                '<div class="enc-card mock-card"><div class="kpi-label">Adesão média 30d</div><div class="kpi-val kpi-gold">91,4%</div><div style="font-size:12px;color:var(--ok);">+4,2% vs. mês anterior</div></div>' +
+              '</div>' +
+              '<div class="enc-card mock-card">' +
+                '<strong style="font-family:var(--font-display);font-size:14px;">Semáforo de Risco em Tempo Real</strong>' +
+                '<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:13px;">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);"><span><strong>Roberto Alves</strong> <span style="color:var(--text-muted);">· MRPA 146x92 mmHg · HRV 31 ms</span></span><span class="badge badge-alert">Prioridade Alta</span></div>' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);"><span><strong>Mariana Silva</strong> <span style="color:var(--text-muted);">· Protocolo GLP-1 · Proteína 74g/d</span></span><span class="badge badge-warn">Atenção</span></div>' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);"><span><strong>Carlos Eduardo Ferreira</strong> <span style="color:var(--text-muted);">· Ritmo Sinusal 58 bpm · 0 FA</span></span><span class="badge badge-ok">Estável</span></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+
+      /* Live physiological ECG canvas for Tab 1 */
+      var ecgRaf = null;
+      var ecgStart = 0;
+      function sampleEcg(t) {
+        var rr = 60 / 58;
+        var k0 = Math.round(t / rr);
+        var sum = 0;
+        for (var k = k0 - 1; k <= k0 + 1; k++) {
+          var dt = t - (k * rr + 0.028 * Math.sin(k * 1.2));
+          if (Math.abs(dt) > 0.6) continue;
+          sum += 0.13 * Math.exp(-0.5 * Math.pow((dt + 0.165) / 0.022, 2));
+          sum -= 0.11 * Math.exp(-0.5 * Math.pow((dt + 0.025) / 0.0062, 2));
+          sum += 1.18 * Math.exp(-0.5 * Math.pow(dt / 0.0092, 2));
+          sum -= 0.27 * Math.exp(-0.5 * Math.pow((dt - 0.024) / 0.0082, 2));
+          var ts = dt < 0.255 ? 0.044 : 0.029;
+          sum += 0.30 * Math.exp(-0.5 * Math.pow((dt - 0.255) / ts, 2));
+        }
+        return sum + 0.02 * Math.sin(t * 1.4);
+      }
+      function stopPreviewEcg() {
+        if (ecgRaf) { window.cancelAnimationFrame(ecgRaf); ecgRaf = null; }
+      }
+      function startPreviewEcg() {
+        stopPreviewEcg();
+        if (!ecgStart) ecgStart = performance.now();
+        function draw(now) {
+          var cv = document.getElementById("preview-ecg-canvas");
+          if (!cv) { ecgRaf = null; return; }
+          var r = cv.getBoundingClientRect();
+          if (r.width > 20) {
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
+            if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+            var ctx = cv.getContext("2d"), w = r.width, h = r.height;
+            var isLight = state.theme === "light";
+            ctx.save(); ctx.scale(dpr, dpr);
+            ctx.fillStyle = isLight ? "#F6F9FC" : "#091019";
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = isLight ? "rgba(53,104,141,0.11)" : "rgba(167,199,220,0.08)";
+            ctx.lineWidth = 1;
+            for (var gx = 0; gx <= w; gx += 22) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+            for (var gy = 0; gy <= h; gy += 22) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+            var sweepSec = 4.4, elapsed = (now - ecgStart) / 1000;
+            var pass = Math.floor(elapsed / sweepSec) + 1;
+            var sx = ((elapsed % sweepSec) / sweepSec) * w;
+            var gap = 24, baseY = h * 0.68, amp = h * 0.45;
+            var col = isLight ? "#0D7E5F" : "#A7C7DC";
+            function seg(x0, x1, pNum, alpha) {
+              if (x1 <= x0 + 1) return;
+              ctx.beginPath();
+              for (var x = x0; x <= x1; x += 1.4) {
+                var y = baseY - sampleEcg(pNum * sweepSec + (x / w) * sweepSec) * amp;
+                if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+              }
+              ctx.strokeStyle = col; ctx.globalAlpha = alpha; ctx.lineWidth = alpha > 0.7 ? 2 : 1.4; ctx.lineJoin = "round"; ctx.stroke();
+            }
+            if (sx + gap < w) seg(sx + gap, w, pass - 1, 0.32);
+            seg(Math.max(0, sx + gap - w), sx, pass, 0.98);
+            var hy = baseY - sampleEcg(pass * sweepSec + (sx / w) * sweepSec) * amp;
+            ctx.globalAlpha = 1; ctx.fillStyle = isLight ? "#B88D38" : "#F3DC9F";
+            ctx.beginPath(); ctx.arc(sx, hy, 3.2, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+          ecgRaf = window.requestAnimationFrame(draw);
+        }
+        ecgRaf = window.requestAnimationFrame(draw);
+      }
+
+      document.addEventListener("click", function (e) {
+        var filterEl = e.target.closest("[data-logo-filter]");
+        if (filterEl) {
+          state.logoFilter = filterEl.getAttribute("data-logo-filter");
+          renderLogoGrid();
+          return;
+        }
+        var logoEl = e.target.closest("[data-select-logo]");
+        if (logoEl) {
+          state.logoId = logoEl.getAttribute("data-select-logo");
+          renderLogoGrid();
+          return;
+        }
+        var roleEl = e.target.closest("[data-login-role]");
+        if (roleEl) {
+          state.loginRole = roleEl.getAttribute("data-login-role");
+          renderLoginCard();
+          return;
+        }
+        var tabEl = e.target.closest("[data-app-tab]");
+        if (tabEl) {
+          state.appTab = tabEl.getAttribute("data-app-tab");
+          renderAppPane();
+          return;
+        }
+        if (e.target.closest("#theme-toggle-btn")) {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          if (state.theme === "light") document.documentElement.setAttribute("data-theme", "light");
+          else document.documentElement.removeAttribute("data-theme");
+          renderThemeIcon();
+          return;
+        }
+        if (e.target.id === "login-switch-foot") {
+          state.loginRole = state.loginRole === "pro" ? "patient" : "pro";
+          renderLoginCard();
+        }
+      });
+
+      renderThemeIcon();
+      renderLogoGrid();
+      renderLoginCard();
+      renderAppPane();
+    })();
+  </script>
+</body>
+</html>

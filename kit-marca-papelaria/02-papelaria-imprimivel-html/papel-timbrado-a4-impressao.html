@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encorpei Saúde · Papel Timbrado A4 (Pronto para Impressão / PDF)</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background-color: #0B121B;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #0E1824;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .toolbar {
+      width: 210mm;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: #F5F8FC;
+      font-size: 13px;
+    }
+    .btn-print {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      background: linear-gradient(90deg, #F3DC9F 0%, #DFBC71 52%, #CCA14D 100%);
+      color: #0B121B;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .sheet-a4 {
+      position: relative;
+      width: 210mm;
+      min-height: 297mm;
+      background: #FFFFFF;
+      padding: 18mm 18mm 16mm;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4.5mm;
+      background: linear-gradient(90deg, #0B121B 0%, #C99D44 48%, #2F6489 100%);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #E4EDF5;
+    }
+    .medallion {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      background: #0B121B;
+      border: 1.5px solid #C99D44;
+      overflow: hidden;
+      flex-shrink: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .medallion img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); }
+    .wordmark {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #0E1824;
+    }
+    .saude {
+      background: linear-gradient(90deg, #B58932 0%, #C99D44 28%, #7C95A4 56%, #2F6489 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .subline { font-size: 9px; letter-spacing: 0.2em; color: #5D7389; font-weight: 700; margin-top: 3px; }
+    .clinic-info { text-align: right; font-size: 11px; color: #556C82; line-height: 1.45; }
+    .watermark {
+      position: absolute;
+      right: -18mm;
+      bottom: 34mm;
+      width: 90mm;
+      height: 90mm;
+      opacity: 0.05;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .doc-body {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .doc-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0E1824;
+    }
+    .patient-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #F4F8FB;
+      border: 1px solid #DFEAF3;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-size: 12px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .rx-area {
+      flex: 1;
+      padding: 16px 18px;
+      border-left: 3px solid #C99D44;
+      background: #FCFDFE;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #1C2E40;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid #E4EDF5;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #5C7288;
+    }
+    .sig-line {
+      width: 210px;
+      border-top: 1px solid #8DA3B8;
+      padding-top: 5px;
+      color: #0E1824;
+      font-weight: 700;
+    }
+    [contenteditable="true"]:focus {
+      outline: 1.5px dashed #C99D44;
+      outline-offset: 2px;
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet-a4 { box-shadow: none; width: 210mm; min-height: 297mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Papel Timbrado Oficial A4</strong> · Clique em qualquer texto da folha para editar antes de imprimir ou salvar em PDF.</span>
+    <button type="button" class="btn-print" onclick="window.print()">Imprimir / Salvar PDF A4</button>
+  </div>
+
+  <main class="sheet-a4">
+    <div class="top-bar"></div>
+    <img class="watermark" src="../01-logos/coroa-vital-360-app-icon-512.png" alt="" aria-hidden="true" />
+
+    <header class="header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="medallion"><img src="../01-logos/coroa-vital-360-app-icon-512.png" alt="Coroa Vital 360°" /></div>
+        <div>
+          <div class="wordmark">Encorpei <span class="saude">Saúde</span></div>
+          <div class="subline">MEDICINA DE PRECISÃO E LONGEVIDADE 360°</div>
+        </div>
+      </div>
+      <div class="clinic-info" contenteditable="true">
+        <strong>Unidade Faria Lima · São Paulo</strong><br/>
+        Av. Brig. Faria Lima, 3477 · Conj. 1402<br/>
+        encorpeisaude.com.br · (11) 3040-3600
+      </div>
+    </header>
+
+    <section class="doc-body">
+      <div>
+        <div class="doc-title" contenteditable="true">Relatório de Longevidade &amp; Prescrição Clínica</div>
+        <div style="font-size:11.5px;color:#5D7389;margin-top:3px;" contenteditable="true">Protocolo #ES-2026-0842 · Emitido em 08/12/2026</div>
+      </div>
+
+      <div class="patient-box">
+        <div><span style="font-size:10px;color:#62798E;display:block;">Paciente</span><strong contenteditable="true">Carlos Eduardo Ferreira</strong></div>
+        <div><span style="font-size:10px;color:#62798E;display:block;">Telemetria Ativa</span><strong contenteditable="true">Pulseira H9/H59 · 30 dias</strong></div>
+        <div><span style="font-size:10px;color:#62798E;display:block;">Médico Responsável</span><strong contenteditable="true">Dr. Ricardo Mendes · CRM 142.819</strong></div>
+      </div>
+
+      <div class="rx-area" contenteditable="true">
+        <strong>Conduta e Metas Integradas</strong><br/><br/>
+        1. <strong>Liberação Cardiovascular:</strong> Ritmo sinusal estável sem episódios de fibrilação atrial nos últimos 30 dias. Treinos de força e Zona 2 liberados até o teto cardiovascular de <strong>158 bpm</strong>.<br/><br/>
+        2. <strong>Meta Nutricional e Hidratação:</strong> Manter aporte proteico diário de <strong>160 g/dia</strong> (acompanhamento no Prato IA · base TACO/TBCA) associado a hidratação mínima de <strong>2.800 ml/dia</strong>.<br/><br/>
+        3. <strong>Reavaliação Laboratorial:</strong> Repetir painel lipídico (ApoB, LDL, Lp(a)), HbA1c e insulina basal em 90 dias no portal do paciente.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div contenteditable="true">
+        <div class="sig-line">Dr. Ricardo Mendes</div>
+        <div>Cardiologia &amp; Longevidade · CRM-SP 142.819 · RQE 88412</div>
+      </div>
+      <div style="text-align:right;">
+        <strong>Documento Protegido · LGPD Art. 11</strong><br/>
+        Conformidade CFM 2.454/2026 · encorpeisaude.com.br
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

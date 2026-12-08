@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encorpei Saúde · Assinatura de E-mail Corporativa</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 20px;
+      background-color: #0B121B;
+      color: #F5F8FC;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 660px;
+      background: #111C29;
+      border: 1px solid rgba(167, 199, 220, 0.22);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sig-box {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 20px;
+      color: #0E1824;
+    }
+    .btn-gold {
+      align-self: flex-start;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 20px;
+      background: linear-gradient(90deg, #F3DC9F 0%, #DFBC71 52%, #CCA14D 100%);
+      color: #0B121B;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    [contenteditable="true"]:focus { outline: 1.5px dashed #B58932; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div>
+      <h1 style="margin:0;font-size:20px;">Assinatura de E-mail · Encorpei Saúde</h1>
+      <p style="margin:6px 0 0;font-size:13.5px;color:#AFC0D1;">Clique nos dados abaixo para editar seu nome, cargo ou CRM, depois clique em <strong>Copiar assinatura</strong> e cole direto nas configurações do Gmail, Outlook ou Apple Mail.</p>
+    </div>
+
+    <div class="sig-box" id="sig-target">
+      <table cellpadding="0" cellspacing="0" border="0" style="font-family:Inter,Arial,sans-serif;color:#0E1824;border-collapse:collapse;">
+        <tr>
+          <td style="padding-right:14px;vertical-align:middle;">
+            <img src="../01-logos/coroa-vital-360-icon-192.png" alt="Encorpei Saúde" width="64" height="64" style="display:block;border-radius:14px;border:1.5px solid #C99D44;background:#0B121B;" />
+          </td>
+          <td style="width:3px;background:#C99D44;border-radius:2px;"></td>
+          <td style="padding-left:14px;vertical-align:middle;">
+            <div style="font-size:16px;font-weight:800;color:#0E1824;line-height:1.2;" contenteditable="true">Dr. Ricardo Mendes</div>
+            <div style="font-size:12.5px;font-weight:600;color:#2F6489;margin-top:2px;" contenteditable="true">Diretor Clínico · Cardiologia &amp; Longevidade · CRM-SP 142.819</div>
+            <div style="font-size:13.5px;font-weight:800;margin-top:6px;color:#0E1824;">
+              Encorpei <span style="color:#B58932;">Sa</span><span style="color:#2F6489;">úde</span>
+              <span style="font-size:11px;font-weight:500;color:#62798E;"> | Longevidade 360°</span>
+            </div>
+            <div style="font-size:11.5px;color:#526A80;margin-top:4px;" contenteditable="true">
+              ricardo@encorpeisaude.com.br · (11) 99840-3600 · encorpeisaude.com.br
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="3" style="padding-top:10px;font-size:10px;color:#73889D;line-height:1.4;">
+            Aviso de confidencialidade (LGPD Art. 11): Esta mensagem contém informações clínicas restritas e protegidas por sigilo médico.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button type="button" class="btn-gold" id="copy-btn">Copiar assinatura pronta</button>
+      <span id="copy-status" style="font-size:13px;color:#3AD195;"></span>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("copy-btn").addEventListener("click", function () {
+      var el = document.getElementById("sig-target");
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand("copy");
+      sel.removeAllRanges();
+      document.getElementById("copy-status").textContent = "Assinatura copiada! Cole no Gmail ou Outlook (Cmd+V).";
+    });
+  </script>
+</body>
+</html>

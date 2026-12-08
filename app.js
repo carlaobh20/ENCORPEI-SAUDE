@@ -172,7 +172,10 @@
       document.documentElement.style.setProperty("--accent-soft", c.accentSoft);
     }
     var brandEl = document.getElementById("brand-name");
-    if (brandEl) brandEl.textContent = c.name;
+    if (brandEl) {
+      if (c.name === "Encorpei Saúde") brandEl.innerHTML = 'Encorpei <span class="saude-grad">Saúde</span>';
+      else brandEl.textContent = c.name;
+    }
   }
 
   function syncPortfolioLivePatient() {
@@ -1179,7 +1182,9 @@
     else if (action === "set-landing-module") { s.ui.landingModuleTab = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
     else if (action === "set-landing-physio") { s.ui.landingPhysioMode = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
     else if (action === "set-landing-phone-tab") { s.ui.landingPhoneTab = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
-    else if (action === "landing-add-water") { s.ui.landingWaterMl = (s.ui.landingWaterMl || 2150) + 250; s.patient.hydration.currentMl += 250; Data.save(); renderMain(); showToast("+250 ml registrados em tempo real!"); }
+    else if (action === "set-landing-phone-skin") { s.ui.landingPhoneSkin = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
+    else if (action === "set-landing-workout-day") { s.ui.landingWorkoutDay = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
+    else if (action === "landing-add-water") { s.patient.hydration.currentMl = Math.min(4000, s.patient.hydration.currentMl + 250); s.ui.landingWaterMl = s.patient.hydration.currentMl; Data.save(); renderMain(); showToast("+250 ml registrados em tempo real!"); }
     else if (action === "set-landing-specialty") { s.ui.landingSpecialty = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
     else if (action === "set-landing-closing-role") { s.ui.landingClosingRole = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
     else if (action === "set-login-role") { s.ui.loginRole = actEl.getAttribute("data-value"); Data.save(); renderMain(); }

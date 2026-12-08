@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encorpei Saúde · Seja o CEO da sua própria saúde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #0B121B;
+      --bg-mid: #0F1926;
+      --surface: #111C29;
+      --surface-2: #152232;
+      --glass: rgba(15, 25, 38, 0.78);
+      --input-bg: #162333;
+      --nav-scrolled: rgba(11, 18, 27, 0.88);
+      --border: rgba(167, 199, 220, 0.16);
+      --border-strong: rgba(167, 199, 220, 0.28);
+      --border-gold: rgba(230, 196, 120, 0.44);
+      --text-primary: #F5F8FC;
+      --text-secondary: #B2C3D4;
+      --text-muted: #8499AE;
+      --ice: #A7C7DC;
+      --ice-soft: rgba(167, 199, 220, 0.12);
+      --gold: #E6C478;
+      --gold-light: #F7E5B4;
+      --gold-grad: linear-gradient(90deg, #F3DC9F 0%, #DFBC71 52%, #CCA14D 100%);
+      --gold-grad-hover: linear-gradient(90deg, #FAF0CF 0%, #E9CA82 52%, #D7AF5D 100%);
+      --gold-text: #0B121B;
+      --saude-grad: linear-gradient(90deg, #F5DF9E 0%, #E6C478 28%, #DCDFD8 52%, #B3D1E4 76%, #9AC0DA 100%);
+      --brand-hairline: linear-gradient(90deg, transparent 0%, #F5DF9E 26%, #A7C7DC 74%, transparent 100%);
+      --ok: #3AD195;
+      --warn: #E8B14C;
+      --alert: #F06C6C;
+      --shadow-stage: 0 28px 70px -16px rgba(2, 6, 14, 0.84), 0 6px 26px -6px rgba(230, 196, 120, 0.12), inset 0 1px 0 rgba(247, 229, 180, 0.18);
+      --shadow-pane: 0 18px 44px -12px rgba(2, 7, 15, 0.72), inset 0 1px 0 rgba(247, 229, 180, 0.14);
+      --contour-stroke: rgba(167, 199, 220, 0.068);
+      --grid-stroke: rgba(167, 199, 220, 0.028);
+
+      /* Strict 2-font + 3-size body discipline */
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-heading: clamp(1.85rem, 3.1vw, 2.65rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-deep: #F4F7FA;
+      --bg-mid: #ECF1F6;
+      --surface: #FFFFFF;
+      --surface-2: #F6F9FC;
+      --glass: rgba(255, 255, 255, 0.88);
+      --input-bg: #FFFFFF;
+      --nav-scrolled: rgba(255, 255, 255, 0.92);
+      --border: rgba(45, 78, 107, 0.14);
+      --border-strong: rgba(45, 78, 107, 0.24);
+      --border-gold: rgba(184, 141, 56, 0.45);
+      --text-primary: #0E1824;
+      --text-secondary: #3E5266;
+      --text-muted: #5B7186;
+      --ice: #2F6489;
+      --ice-soft: rgba(47, 100, 137, 0.10);
+      --gold: #AD822D;
+      --gold-light: #DFBE74;
+      --saude-grad: linear-gradient(90deg, #B58932 0%, #C99D44 28%, #7C95A4 56%, #2F6489 100%);
+      --ok: #0D7E5F;
+      --warn: #A85E0B;
+      --alert: #BF3232;
+      --shadow-stage: 0 24px 60px -14px rgba(14, 28, 46, 0.14), 0 6px 24px -6px rgba(184, 141, 56, 0.14), inset 0 1px 0 #FFFFFF;
+      --shadow-pane: 0 14px 36px -10px rgba(14, 28, 46, 0.10), inset 0 1px 0 #FFFFFF;
+      --contour-stroke: rgba(47, 100, 137, 0.085);
+      --grid-stroke: rgba(47, 100, 137, 0.036);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .saude-grad {
+      background-image: var(--saude-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    /* Architectural Background Layer */
+    .bg-architecture {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 78% 52% at 50% -6%, rgba(230, 196, 120, 0.10), transparent 64%),
+        radial-gradient(ellipse 65% 55% at 85% 96%, rgba(167, 199, 220, 0.09), transparent 68%),
+        linear-gradient(var(--grid-stroke) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-stroke) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+    }
+    .bg-contours {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Coroa Vital 360 Emblem Rendering */
+    .cv-blend {
+      display: block;
+      object-fit: cover;
+      border-radius: 50%;
+      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+      mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+      mix-blend-mode: lighten;
+      pointer-events: none;
+      user-select: none;
+    }
+    .cv-medallion {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0B121B;
+      border: 1px solid rgba(230, 196, 120, 0.48);
+      border-radius: 24%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.52);
+    }
+    .cv-medallion img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    [data-theme="light"] .cv-auto-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0B121B;
+      border: 1px solid rgba(184, 141, 56, 0.52);
+      border-radius: 24%;
+      padding: 4px;
+      box-shadow: 0 12px 28px -8px rgba(14, 24, 36, 0.24);
+    }
+    [data-theme="light"] .cv-auto-wrap .cv-blend {
+      border-radius: 18%;
+      -webkit-mask-image: none;
+      mask-image: none;
+      mix-blend-mode: normal;
+    }
+
+    /* Fixed Borderless Header (clean separation on scroll) */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      border-bottom: 1px solid transparent;
+      background-color: transparent;
+      transition: background-color 220ms var(--ease), border-color 220ms var(--ease), backdrop-filter 220ms var(--ease);
+    }
+    .site-nav.is-scrolled {
+      background-color: var(--nav-scrolled);
+      border-bottom-color: var(--border);
+      backdrop-filter: blur(18px);
+    }
+    .site-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+    .nav-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      line-height: 1;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 160ms var(--ease);
+    }
+    .nav-link:hover { color: var(--text-primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .theme-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      cursor: pointer;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+    .theme-icon-btn:hover { border-color: var(--border-gold); background-color: var(--ice-soft); transform: translateY(-1px); }
+    .theme-icon-btn svg { width: 18px; height: 18px; display: block; }
+
+    /* Buttons (Primary Gold CTA) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      background: var(--gold-grad);
+      color: var(--gold-text);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 800;
+      padding: 10px 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px -6px rgba(230, 196, 120, 0.36), inset 0 1px 0 rgba(255, 252, 240, 0.7);
+      transition: transform 160ms var(--ease), box-shadow 180ms var(--ease), filter 160ms var(--ease);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px -6px rgba(230, 196, 120, 0.48), inset 0 1px 0 rgba(255, 252, 240, 0.85);
+    }
+    .btn-lg {
+      padding: 15px 30px;
+      font-size: var(--text-body);
+      border-radius: 14px;
+    }
+
+    /* Connected Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .segmented-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease);
+    }
+    .segmented-btn:hover { color: var(--text-primary); }
+    .segmented-btn.is-active {
+      background: var(--gold-grad);
+      color: var(--gold-text);
+      font-weight: 700;
+    }
+
+    /* Main Content Container */
+    main { position: relative; z-index: 1; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ACT 1: FULL-BLEED MONUMENTAL HERO */
+    .hero {
+      position: relative;
+      padding: 112px 24px 68px;
+      overflow: hidden;
+    }
+    .hero-bio-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-display {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 6.1vw, 5.1rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin: 0;
+      max-width: 16ch;
+      color: var(--text-primary);
+    }
+    .hero-sub {
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 54ch;
+      margin: 20px 0 28px;
+    }
+
+    /* Living Hardware & Telemetry Cinema Stage */
+    .hero-stage {
+      width: 100%;
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.32fr) minmax(0, 0.84fr);
+      gap: 18px;
+      align-items: center;
+      text-align: left;
+    }
+    .hero-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .glass-pane {
+      position: relative;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: linear-gradient(168deg, var(--glass) 0%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-pane);
+      backdrop-filter: blur(14px);
+    }
+    .glass-pane::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 16%; right: 16%; height: 1.5px;
+      background: var(--brand-hairline);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pane-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .pane-accent-ok { font-size: var(--text-sm); font-weight: 700; color: var(--ok); white-space: nowrap; flex-shrink: 0; }
+    .pane-accent-gold { font-size: var(--text-sm); font-weight: 700; color: var(--gold); white-space: nowrap; flex-shrink: 0; }
+    .pane-accent-ice { font-size: var(--text-sm); font-weight: 700; color: var(--ice); white-space: nowrap; flex-shrink: 0; }
+    .pane-metric {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+    .pane-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .bpm-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bpm-heart {
+      color: var(--ice);
+      display: inline-flex;
+      animation: pulse-beat 1.05s var(--ease) infinite;
+    }
+    @keyframes pulse-beat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.18); }
+      36% { transform: scale(1); }
+    }
+
+    .hero-band-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-stage);
+      aspect-ratio: 16 / 11;
+    }
+    .hero-band-frame::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 10%; right: 10%; height: 2px;
+      background: var(--brand-hairline);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .hero-band-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-band-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 22px 18px;
+      background: linear-gradient(180deg, transparent 0%, rgba(7, 13, 21, 0.88) 72%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      color: #F5F8FC;
+    }
+    [data-theme="light"] .hero-band-scrim {
+      background: linear-gradient(180deg, transparent 0%, rgba(11, 18, 27, 0.80) 76%);
+    }
+    .hero-band-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .hero-band-meta {
+      font-size: var(--text-sm);
+      color: #C7D7E6;
+      margin-top: 2px;
+    }
+
+    /* Meal Scan Photo Thumbnail */
+    .scan-thumb {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border-gold);
+    }
+    .scan-thumb.is-lg { width: 92px; height: 74px; }
+    .scan-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scan-beam {
+      position: absolute;
+      left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), var(--ice), transparent);
+      box-shadow: 0 0 10px var(--gold);
+      animation: scan-sweep 2.8s ease-in-out infinite;
+    }
+    @keyframes scan-sweep {
+      0%, 100% { top: 8%; opacity: 0.4; }
+      50% { top: 86%; opacity: 1; }
+    }
+
+    /* ACT 2: TELEMETRY RIBBON */
+    .ticker-band {
+      position: relative;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 15px 0;
+      overflow: hidden;
+    }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      gap: 36px;
+      animation: ticker-scroll 42s linear infinite;
+    }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .ticker-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .ticker-item strong { color: var(--text-primary); font-weight: 700; }
+
+    /* SHARED SECTION RHYTHM */
+    .section {
+      padding: 88px 0;
+    }
+    .section-bordered {
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      max-width: 68ch;
+      margin-bottom: 38px;
+    }
+    .section-h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--text-primary);
+    }
+    .section-lead {
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      margin: 14px 0 0;
+      max-width: 62ch;
+    }
+    .sub-h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    /* ACT 3: LIVE ECG & SENSOR WORKBENCH */
+    .physio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .sensor-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sensor-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-pane);
+    }
+    .sensor-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sensor-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 52%, var(--sim-color, #E6C478) 0%, transparent 46%);
+      opacity: 0.22;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease);
+    }
+    .sensor-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 20px;
+      background: linear-gradient(180deg, transparent 0%, rgba(8, 14, 22, 0.92) 72%);
+      color: #F5F8FC;
+    }
+    .ecg-workbench {
+      padding: 24px 26px;
+      border-radius: 22px;
+      background: linear-gradient(168deg, var(--surface) 0%, var(--bg-mid) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-pane);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+    }
+    .ecg-workbench::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 16%; right: 16%; height: 1.5px;
+      background: var(--brand-hairline);
+      pointer-events: none;
+    }
+    .sim-ecg-canvas {
+      width: 100%;
+      height: 168px;
+      display: block;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background-color: #080F18;
+    }
+    [data-theme="light"] .sim-ecg-canvas { background-color: #F4F8FC; }
+    .kpi-strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .sync-split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .sync-col + .sync-col {
+      padding-left: 20px;
+      border-left: 1px solid var(--border);
+    }
+    .sync-text {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      margin: 6px 0 0;
+    }
+
+    /* ACT 4: HARDWARE CRAFT & UNBOXING INTERLUDE */
+    .unboxing-band {
+      background: linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .unboxing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .unboxing-photo {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-stage);
+      aspect-ratio: 16 / 10;
+    }
+    .unboxing-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .spec-rows {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+    }
+    .spec-row {
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .spec-row:last-child { border-bottom: 1px solid var(--border); }
+
+    /* ACT 3: 4-SMARTPHONE REAL SCREENS SHOWCASE ("Explore o aplicativo. De verdade.") */
+    .container-wide {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .showcase-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .showcase-head-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+      max-width: 50ch;
+      text-align: right;
+    }
+    .showcase-head-right p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+    }
+    .phones-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .phone-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .mock-phone {
+      width: 100%;
+      border-radius: 36px;
+      padding: 7px;
+      background: linear-gradient(155deg, #2B394B 0%, #101925 50%, #202E40 100%);
+      box-shadow: 0 28px 60px -16px rgba(2, 6, 14, 0.85), 0 0 0 1px rgba(230, 196, 120, 0.24) inset;
+      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+    }
+    .mock-phone:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 34px 70px -16px rgba(2, 6, 14, 0.92), 0 0 0 1px rgba(230, 196, 120, 0.45) inset;
+    }
+    [data-theme="light"] .mock-phone {
+      box-shadow: 0 24px 52px -16px rgba(14, 28, 46, 0.28), 0 0 0 1px rgba(184, 141, 56, 0.28) inset;
+    }
+    .mock-screen {
+      border-radius: 29px;
+      overflow: hidden;
+      height: 598px;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--ph-bg);
+      color: var(--ph-txt);
+      font-family: var(--font-body);
+      text-align: left;
+      position: relative;
+    }
+    .mock-screen.is-phone-dark {
+      --ph-bg: #0C141F;
+      --ph-card: #142030;
+      --ph-card2: #19283B;
+      --ph-border: rgba(167, 199, 220, 0.14);
+      --ph-txt: #F5F8FC;
+      --ph-muted: #8CA2B7;
+      --ph-gold: #E6C478;
+      --ph-ice: #A7C7DC;
+      --ph-ok: #3AD195;
+      --ph-nav: #0A111A;
+      --ph-cta-bg: linear-gradient(90deg, #F3DC9F 0%, #DFBC71 52%, #CCA14D 100%);
+      --ph-cta-txt: #0B121B;
+    }
+    .mock-screen.is-phone-light {
+      --ph-bg: #F4F7FA;
+      --ph-card: #FFFFFF;
+      --ph-card2: #EAF1F7;
+      --ph-border: rgba(18, 38, 60, 0.10);
+      --ph-txt: #0E1824;
+      --ph-muted: #5C7288;
+      --ph-gold: #AD822D;
+      --ph-ice: #2F6489;
+      --ph-ok: #0D7E5F;
+      --ph-nav: #FFFFFF;
+      --ph-cta-bg: #0E1824;
+      --ph-cta-txt: #F5F8FC;
+    }
+    .ph-demo-bar {
+      padding: 10px 14px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: var(--ph-muted);
+      border-bottom: 1px solid var(--ph-border);
+      flex-shrink: 0;
+    }
+    .ph-body {
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      overflow: hidden;
+    }
+    .ph-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ph-txt);
+    }
+    .ph-sub {
+      font-size: 10px;
+      color: var(--ph-muted);
+      line-height: 1.3;
+    }
+    .ph-card {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background-color: var(--ph-card);
+      border: 1px solid var(--ph-border);
+    }
+    .ph-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .ph-kv-lbl { font-size: 9.5px; color: var(--ph-muted); font-weight: 600; }
+    .ph-kv-val {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ph-txt);
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+    .ph-kv-sub { font-size: 9px; color: var(--ph-muted); margin-top: 2px; }
+    .ph-mini-btn {
+      margin-top: 5px;
+      width: 100%;
+      border: none;
+      border-radius: 7px;
+      padding: 4px 6px;
+      background: var(--ph-cta-bg);
+      color: var(--ph-cta-txt);
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ph-day-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .ph-day-btn {
+      border: 1px solid var(--ph-border);
+      background-color: var(--ph-card);
+      color: var(--ph-muted);
+      border-radius: 8px;
+      padding: 5px 2px;
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .ph-day-btn.is-active {
+      background: var(--ph-cta-bg);
+      color: var(--ph-cta-txt);
+      border-color: transparent;
+    }
+    .ph-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--ph-border);
+      font-size: 10px;
+    }
+    .ph-list-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ph-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--ph-card2);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .ph-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ph-gold), var(--ph-ice));
+      transition: width 200ms var(--ease);
+    }
+    .ph-tabbar {
+      padding: 7px 10px 9px;
+      background-color: var(--ph-nav);
+      border-top: 1px solid var(--ph-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--ph-muted);
+      flex-shrink: 0;
+    }
+    .ph-tab-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .ph-tab-item.is-act { color: var(--ph-gold); font-weight: 800; }
+    .ph-tab-360 {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin: 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 800;
+      border: 1.5px solid var(--ph-border);
+      color: var(--ph-txt);
+      background-color: var(--ph-card);
+    }
+    .ph-tab-360.is-act {
+      border-color: var(--ph-gold);
+      background: var(--ph-cta-bg);
+      color: var(--ph-cta-txt);
+    }
+    .phone-caption {
+      text-align: center;
+      max-width: 28ch;
+    }
+    .phone-caption-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .phone-caption-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .showcase-foot {
+      margin-top: 32px;
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .showcase-demo-link {
+      border: none;
+      background: transparent;
+      padding: 0 0 2px;
+      border-bottom: 1px solid var(--ice);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .showcase-demo-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ACT 6: PHYSICIAN COMMAND CENTER & RBAC SIMULATOR */
+    .doctor-banner {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-stage);
+      aspect-ratio: 16 / 8.6;
+      background-color: var(--surface);
+    }
+    .doctor-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pillars-3 {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .pillar-col + .pillar-col {
+      padding-left: 28px;
+      border-left: 1px solid var(--border);
+    }
+    .rbac-stage {
+      margin-top: 44px;
+      padding: 32px;
+      border-radius: 22px;
+      background: linear-gradient(168deg, var(--surface) 0%, var(--bg-mid) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-pane);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+    }
+    .rbac-stage::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 14%; right: 14%; height: 1.5px;
+      background: var(--brand-hairline);
+      pointer-events: none;
+    }
+    .rbac-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .rbac-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .rbac-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-body);
+    }
+    .rbac-list li:last-child { border-bottom: none; }
+
+    /* ACT 7: REGULATORY TRUST + CLOSING PORTAL + FOOTER */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 44px;
+    }
+    .trust-item {
+      padding-top: 20px;
+      border-top: 1.5px solid var(--border-gold);
+    }
+    .trust-item p {
+      margin: 8px 0 0;
+      color: var(--text-secondary);
+      font-size: var(--text-body);
+    }
+
+    .closing-band {
+      padding: 92px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 10%, rgba(230, 196, 120, 0.11), transparent 64%),
+        radial-gradient(ellipse 58% 48% at 58% 34%, rgba(167, 199, 220, 0.08), transparent 62%);
+    }
+    .closing-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .closing-wm {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.028em;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      background-color: var(--bg-deep);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: var(--ice);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-link:hover { text-decoration: underline; }
+
+    /* LOGIN PORTAL MODAL (Exact Encorpei Escritorios Aesthetic) */
+    .login-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(6, 11, 18, 0.80);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-modal-backdrop.is-open { display: flex; }
+    .login-vault-shell {
+      width: 100%;
+      max-width: 448px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close-btn:hover { color: var(--text-primary); border-color: var(--border-gold); }
+    .login-card {
+      width: 100%;
+      padding: 28px 26px 24px;
+      border-radius: 20px;
+      background: linear-gradient(168deg, var(--surface) 0%, var(--bg-mid) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-stage);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      position: relative;
+    }
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 16%; right: 16%; height: 1.5px;
+      background: var(--brand-hairline);
+    }
+    .field-lbl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .enc-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--input-bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      outline: none;
+    }
+    .enc-input:focus { border-color: var(--ice); box-shadow: 0 0 0 3px var(--ice-soft); }
+    .pass-wrap { position: relative; }
+    .pass-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ice);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .login-feedback {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: var(--ice-soft);
+      border: 1px solid var(--border-gold);
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      display: none;
+    }
+    .login-feedback.is-visible { display: block; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1140px) {
+      .phones-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 700px; margin: 0 auto; }
+      .showcase-head-right { align-items: flex-start; text-align: left; }
+    }
+    @media (max-width: 1060px) {
+      .nav-links { display: none; }
+      .hero-stage { grid-template-columns: 1fr; }
+      .hero-band-frame { order: -1; }
+      .hero-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .physio-grid, .unboxing-grid, .rbac-cols { grid-template-columns: 1fr; }
+      .pillars-3 { grid-template-columns: 1fr; gap: 22px; }
+      .pillar-col + .pillar-col { padding-left: 0; padding-top: 22px; border-left: none; border-top: 1px solid var(--border); }
+      .sync-split-2 { grid-template-columns: 1fr; }
+      .sync-col + .sync-col { padding-left: 0; padding-top: 16px; border-left: none; border-top: 1px solid var(--border); }
+    }
+    @media (max-width: 640px) {
+      .site-nav-inner { padding: 12px 16px; }
+      .hero { padding: 92px 16px 52px; }
+      .container, .container-wide { padding: 0 16px; }
+      .phones-grid-4 { grid-template-columns: 1fr; max-width: 336px; margin: 0 auto; }
+      .hero-col { grid-template-columns: 1fr; }
+      .kpi-strip-3 { grid-template-columns: 1fr; gap: 12px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .rbac-stage { padding: 22px 18px; }
+      .section { padding: 64px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bpm-heart, .scan-beam, .ticker-track { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-architecture" aria-hidden="true"></div>
+  <svg class="bg-contours" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 160 C 260 95, 540 230, 920 145 C 1180 85, 1340 135, 1480 110" fill="none" stroke="var(--contour-stroke)" stroke-width="1.4"/>
+    <path d="M-40 310 C 310 250, 620 385, 980 285 C 1220 220, 1360 270, 1480 245" fill="none" stroke="var(--contour-stroke)" stroke-width="1.2"/>
+    <path d="M-40 520 C 240 465, 580 585, 960 495 C 1200 440, 1350 485, 1480 460" fill="none" stroke="var(--contour-stroke)" stroke-width="1.2"/>
+    <path d="M-40 740 C 300 680, 660 800, 1020 715 C 1240 665, 1370 710, 1480 690" fill="none" stroke="var(--contour-stroke)" stroke-width="1.4"/>
+  </svg>
+
+  <!-- BORDERLESS FLOATING NAVIGATION -->
+  <header class="site-nav" id="site-nav">
+    <div class="site-nav-inner">
+      <a class="nav-brand" href="#topo">
+        <span class="cv-medallion" style="width:36px;height:36px;"><img src="assets/logos/logo-09.jpg" alt="Coroa Vital 360°" /></span>
+        <span class="nav-wordmark">Encorpei <span class="saude-grad">Saúde</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a class="nav-link" href="#telas">O aplicativo</a>
+        <a class="nav-link" href="#pulseira">Pulseira H9/H59</a>
+        <a class="nav-link" href="#clinicas">Para médicos</a>
+        <a class="nav-link" href="#seguranca">Segurança</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-icon-btn" id="theme-toggle-btn" title="Alternar tema escuro e claro" aria-label="Alternar tema"></button>
+        <button type="button" class="btn-primary" data-open-login="patient">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ACT 1: MONUMENTAL FULL-BLEED HERO -->
+    <section class="hero">
+      <canvas id="hero-bio-canvas" class="hero-bio-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <h1 class="hero-display">Seja o CEO da sua própria <span class="saude-grad">saúde.</span></h1>
+        <p class="hero-sub">Pulseira H9/H59, leitura de pratos por foto, exames no alvo do seu médico e acompanhamento clínico contínuo.</p>
+        <button type="button" class="btn-primary btn-lg" data-open-login="patient">Entrar na plataforma</button>
+
+        <div class="hero-stage">
+          <div class="hero-col">
+            <div class="glass-pane">
+              <div class="pane-head">
+                <span class="pane-label">Batimento e ECG</span>
+                <span class="pane-accent-ok tabular">0 FA (30d)</span>
+              </div>
+              <div class="bpm-row">
+                <span class="bpm-heart" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+                <span class="pane-metric tabular" id="live-hero-bpm">58 bpm</span>
+              </div>
+              <div class="pane-sub tabular">HRV 64 ms · SpO2 98% · Sono 7h 24m</div>
+            </div>
+
+            <div class="glass-pane">
+              <div class="pane-head">
+                <span class="pane-label">Prato escaneado por IA</span>
+                <span class="pane-accent-gold tabular">TACO/TBCA</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="scan-thumb">
+                  <img src="assets/meal-salmon.jpg" alt="Salmão grelhado com quinoa escaneado pela IA" />
+                  <div class="scan-beam"></div>
+                </div>
+                <div>
+                  <div class="sub-h3 tabular">114 / 160 g proteína</div>
+                  <div class="pane-sub tabular">1.355 kcal somadas hoje</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-band-frame">
+            <img id="img-hero-band" src="assets/landing-hero-wristband.jpg" alt="Pulseira biométrica Encorpei H9/H59 em titânio escuro e fecho ouro champagne" />
+            <div class="hero-band-scrim">
+              <div>
+                <div class="hero-band-title">Pulseira Biométrica H9 / H59</div>
+                <div class="hero-band-meta">Coleta contínua 24h de FC, HRV, ECG, SpO2 e sono</div>
+              </div>
+              <div class="pane-accent-gold tabular">82% bateria</div>
+            </div>
+          </div>
+
+          <div class="hero-col">
+            <div class="glass-pane">
+              <div class="pane-head">
+                <span class="pane-label">Idade biológica e meta</span>
+                <span class="pane-accent-ok tabular">-3,8 anos</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <div>
+                  <div class="pane-metric tabular" style="color:var(--gold);">34,2 anos</div>
+                  <div class="pane-sub tabular">Peso 81,2 para 78,0 kg · Mar/27</div>
+                </div>
+                <svg width="64" height="64" viewBox="0 0 64 64" aria-label="Prontidão 84 de 100">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="var(--ice-soft)" stroke-width="5.5"/>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="url(#ringHeroGrad)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="26.14" transform="rotate(-90 32 32)"/>
+                  <defs>
+                    <linearGradient id="ringHeroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#F5DF9E"/>
+                      <stop offset="100%" stop-color="#A7C7DC"/>
+                    </linearGradient>
+                  </defs>
+                  <text x="32" y="36" text-anchor="middle" fill="var(--text-primary)" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16">84</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="glass-pane">
+              <div class="pane-head">
+                <span class="pane-label">Equipe sincronizada</span>
+                <span class="pane-accent-ice tabular">5 especialistas</span>
+              </div>
+              <div class="sub-h3">Dr. Ricardo Mendes</div>
+              <div class="pane-sub tabular">MRPA 122x78 · Teto treino &lt;= 158 bpm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: TELEMETRY RIBBON -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+
+    <!-- ACT 3: 4-SMARTPHONE REAL SCREENS SHOWCASE -->
+    <section class="section" id="telas">
+      <div class="container-wide">
+        <div class="showcase-head">
+          <div>
+            <h2 class="section-h2">Explore o aplicativo.<br/><span class="saude-grad">De verdade.</span></h2>
+          </div>
+          <div class="showcase-head-right">
+            <p>Conheça as telas reais que ajudam você a acompanhar sua saúde, treinos, nutrição e exames todos os dias.</p>
+            <div class="segmented" style="flex-wrap:nowrap;" role="tablist" aria-label="Estilo visual das telas dos smartphones">
+              <button type="button" class="segmented-btn is-active" data-phone-skin="mixed">Misto</button>
+              <button type="button" class="segmented-btn" data-phone-skin="dark">Escuro</button>
+              <button type="button" class="segmented-btn" data-phone-skin="light">Claro</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="phones-grid-4" id="phones-gallery"></div>
+
+        <div class="showcase-foot">
+          <span>Telas reais do aplicativo Encorpei Saúde com dados fictícios.</span>
+          <button type="button" class="showcase-demo-link" data-open-login="patient">Explorar demonstração interativa &#8599;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: LIVE PHYSIOLOGICAL ECG & SENSOR WORKBENCH -->
+    <section class="section section-bordered" id="pulseira">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-h2">Veja a pulseira responder ao seu corpo em tempo real.</h2>
+          <p class="section-lead">Alterne os momentos do dia abaixo e observe o osciloscópio fisiológico de ECG acelerar ou desacelerar ao vivo, atualizando simultaneamente o aplicativo do paciente e o painel do médico.</p>
+        </div>
+
+        <div class="physio-grid">
+          <div class="sensor-col">
+            <div class="sensor-frame">
+              <img id="img-band-macro" src="assets/landing-band-macro.jpg" alt="Sensores ópticos PPG e SpO2 da pulseira Encorpei H9/H59" />
+              <div class="sensor-glow" id="sensor-glow"></div>
+              <div class="sensor-caption">
+                <div class="sub-h3" style="color:#F5F8FC;" id="sensor-cap-title">Sensor Óptico H9 / H59 · Treino (18:15)</div>
+                <div style="font-size:var(--text-sm);color:#C7D7E6;margin-top:3px;" id="sensor-cap-sub">Zona 3 controlada dentro do teto definido pelo cardiologista.</div>
+              </div>
+            </div>
+            <div class="segmented" role="group" aria-label="Simular momento fisiológico do dia">
+              <button type="button" class="segmented-btn" data-physio="repouso">Repouso</button>
+              <button type="button" class="segmented-btn is-active" data-physio="treino">Treino</button>
+              <button type="button" class="segmented-btn" data-physio="sono">Sono profundo</button>
+              <button type="button" class="segmented-btn" data-physio="estresse">Estresse</button>
+            </div>
+          </div>
+
+          <div class="ecg-workbench">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div>
+                <h3 class="sub-h3" id="ecg-mode-title">Osciloscópio ECG Derivação I · Treino</h3>
+                <div class="pane-sub" style="margin-top:2px;">Ritmo sinusal fisiológico em varredura de 25 mm/s</div>
+              </div>
+              <div class="pane-metric tabular" id="ecg-bpm-readout" style="color:var(--gold);">152 bpm</div>
+            </div>
+
+            <canvas id="sim-ecg-canvas" class="sim-ecg-canvas" aria-label="Traçado ECG fisiológico em tempo real"></canvas>
+
+            <div class="kpi-strip-3">
+              <div>
+                <div class="pane-label">Frequência cardíaca</div>
+                <div class="sub-h3 tabular" id="kpi-bpm" style="margin-top:4px;color:var(--gold);">152 bpm</div>
+              </div>
+              <div>
+                <div class="pane-label">Variabilidade HRV</div>
+                <div class="sub-h3 tabular" id="kpi-hrv" style="margin-top:4px;">48 ms</div>
+              </div>
+              <div>
+                <div class="pane-label">Oxigenação e gasto</div>
+                <div class="sub-h3 tabular" id="kpi-spo2" style="margin-top:4px;">97% · 540 kcal</div>
+              </div>
+            </div>
+
+            <div class="sync-split-2">
+              <div class="sync-col">
+                <h3 class="sub-h3">No app do paciente</h3>
+                <p class="sync-text" id="sync-patient-text">Treino A em andamento dentro da faixa liberada. Hidratação recomendada: +500 ml ao finalizar.</p>
+              </div>
+              <div class="sync-col">
+                <h3 class="sub-h3">No painel do médico</h3>
+                <p class="sync-text" id="sync-doctor-text">Pico de 152 bpm abaixo do teto de 158 bpm. Recuperação cardíaca prevista em 28 bpm no primeiro minuto.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: EDITORIAL UNBOXING & HARDWARE CRAFT -->
+    <section class="section unboxing-band">
+      <div class="container">
+        <div class="unboxing-grid">
+          <div class="unboxing-photo">
+            <img src="assets/stationery/papelaria-caixa-h9.jpg" alt="Caixa rígida Midnight Navy Encorpei Saúde com emblema Coroa Vital 360° e pulseira biométrica H9/H59" />
+          </div>
+          <div>
+            <h2 class="section-h2">Hardware sem distrações, projetado para uso contínuo.</h2>
+            <p class="section-lead">Sem tela para roubar sua atenção e sem recargas diárias. A pulseira H9/H59 trabalha em silêncio no seu pulso e entrega dados clínicos limpos para você e sua equipe.</p>
+            <div class="spec-rows">
+              <div class="spec-row">
+                <h3 class="sub-h3">Até 14 dias de autonomia em titânio leve</h3>
+                <span class="pane-sub" style="margin-top:0;">Confortável para dormir, nadar e treinar com carga pesada sem tirar do pulso.</span>
+              </div>
+              <div class="spec-row">
+                <h3 class="sub-h3">Leitura óptica contínua e ECG sob demanda</h3>
+                <span class="pane-sub" style="margin-top:0;">Frequência cardíaca, HRV noturna, SpO2, estágios do sono e carga cardiovascular.</span>
+              </div>
+              <div class="spec-row">
+                <h3 class="sub-h3">Ecossistema aberto com seus dispositivos</h3>
+                <span class="pane-sub" style="margin-top:0;">Sincronia nativa com Pulseira H9/H59, Apple Health, Garmin, Oura e Whoop.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 6: PHYSICIAN COMMAND CENTER & RBAC SIMULATOR -->
+    <section class="section" id="clinicas">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-h2">Seu médico acompanha 30 dias de evolução antes da consulta começar.</h2>
+          <p class="section-lead">Um painel dedicado aos profissionais de saúde com carteira triada por risco, prontuário vivo, alvos laboratoriais próprios e privacidade clínica por especialidade.</p>
+        </div>
+
+        <div class="doctor-banner">
+          <img id="img-doctor-panel" src="assets/landing-doctor-panel.jpg" alt="Médico analisando a carteira de pacientes em tempo real no Painel Encorpei Saúde" />
+        </div>
+
+        <div class="pillars-3">
+          <div class="pillar-col">
+            <h3 class="sub-h3" style="color:var(--gold);">Semáforo de risco em tempo real</h3>
+            <p class="sync-text">Pacientes com pressão MRPA fora do alvo ou perda de massa magra sobem ao topo da fila automaticamente.</p>
+          </div>
+          <div class="pillar-col">
+            <h3 class="sub-h3" style="color:var(--gold);">Briefing pré-consulta assistivo</h3>
+            <p class="sync-text">Síntese de 30 dias de ECG, sono, exames e adesão medicamentosa sem PII, pronta para validação médica conforme CFM.</p>
+          </div>
+          <div class="pillar-col">
+            <h3 class="sub-h3" style="color:var(--gold);">Alvos próprios em equipe</h3>
+            <p class="sync-text">Cardiologista define teto de 158 bpm e LDL abaixo de 70; nutri ajusta proteína; personal recebe os limites sem ver dados sigilosos.</p>
+          </div>
+        </div>
+
+        <div class="rbac-stage" id="especialidades">
+          <div>
+            <h3 class="sub-h3" style="font-size:1.2rem;">Cada especialidade visualiza apenas o que compete ao seu conselho</h3>
+            <p class="section-lead" style="margin-top:6px;">Selecione uma especialidade abaixo para simular o controle de acesso RBAC da LGPD no Painel Saúde.</p>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="Simular visão clínica por especialidade">
+            <button type="button" class="segmented-btn is-active" data-spec="cardiologia">Cardiologia</button>
+            <button type="button" class="segmented-btn" data-spec="nutricao">Nutrição</button>
+            <button type="button" class="segmented-btn" data-spec="endocrinologia">Endocrinologia</button>
+            <button type="button" class="segmented-btn" data-spec="personal">Personal Trainer</button>
+            <button type="button" class="segmented-btn" data-spec="fisioterapia">Fisioterapia</button>
+          </div>
+
+          <div class="rbac-cols" id="rbac-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 7: REGULATORY TRUST -->
+    <section class="section section-bordered" id="seguranca">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-h2">Segurança clínica pronta para escala.</h2>
+          <p class="section-lead">Arquitetura construída para clínicas exigentes no Brasil, combinando conformidade regulatória, isolamento de contas e hardware aberto.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-item">
+            <h3 class="sub-h3">LGPD Art. 11 e controle granular</h3>
+            <p>Consentimento explícito por profissional e por categoria de dado sensível, com trilha de auditoria e revogação imediata pelo paciente.</p>
+          </div>
+          <div class="trust-item">
+            <h3 class="sub-h3">Resolução CFM 2.454/2026</h3>
+            <p>Inteligência artificial estritamente assistiva com anonimização Zero-PII e validação humana obrigatória registrada em prontuário.</p>
+          </div>
+          <div class="trust-item">
+            <h3 class="sub-h3">ANVISA RDC 657 e 751</h3>
+            <p>Separação técnica rigorosa entre tendência óptica da pulseira e aferição validada em manguito, com orientação de emergência 192 fora de fila.</p>
+          </div>
+          <div class="trust-item">
+            <h3 class="sub-h3">Integração aberta com wearables</h3>
+            <p>Compatibilidade nativa com a Pulseira H9/H59, Apple HealthKit, Google Health Connect, Garmin, Oura e Whoop em uma única linha do tempo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING MONUMENTAL CTA -->
+    <section class="closing-band">
+      <div class="closing-inner">
+        <span class="cv-auto-wrap">
+          <img class="cv-blend" src="assets/logos/logo-09.jpg" alt="Emblema Coroa Vital 360°" width="90" height="90" style="width:90px;height:90px;" />
+        </span>
+        <div class="closing-wm">Encorpei <span class="saude-grad">Saúde</span></div>
+        <h2 class="section-h2">Experimente as duas plataformas integradas.</h2>
+        <p class="section-lead" style="margin-top:0;">Escolha seu perfil abaixo para abrir o portal de login e explorar a visão do paciente ou o painel do profissional.</p>
+        <div class="segmented" role="group" aria-label="Escolher perfil de acesso">
+          <button type="button" class="segmented-btn is-active" data-closing-role="patient">Sou paciente</button>
+          <button type="button" class="segmented-btn" data-closing-role="pro">Sou profissional de saúde</button>
+        </div>
+        <button type="button" class="btn-primary btn-lg" id="closing-login-btn">Continuar para o login</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="cv-medallion" style="width:26px;height:26px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>
+        <span><strong style="color:var(--text-primary);">Encorpei <span class="saude-grad">Saúde</span></strong> · Pulseira H9/H59, App do Paciente e Painel Multidisciplinar.</span>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="brandbook-coroa-vital.html">Brandbook e Papelaria</a>
+        <a class="footer-link" href="preview-paleta-encorpei.html?v=2">Galeria de Logos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE LOGIN PORTAL MODAL -->
+  <div class="login-modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="login-vault-shell">
+      <button type="button" class="modal-close-btn" id="close-login-btn" aria-label="Fechar janela de login">&times;</button>
+      <span class="cv-auto-wrap">
+        <img class="cv-blend" src="assets/logos/logo-09.jpg" alt="Coroa Vital 360°" width="76" height="76" style="width:76px;height:76px;" />
+      </span>
+      <div class="closing-wm">Encorpei <span class="saude-grad">Saúde</span></div>
+
+      <form class="login-card" id="login-modal-form">
+        <div style="text-align:center;">
+          <h3 class="sub-h3" id="login-modal-title" style="font-size:1.35rem;">Portal do paciente</h3>
+          <p class="pane-sub" id="login-modal-sub" style="margin:6px 0 0;">Acesso de demonstração: teste@teste.com.br · Senha: 123456</p>
+        </div>
+
+        <div class="segmented" style="width:100%;justify-content:center;" role="tablist">
+          <button type="button" class="segmented-btn is-active" style="flex:1;" data-modal-role="patient">Portal do paciente</button>
+          <button type="button" class="segmented-btn" style="flex:1;" data-modal-role="pro">Portal profissional</button>
+        </div>
+
+        <div>
+          <div class="field-lbl-row"><label for="modal-email" id="modal-email-lbl">E-mail ou CPF</label></div>
+          <input id="modal-email" type="email" class="enc-input" value="teste@teste.com.br" required />
+        </div>
+
+        <div>
+          <div class="field-lbl-row"><label for="modal-pass">Senha</label></div>
+          <div class="pass-wrap">
+            <input id="modal-pass" type="password" class="enc-input" value="123456" required />
+            <button type="button" class="pass-toggle" id="toggle-pass-btn">Mostrar</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;height:48px;font-size:var(--text-body);">Entrar no portal</button>
+
+        <div class="login-feedback" id="login-feedback">
+          Credenciais validadas para <strong id="feedback-role-lbl">Portal do paciente</strong>. Assim que aprovar esta Landing Page, aplicaremos o novo visual direto no aplicativo completo.
+          <div style="margin-top:8px;"><a class="footer-link" href="index.html">Abrir protótipo atual do sistema</a></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var state = {
+        theme: "dark",
+        physio: "treino",
+        phoneSkin: "mixed",
+        workoutDay: "seg",
+        waterMl: 2150,
+        waterGoal: 2800,
+        specialty: "cardiologia",
+        closingRole: "patient",
+        modalRole: "patient",
+        showPass: false
+      };
+
+      var WORKOUT_DAYS = {
+        seg: {
+          short: "Seg A",
+          title: "Treino A · Peito e Tríceps",
+          meta: "ACWR 1.08 · Teto <= 158 bpm",
+          items: [
+            { name: "1. Supino inclinado halteres", detail: "4x 8-10 · 30 kg · PR +2kg", status: "3/4 séries" },
+            { name: "2. Crucifixo máquina", detail: "3x 12 · 45 kg · RPE 8", status: "Previsto" },
+            { name: "3. Tríceps corda polia", detail: "3x 12 · 25 kg · Desc. 60s", status: "Previsto" }
+          ]
+        },
+        ter: {
+          short: "Ter B",
+          title: "Treino B · Costas e Bíceps",
+          meta: "Concluído · 16 séries válidas",
+          items: [
+            { name: "1. Puxada aberta frontal", detail: "4x 10 · 65 kg · PR +5kg", status: "4/4 OK" },
+            { name: "2. Remada articulada", detail: "4x 10 · 58 kg · RPE 8,5", status: "4/4 OK" },
+            { name: "3. Rosca direta barra W", detail: "3x 12 · 28 kg · Controle", status: "3/3 OK" }
+          ]
+        },
+        qua: {
+          short: "Qua Z2",
+          title: "Cardio Zona 2 e Core",
+          meta: "FC alvo 122-136 bpm · 45 min",
+          items: [
+            { name: "1. Bike ergométrica Z2", detail: "35 min · FC média 128 bpm", status: "Concluído" },
+            { name: "2. Prancha frontal ativa", detail: "3x 60s · Estabilidade", status: "Concluído" },
+            { name: "3. Mobilidade torácica", detail: "10 min · Liberação Fisio", status: "Concluído" }
+          ]
+        },
+        qui: {
+          short: "Qui C",
+          title: "Treino C · Pernas e Glúteo",
+          meta: "ACWR 1.08 · Carga progressiva",
+          items: [
+            { name: "1. Leg press 45°", detail: "4x 10 · 180 kg · PR +10kg", status: "4/4 OK" },
+            { name: "2. Cadeira flexora", detail: "4x 12 · 55 kg · RPE 8,5", status: "4/4 OK" },
+            { name: "3. Panturrilha em pé", detail: "4x 15 · 70 kg · Cadência", status: "4/4 OK" }
+          ]
+        },
+        sex: {
+          short: "Sex D",
+          title: "Treino D · Ombros e Braços",
+          meta: "Previsto · 14 séries",
+          items: [
+            { name: "1. Desenvolvimento halteres", detail: "4x 10 · 22 kg por lado", status: "Previsto" },
+            { name: "2. Elevação lateral cabo", detail: "4x 12 · 12 kg · Foco", status: "Previsto" },
+            { name: "3. Face pull corda", detail: "3x 15 · 20 kg · Postura", status: "Previsto" }
+          ]
+        }
+      };
+
+      var PHYSIO_MODES = {
+        repouso: {
+          label: "Repouso",
+          time: "09:40",
+          bpm: 58,
+          hrv: 64,
+          spo2: "98%",
+          kcal: "82 kcal/h",
+          colorDark: "#A7C7DC",
+          colorLight: "#2F6489",
+          status: "Ritmo sinusal estável e boa recuperação autonômica matinal.",
+          patient: "Prontidão 84/100 confirmada. Dia liberado para carga principal de treino de força.",
+          doctor: "FC basal de 58 bpm com HRV +6 ms acima da média de 14 dias. Sem arritmias registradas."
+        },
+        treino: {
+          label: "Treino",
+          time: "18:15",
+          bpm: 152,
+          hrv: 48,
+          spo2: "97%",
+          kcal: "540 kcal",
+          colorDark: "#E6C478",
+          colorLight: "#AD822D",
+          status: "Zona 3 controlada dentro do teto definido pelo cardiologista.",
+          patient: "Treino A em andamento dentro da faixa liberada. Hidratação recomendada: +500 ml ao finalizar.",
+          doctor: "Pico de 152 bpm abaixo do teto de 158 bpm. Recuperação cardíaca prevista em 28 bpm no 1o minuto."
+        },
+        sono: {
+          label: "Sono profundo",
+          time: "02:35",
+          bpm: 49,
+          hrv: 78,
+          spo2: "98%",
+          kcal: "58 kcal/h",
+          colorDark: "#3AD195",
+          colorLight: "#0D7E5F",
+          status: "Fase N3 consolidada com respiração regular e queda fisiológica da FC.",
+          patient: "2h 14m de sono profundo acumulado. Boa síntese proteica e regeneração muscular.",
+          doctor: "Dip noturno adequado sem eventos de dessaturação abaixo de 94%."
+        },
+        estresse: {
+          label: "Estresse",
+          time: "14:50",
+          bpm: 94,
+          hrv: 31,
+          spo2: "98%",
+          kcal: "112 kcal/h",
+          colorDark: "#F06C6C",
+          colorLight: "#BF3232",
+          status: "Elevação simpática detectada em repouso prolongado.",
+          patient: "Alerta suave de respiração guiada por 3 minutos para restaurar equilíbrio autonômico.",
+          doctor: "Pico de estresse diurno correlacionado ao registro de MRPA para acompanhamento preventivo."
+        }
+      };
+
+      var SPECIALTIES = {
+        cardiologia: {
+          title: "Cardiologia · Dr. Ricardo Mendes (CRM-SP 142.819)",
+          focus: "Acompanhamento de ritmo sinusal, pressão MRPA, lipídios avançados e teto seguro de esforço.",
+          allowed: ["ECG Derivação I e triagem de FA", "Curva MRPA e tempo no alvo", "Painel ApoB, LDL e Lp(a)", "Teto de frequência cardíaca no treino"],
+          hidden: ["Diário detalhado de receitas culinárias", "Notas privadas de fisioterapia ortopédica", "Caderneta de séries por aparelho"]
+        },
+        nutricao: {
+          title: "Nutrição Clínica · Dra. Camila Nogueira (CRN-3 48.210)",
+          focus: "Adesão proteica, leitura fotográfica TACO/TBCA, hidratação e composição corporal DEXA.",
+          allowed: ["Scanner de pratos IA e macros diários", "Meta proteica e curva de hidratação", "Evolução de massa magra e DEXA", "Exames nutricionais e glicemia"],
+          hidden: ["Traçados brutos de ECG e arritmia", "Prescrição medicamentosa cardiológica", "Laudos ortopédicos de lesão"]
+        },
+        endocrinologia: {
+          title: "Endocrinologia · Dra. Helena Castro (CRM-SP 168.402)",
+          focus: "Sensibilidade insulínica, protocolo metabólico GLP-1, tireoide e preservação de massa magra.",
+          allowed: ["HbA1c, HOMA-IR e relação TG/HDL", "Protocolo GLP-1 e curva de peso", "Preservação de massa magra", "Sono e perfil hormonal laboratorial"],
+          hidden: ["Detalhes de séries na academia", "Anotações privadas de reabilitação física", "Cardápio foto a foto não sinalizado"]
+        },
+        personal: {
+          title: "Educação Física · Prof. Lucas Andrade (CREF 094218-G/SP)",
+          focus: "Progressão de cargas em 70 aparelhos, controle de volume semanal ACWR e prontidão diária.",
+          allowed: ["Programação semanal e cargas", "Índice ACWR e prontidão diária", "Teto de FC liberado pelo médico", "Alertas de dor articular"],
+          hidden: ["Exames laboratoriais de sangue", "Traçados clínicos de ECG e arritmias", "Medicações e histórico cardiológico"]
+        },
+        fisioterapia: {
+          title: "Fisioterapia · Dra. Beatriz Lima (CREFITO-3 214.908)",
+          focus: "Prevenção de sobrecarga, mobilidade articular e retorno progressivo ao treino de força.",
+          allowed: ["Mapa de dor e mobilidade", "Carga semanal e índice ACWR", "Restrições de amplitude por exercício", "Qualidade do sono e recuperação"],
+          hidden: ["Exames lipídicos e endócrinos", "ECG clínico e pressão MRPA", "Registro detalhado de refeições"]
+        }
+      };
+
+      var TICKER_ITEMS = [
+        "<strong>Pulseira H9/H59</strong> · Telemetria contínua 24h",
+        "<strong>ECG Derivação I</strong> · Ritmo sinusal · 0 FA",
+        "<strong>Idade biológica</strong> · 34,2 anos (-3,8a)",
+        "<strong>Scanner de pratos IA</strong> · Base TACO/TBCA",
+        "<strong>70 aparelhos de academia</strong> · ACWR 1.08",
+        "<strong>Densitometria DEXA IA</strong> · Projeção de meta",
+        "<strong>LGPD Art. 11</strong> · RBAC por especialidade",
+        "<strong>CFM 2.454/2026</strong> · IA assistiva Zero-PII"
+      ];
+
+      function buildTicker() {
+        var html = TICKER_ITEMS.map(function (t) {
+          return '<span class="ticker-item"><span class="ticker-dot"></span><span>' + t + '</span></span>';
+        }).join("");
+        document.getElementById("ticker-track").innerHTML = html + html;
+      }
+
+      function themedPath(base) {
+        return state.theme === "light" ? base.replace(/\.jpg$/, "-light.jpg") : base;
+      }
+
+      function renderTheme() {
+        var isLight = state.theme === "light";
+        if (isLight) document.documentElement.setAttribute("data-theme", "light");
+        else document.documentElement.removeAttribute("data-theme");
+
+        document.getElementById("theme-toggle-btn").innerHTML = isLight
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>';
+
+        document.getElementById("img-hero-band").src = themedPath("assets/landing-hero-wristband.jpg");
+        document.getElementById("img-band-macro").src = themedPath("assets/landing-band-macro.jpg");
+        document.getElementById("img-doctor-panel").src = themedPath("assets/landing-doctor-panel.jpg");
+        renderPhysio();
+      }
+
+      function renderPhysio() {
+        var m = PHYSIO_MODES[state.physio];
+        var col = state.theme === "light" ? m.colorLight : m.colorDark;
+        document.getElementById("sensor-glow").style.setProperty("--sim-color", col);
+        document.getElementById("sensor-cap-title").textContent = "Sensor Óptico H9 / H59 · " + m.label + " (" + m.time + ")";
+        document.getElementById("sensor-cap-sub").textContent = m.status;
+        document.getElementById("ecg-mode-title").textContent = "Osciloscópio ECG Derivação I · " + m.label;
+        var bpmEl = document.getElementById("ecg-bpm-readout");
+        bpmEl.textContent = m.bpm + " bpm";
+        bpmEl.style.color = col;
+        var kpiBpm = document.getElementById("kpi-bpm");
+        kpiBpm.textContent = m.bpm + " bpm";
+        kpiBpm.style.color = col;
+        document.getElementById("kpi-hrv").textContent = m.hrv + " ms";
+        document.getElementById("kpi-spo2").textContent = m.spo2 + " · " + m.kcal;
+        document.getElementById("sync-patient-text").textContent = m.patient;
+        document.getElementById("sync-doctor-text").textContent = m.doctor;
+
+        document.querySelectorAll("[data-physio]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-physio") === state.physio);
+        });
+      }
+
+      function phoneTabBar(activeKey) {
+        return (
+          '<div class="ph-tabbar">' +
+            '<span class="ph-tab-item ' + (activeKey === "hoje" ? "is-act" : "") + '">Hoje</span>' +
+            '<span class="ph-tab-item ' + (activeKey === "treinos" ? "is-act" : "") + '">Treinos</span>' +
+            '<span class="ph-tab-360 ' + (activeKey === "360" ? "is-act" : "") + '">360°</span>' +
+            '<span class="ph-tab-item ' + (activeKey === "nutri" ? "is-act" : "") + '">Nutri</span>' +
+            '<span class="ph-tab-item">Mais</span>' +
+          '</div>'
+        );
+      }
+
+      function skinClass(idx) {
+        if (state.phoneSkin === "dark") return "is-phone-dark";
+        if (state.phoneSkin === "light") return "is-phone-light";
+        return idx === 0 ? "is-phone-dark" : "is-phone-light";
+      }
+
+      function renderPhonesGallery() {
+        var waterPct = Math.min(100, Math.round((state.waterMl / state.waterGoal) * 100));
+        var wd = WORKOUT_DAYS[state.workoutDay] || WORKOUT_DAYS.seg;
+
+        var phone1 =
+          '<div class="phone-unit">' +
+            '<div class="mock-phone"><div class="mock-screen ' + skinClass(0) + '">' +
+              '<div class="ph-demo-bar"><span>Demonstração · dados fictícios</span><span>Sair</span></div>' +
+              '<div class="ph-body">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                  '<div><div class="ph-sub">Bom dia,</div><div class="ph-title">Carlos Eduardo</div></div>' +
+                  '<span class="cv-medallion" style="width:26px;height:26px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>' +
+                '</div>' +
+                '<div class="ph-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                  '<div>' +
+                    '<div class="ph-kv-lbl">Prontidão Encorpei</div>' +
+                    '<div class="ph-kv-val" style="font-size:17px;color:var(--ph-gold);">84 <span style="font-size:10px;color:var(--ph-muted);font-weight:600;">/ 100</span></div>' +
+                    '<div class="ph-kv-sub">Sono 7h 24m · HRV +6 ms</div>' +
+                  '</div>' +
+                  '<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">' +
+                    '<circle cx="22" cy="22" r="17" fill="none" stroke="var(--ph-card2)" stroke-width="4"/>' +
+                    '<circle cx="22" cy="22" r="17" fill="none" stroke="var(--ph-gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="17.1" transform="rotate(-90 22 22)"/>' +
+                    '<text x="22" y="25.5" text-anchor="middle" fill="var(--ph-txt)" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11">84</text>' +
+                  '</svg>' +
+                '</div>' +
+                '<div class="ph-grid-2">' +
+                  '<div class="ph-card"><div class="ph-kv-lbl">FC Repouso</div><div class="ph-kv-val" style="color:var(--ph-ice);">58 bpm</div><div class="ph-kv-sub">0 FA em 30d</div></div>' +
+                  '<div class="ph-card"><div class="ph-kv-lbl">HRV Noturna</div><div class="ph-kv-val" style="color:var(--ph-ok);">64 ms</div><div class="ph-kv-sub">+6 ms vs 14d</div></div>' +
+                  '<div class="ph-card">' +
+                    '<div class="ph-kv-lbl">Hidratação</div>' +
+                    '<div class="ph-kv-val" id="ph1-water-val">' + state.waterMl + ' ml</div>' +
+                    '<div class="ph-kv-sub" id="ph1-water-pct">' + waterPct + '% da meta</div>' +
+                    '<button type="button" class="ph-mini-btn" data-add-water="250">+250 ml</button>' +
+                  '</div>' +
+                  '<div class="ph-card">' +
+                    '<div class="ph-kv-lbl">Proteína hoje</div>' +
+                    '<div class="ph-kv-val" style="color:var(--ph-gold);">114 g</div>' +
+                    '<div class="ph-kv-sub">Meta 160 g · TACO</div>' +
+                    '<div class="ph-bar-track"><div class="ph-bar-fill" style="width:71%;"></div></div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="ph-card">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+                    '<span class="ph-kv-lbl">ECG Derivação I · H9/H59</span><span style="font-size:9px;color:var(--ph-ok);font-weight:700;">Sinusal</span>' +
+                  '</div>' +
+                  '<svg width="100%" height="34" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true">' +
+                    '<path d="M0 22 H24 Q28 19 32 22 H40 L43 25 L47 5 L51 29 L54 22 H62 Q68 15 74 22 H112 Q116 19 120 22 H128 L131 25 L135 5 L139 29 L142 22 H150 Q156 15 162 22 H220" fill="none" stroke="var(--ph-ice)" stroke-width="1.6" stroke-linejoin="round"/>' +
+                  '</svg>' +
+                '</div>' +
+                '<div class="ph-card" style="display:flex;justify-content:space-between;align-items:center;">' +
+                  '<div><div class="ph-kv-val" style="font-size:11px;margin:0;">Treino A · Peito e Tríceps</div><div class="ph-kv-sub">Teto cardio &lt;= 158 bpm</div></div>' +
+                  '<span style="font-size:9.5px;color:var(--ph-gold);font-weight:700;">Hoje</span>' +
+                '</div>' +
+              '</div>' +
+              phoneTabBar("hoje") +
+            '</div></div>' +
+            '<div class="phone-caption"><div class="phone-caption-title">Visão do dia</div><div class="phone-caption-sub">Acompanhe prontidão, ECG e hidratação.</div></div>' +
+          '</div>';
+
+        var phone2 =
+          '<div class="phone-unit">' +
+            '<div class="mock-phone"><div class="mock-screen ' + skinClass(1) + '">' +
+              '<div class="ph-demo-bar"><span>Demonstração · dados fictícios</span><span>Sair</span></div>' +
+              '<div class="ph-body">' +
+                '<div><div class="ph-title">Treinos</div><div class="ph-sub">Programação semanal aberta, cargas e ACWR.</div></div>' +
+                '<div class="ph-day-row">' +
+                  Object.keys(WORKOUT_DAYS).map(function (dk) {
+                    var item = WORKOUT_DAYS[dk];
+                    return '<button type="button" class="ph-day-btn ' + (state.workoutDay === dk ? "is-active" : "") + '" data-workout-day="' + dk + '">' + item.short.replace(" ", "<br/>") + '</button>';
+                  }).join("") +
+                '</div>' +
+                '<div class="ph-card" style="display:flex;justify-content:space-between;align-items:center;">' +
+                  '<div><div class="ph-kv-val" style="font-size:11.5px;margin:0;" id="ph2-wk-title">' + wd.title + '</div><div class="ph-kv-sub" id="ph2-wk-meta">' + wd.meta + '</div></div>' +
+                  '<span style="font-size:9.5px;color:var(--ph-ok);font-weight:700;">Ótimo</span>' +
+                '</div>' +
+                '<div class="ph-card">' +
+                  wd.items.map(function (ex) {
+                    return (
+                      '<div class="ph-list-row">' +
+                        '<div><div style="font-weight:700;color:var(--ph-txt);">' + ex.name + '</div><div class="ph-kv-sub">' + ex.detail + '</div></div>' +
+                        '<span style="font-size:9px;font-weight:700;color:var(--ph-gold);white-space:nowrap;">' + ex.status + '</span>' +
+                      '</div>'
+                    );
+                  }).join("") +
+                '</div>' +
+                '<div class="ph-card">' +
+                  '<div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;margin-bottom:5px;"><span>Volume semanal</span><span style="color:var(--ph-ice);">42 séries</span></div>' +
+                  '<div style="display:flex;flex-direction:column;gap:5px;font-size:9px;color:var(--ph-muted);">' +
+                    '<div>Peito · 14 séries<div class="ph-bar-track"><div class="ph-bar-fill" style="width:82%;"></div></div></div>' +
+                    '<div>Costas · 16 séries<div class="ph-bar-track"><div class="ph-bar-fill" style="width:94%;"></div></div></div>' +
+                    '<div>Pernas · 12 séries<div class="ph-bar-track"><div class="ph-bar-fill" style="width:74%;"></div></div></div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              phoneTabBar("treinos") +
+            '</div></div>' +
+            '<div class="phone-caption"><div class="phone-caption-title">Treinos da semana</div><div class="phone-caption-sub">Registre cargas, séries e volume ACWR.</div></div>' +
+          '</div>';
+
+        var phone3 =
+          '<div class="phone-unit">' +
+            '<div class="mock-phone"><div class="mock-screen ' + skinClass(2) + '">' +
+              '<div class="ph-demo-bar"><span>Demonstração · dados fictícios</span><span>Sair</span></div>' +
+              '<div class="ph-body">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                  '<div><div class="ph-title">Nutrição</div><div class="ph-sub">Leitura por foto TACO/TBCA.</div></div>' +
+                  '<span style="font-size:9.5px;font-weight:700;color:var(--ph-gold);">Prato IA</span>' +
+                '</div>' +
+                '<div class="ph-grid-2">' +
+                  '<div class="ph-card"><div class="ph-kv-lbl">Calorias</div><div class="ph-kv-val">1.355</div><div class="ph-kv-sub">Meta 2.250 kcal</div></div>' +
+                  '<div class="ph-card"><div class="ph-kv-lbl">Proteína</div><div class="ph-kv-val" style="color:var(--ph-gold);">114 g</div><div class="ph-kv-sub">71% · Alvo 160g</div></div>' +
+                  '<div class="ph-card"><div class="ph-kv-lbl">Carboidratos</div><div class="ph-kv-val" style="color:var(--ph-ice);">142 g</div><div class="ph-kv-sub">Alvo 210 g</div></div>' +
+                  '<div class="ph-card"><div class="ph-kv-lbl">Gorduras</div><div class="ph-kv-val" style="color:var(--ph-ok);">38 g</div><div class="ph-kv-sub">Alvo 65 g</div></div>' +
+                '</div>' +
+                '<div class="ph-card" style="display:flex;align-items:center;gap:9px;">' +
+                  '<img src="assets/meal-salmon.jpg" alt="Salmão e quinoa" style="width:42px;height:42px;border-radius:9px;object-fit:cover;flex-shrink:0;" />' +
+                  '<div style="min-width:0;"><div style="font-size:10.5px;font-weight:700;color:var(--ph-txt);">Salmão + Quinoa IA</div><div class="ph-kv-sub">48g P · 590 kcal · 12:40</div></div>' +
+                '</div>' +
+                '<div class="ph-card" style="display:flex;align-items:center;gap:9px;">' +
+                  '<img src="assets/meal-chicken.jpg" alt="Frango e legumes" style="width:42px;height:42px;border-radius:9px;object-fit:cover;flex-shrink:0;" />' +
+                  '<div style="min-width:0;"><div style="font-size:10.5px;font-weight:700;color:var(--ph-txt);">Frango + Legumes</div><div class="ph-kv-sub">42g P · 460 kcal · 19:20</div></div>' +
+                '</div>' +
+                '<div class="ph-card">' +
+                  '<div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;"><span>Hidratação do dia</span><span id="ph3-water-val" style="color:var(--ph-ice);">' + state.waterMl + ' / ' + state.waterGoal + ' ml</span></div>' +
+                  '<div class="ph-bar-track"><div class="ph-bar-fill" id="ph3-water-bar" style="width:' + waterPct + '%;"></div></div>' +
+                '</div>' +
+              '</div>' +
+              phoneTabBar("nutri") +
+            '</div></div>' +
+            '<div class="phone-caption"><div class="phone-caption-title">Nutrição e Prato IA</div><div class="phone-caption-sub">Escaneie refeições pela base TACO/TBCA.</div></div>' +
+          '</div>';
+
+        var phone4 =
+          '<div class="phone-unit">' +
+            '<div class="mock-phone"><div class="mock-screen ' + skinClass(3) + '">' +
+              '<div class="ph-demo-bar"><span>Demonstração · dados fictícios</span><span>Sair</span></div>' +
+              '<div class="ph-body">' +
+                '<div><div class="ph-title">Minha saúde 360°</div><div class="ph-sub">Exames no alvo do médico e longevidade.</div></div>' +
+                '<div class="ph-card">' +
+                  '<div style="font-size:11px;font-weight:800;color:var(--ph-txt);">Pulseira H9/H59 sincronizada</div>' +
+                  '<div class="ph-kv-sub" style="margin:3px 0 8px;">ECG, HRV, sono e exames integrados com 5 especialistas via LGPD.</div>' +
+                  '<button type="button" class="ph-mini-btn" style="padding:7px 10px;font-size:10px;" data-open-login="patient">Abrir prontuário 360° &rarr;</button>' +
+                '</div>' +
+                '<div class="ph-grid-2">' +
+                  '<div class="ph-card"><div class="ph-kv-lbl">Idade biológica</div><div class="ph-kv-val" style="color:var(--ph-gold);">34,2 anos</div><div class="ph-kv-sub">-3,8a cronológica</div></div>' +
+                  '<div class="ph-card"><div class="ph-kv-lbl">Meta DEXA</div><div class="ph-kv-val" style="color:var(--ph-ice);">78,0 kg</div><div class="ph-kv-sub">Hoje 81,2 · Mar/27</div></div>' +
+                '</div>' +
+                '<div class="ph-card">' +
+                  '<div class="ph-kv-lbl" style="margin-bottom:3px;">Exames no alvo do médico</div>' +
+                  '<div class="ph-list-row"><span>ApoB</span><strong style="color:var(--ph-ok);">68 mg/dL · Ótimo</strong></div>' +
+                  '<div class="ph-list-row"><span>Colesterol LDL</span><strong style="color:var(--ph-gold);">92 · Alvo &lt; 70</strong></div>' +
+                  '<div class="ph-list-row"><span>HOMA-IR</span><strong style="color:var(--ph-ok);">1,24 · Ótimo</strong></div>' +
+                '</div>' +
+                '<div class="ph-card">' +
+                  '<div class="ph-kv-lbl">Equipe conectada (RBAC LGPD)</div>' +
+                  '<div class="ph-kv-sub" style="color:var(--ph-txt);font-weight:600;margin-top:3px;">Dr. Ricardo (Cardio) · Dra. Camila (Nutri) · Prof. Lucas</div>' +
+                '</div>' +
+              '</div>' +
+              phoneTabBar("360") +
+            '</div></div>' +
+            '<div class="phone-caption"><div class="phone-caption-title">Visão 360° e Exames</div><div class="phone-caption-sub">Conecte biomarcadores e sua equipe médica.</div></div>' +
+          '</div>';
+
+        document.getElementById("phones-gallery").innerHTML = phone1 + phone2 + phone3 + phone4;
+        document.querySelectorAll("[data-phone-skin]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-phone-skin") === state.phoneSkin);
+        });
+      }
+
+      function renderRbac() {
+        var sp = SPECIALTIES[state.specialty];
+        document.getElementById("rbac-output").innerHTML =
+          '<div>' +
+            '<h3 class="sub-h3">' + sp.title + '</h3>' +
+            '<p class="sync-text">' + sp.focus + '</p>' +
+            '<ul class="rbac-list">' +
+              sp.allowed.map(function (it) {
+                return '<li><span>' + it + '</span><span class="pane-accent-ok">Liberado</span></li>';
+              }).join("") +
+            '</ul>' +
+          '</div>' +
+          '<div>' +
+            '<h3 class="sub-h3">Ocultado automaticamente pela LGPD</h3>' +
+            '<p class="sync-text">Protegido pelo princípio de necessidade clínica e sigilo por conselho.</p>' +
+            '<ul class="rbac-list">' +
+              sp.hidden.map(function (it) {
+                return '<li><span>' + it + '</span><span class="pane-accent-gold">Bloqueado</span></li>';
+              }).join("") +
+            '</ul>' +
+          '</div>';
+
+        document.querySelectorAll("[data-spec]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-spec") === state.specialty);
+        });
+      }
+
+      function renderModalRole() {
+        var isPro = state.modalRole === "pro";
+        document.getElementById("login-modal-title").textContent = isPro ? "Portal profissional" : "Portal do paciente";
+        document.getElementById("modal-email-lbl").textContent = isPro ? "E-mail profissional" : "E-mail ou CPF";
+        document.getElementById("feedback-role-lbl").textContent = isPro ? "Portal profissional" : "Portal do paciente";
+        document.querySelectorAll("[data-modal-role]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-modal-role") === state.modalRole);
+        });
+      }
+
+      function openLoginModal(role) {
+        state.modalRole = role || "patient";
+        document.getElementById("login-feedback").classList.remove("is-visible");
+        renderModalRole();
+        document.getElementById("login-modal").classList.add("is-open");
+      }
+
+      function closeLoginModal() {
+        document.getElementById("login-modal").classList.remove("is-open");
+      }
+
+      /* Physiological McSharry Lead I ECG Generator */
+      function sampleEcg(t, bpm) {
+        var rr = 60 / bpm;
+        var k0 = Math.round(t / rr);
+        var sum = 0;
+        for (var k = k0 - 1; k <= k0 + 1; k++) {
+          var dt = t - (k * rr + 0.022 * Math.sin(k * 1.15));
+          if (Math.abs(dt) > 0.55) continue;
+          sum += 0.13 * Math.exp(-0.5 * Math.pow((dt + 0.16) / 0.022, 2));
+          sum -= 0.11 * Math.exp(-0.5 * Math.pow((dt + 0.024) / 0.006, 2));
+          sum += 1.22 * Math.exp(-0.5 * Math.pow(dt / 0.009, 2));
+          sum -= 0.28 * Math.exp(-0.5 * Math.pow((dt - 0.024) / 0.008, 2));
+          var ts = dt < 0.24 ? 0.042 : 0.028;
+          sum += 0.31 * Math.exp(-0.5 * Math.pow((dt - 0.24) / ts, 2));
+        }
+        return sum + 0.018 * Math.sin(t * 1.3);
+      }
+
+      var startMs = performance.now();
+      var lastBpmTick = 0;
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function fitCanvas(cv) {
+        var r = cv.getBoundingClientRect();
+        if (r.width < 12 || r.height < 12) return null;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
+        if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+        return { ctx: cv.getContext("2d"), w: r.width, h: r.height, dpr: dpr };
+      }
+
+      function drawHeroBeam(now) {
+        var cv = document.getElementById("hero-bio-canvas");
+        var info = fitCanvas(cv);
+        if (!info) return;
+        var ctx = info.ctx, w = info.w, h = info.h;
+        var isLight = state.theme === "light";
+        ctx.save();
+        ctx.scale(info.dpr, info.dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        var elapsed = (now - startMs) / 1000;
+        var frac = reducedMotion ? 0.72 : (elapsed % 7.4) / 7.4;
+        var headX = frac * w;
+        var baseY = Math.min(h * 0.495, 386);
+        var totalSec = Math.max(4.6, w / 215);
+
+        var g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, "rgba(230, 196, 120, 0.02)");
+        g.addColorStop(Math.max(0.01, Math.min(0.98, frac - 0.24)), isLight ? "rgba(173, 130, 45, 0.11)" : "rgba(230, 196, 120, 0.17)");
+        g.addColorStop(Math.max(0.02, Math.min(0.99, frac)), isLight ? "rgba(47, 100, 137, 0.55)" : "#A7C7DC");
+        g.addColorStop(Math.min(1, frac + 0.015), "rgba(167, 199, 220, 0)");
+
+        ctx.beginPath();
+        for (var x = 0; x <= headX; x += 2) {
+          var y = baseY - sampleEcg((x / w) * totalSec, 60) * 28;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.8;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+
+        var hy = baseY - sampleEcg((headX / w) * totalSec, 60) * 28;
+        ctx.beginPath();
+        ctx.arc(headX, hy, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? "#2F6489" : "#F5DF9E";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSimEcg(now) {
+        var cv = document.getElementById("sim-ecg-canvas");
+        var info = fitCanvas(cv);
+        if (!info) return;
+        var ctx = info.ctx, w = info.w, h = info.h;
+        var m = PHYSIO_MODES[state.physio];
+        var isLight = state.theme === "light";
+        var col = isLight ? m.colorLight : m.colorDark;
+
+        ctx.save();
+        ctx.scale(info.dpr, info.dpr);
+        ctx.fillStyle = isLight ? "#F4F8FC" : "#080F18";
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = isLight ? "rgba(47, 100, 137, 0.10)" : "rgba(167, 199, 220, 0.075)";
+        ctx.lineWidth = 1;
+        for (var gx = 0; gx <= w; gx += 24) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+        for (var gy = 0; gy <= h; gy += 24) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+        var sweepSec = 4.6;
+        var elapsed = reducedMotion ? 3.2 : (now - startMs) / 1000;
+        var pass = Math.floor(elapsed / sweepSec) + 1;
+        var sx = ((elapsed % sweepSec) / sweepSec) * w;
+        var gap = 26, baseY = h * 0.67, amp = h * 0.44;
+
+        function seg(x0, x1, pNum, alpha) {
+          if (x1 <= x0 + 1) return;
+          ctx.beginPath();
+          for (var x = x0; x <= x1; x += 1.4) {
+            var y = baseY - sampleEcg(pNum * sweepSec + (x / w) * sweepSec, m.bpm) * amp;
+            if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = alpha;
+          ctx.lineWidth = alpha > 0.7 ? 2.2 : 1.4;
+          ctx.lineJoin = "round";
+          ctx.stroke();
+        }
+        if (sx + gap < w) seg(sx + gap, w, pass - 1, 0.30);
+        seg(Math.max(0, sx + gap - w), sx, pass, 0.98);
+
+        var hy = baseY - sampleEcg(pass * sweepSec + (sx / w) * sweepSec, m.bpm) * amp;
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = isLight ? "#0E1824" : "#F5DF9E";
+        ctx.beginPath();
+        ctx.arc(sx, hy, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function tick(now) {
+        drawHeroBeam(now);
+        drawSimEcg(now);
+        if (!reducedMotion && now - lastBpmTick > 2200) {
+          lastBpmTick = now;
+          var seq = [58, 59, 58, 57, 58, 60];
+          var el = document.getElementById("live-hero-bpm");
+          if (el) el.textContent = seq[Math.floor(now / 2200) % seq.length] + " bpm";
+        }
+        if (!reducedMotion) window.requestAnimationFrame(tick);
+      }
+
+      /* Scroll-aware Header */
+      function onScroll() {
+        var nav = document.getElementById("site-nav");
+        nav.classList.toggle("is-scrolled", window.scrollY > 24);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      /* Global Click Handlers */
+      document.addEventListener("click", function (e) {
+        var physioBtn = e.target.closest("[data-physio]");
+        if (physioBtn) {
+          state.physio = physioBtn.getAttribute("data-physio");
+          renderPhysio();
+          return;
+        }
+        var skinBtn = e.target.closest("[data-phone-skin]");
+        if (skinBtn) {
+          state.phoneSkin = skinBtn.getAttribute("data-phone-skin");
+          renderPhonesGallery();
+          return;
+        }
+        var dayBtn = e.target.closest("[data-workout-day]");
+        if (dayBtn) {
+          state.workoutDay = dayBtn.getAttribute("data-workout-day");
+          renderPhonesGallery();
+          return;
+        }
+        var waterBtn = e.target.closest("[data-add-water]");
+        if (waterBtn) {
+          state.waterMl = Math.min(4000, state.waterMl + 250);
+          renderPhonesGallery();
+          return;
+        }
+        var specBtn = e.target.closest("[data-spec]");
+        if (specBtn) {
+          state.specialty = specBtn.getAttribute("data-spec");
+          renderRbac();
+          return;
+        }
+        var closingRoleBtn = e.target.closest("[data-closing-role]");
+        if (closingRoleBtn) {
+          state.closingRole = closingRoleBtn.getAttribute("data-closing-role");
+          document.querySelectorAll("[data-closing-role]").forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-closing-role") === state.closingRole);
+          });
+          return;
+        }
+        var openLoginBtn = e.target.closest("[data-open-login]");
+        if (openLoginBtn) {
+          openLoginModal(openLoginBtn.getAttribute("data-open-login"));
+          return;
+        }
+        if (e.target.closest("#closing-login-btn")) {
+          openLoginModal(state.closingRole);
+          return;
+        }
+        var modalRoleBtn = e.target.closest("[data-modal-role]");
+        if (modalRoleBtn) {
+          state.modalRole = modalRoleBtn.getAttribute("data-modal-role");
+          renderModalRole();
+          return;
+        }
+        if (e.target.closest("#close-login-btn") || e.target.id === "login-modal") {
+          closeLoginModal();
+          return;
+        }
+        if (e.target.closest("#toggle-pass-btn")) {
+          state.showPass = !state.showPass;
+          document.getElementById("modal-pass").type = state.showPass ? "text" : "password";
+          document.getElementById("toggle-pass-btn").textContent = state.showPass ? "Ocultar" : "Mostrar";
+          return;
+        }
+        if (e.target.closest("#theme-toggle-btn")) {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          renderTheme();
+        }
+      });
+
+      document.getElementById("login-modal-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("login-feedback").classList.add("is-visible");
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLoginModal();
+      });
+
+      buildTicker();
+      renderTheme();
+      renderPhonesGallery();
+      renderRbac();
+      onScroll();
+      window.requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

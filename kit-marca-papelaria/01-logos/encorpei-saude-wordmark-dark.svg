@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="640" height="120" role="img" aria-label="Encorpei Saúde">
+  <defs>
+    <linearGradient id="saudeGradDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5DF9E"/>
+      <stop offset="28%" stop-color="#E6C478"/>
+      <stop offset="52%" stop-color="#DCDFD8"/>
+      <stop offset="76%" stop-color="#B3D1E4"/>
+      <stop offset="100%" stop-color="#9AC0DA"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="120" fill="none"/>
+  <text x="20" y="76" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="800" letter-spacing="-2.2" fill="#F5F8FC">Encorpei</text>
+  <text x="330" y="76" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="800" letter-spacing="-2.2" fill="url(#saudeGradDark)">Saúde</text>
+  <text x="22" y="106" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" letter-spacing="4.2" fill="#8499AE">ACOMPANHAMENTO CLÍNICO E LONGEVIDADE 360°</text>
+</svg>
