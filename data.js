@@ -64,15 +64,15 @@
   var DEMO_ACCOUNTS = {
     patient: {
       name: "Carlos Eduardo Ferreira",
-      email: "carlos.ferreira@encorpei.com.br",
-      pass: "Encorpei@2026"
+      email: "teste@teste.com.br",
+      pass: "123456"
     },
     pro: {
-      cardiologista: { name: "Dr. Ricardo Mendes", email: "ricardo.mendes@institutoencorpei.med.br", reg: "CRM-SP 142.819", mfa: "482 910" },
-      endocrinologista: { name: "Dra. Camila Duarte", email: "camila.duarte@institutoencorpei.med.br", reg: "CRM-SP 168.402", mfa: "731 504" },
-      nutricionista: { name: "Marina Costa", email: "marina.costa@institutoencorpei.med.br", reg: "CRN-3 54.120", mfa: "294 618" },
-      fisioterapeuta: { name: "Rafael Lima", email: "rafael.lima@institutoencorpei.med.br", reg: "CREFITO-3 219.440-F", mfa: "815 390" },
-      personal: { name: "Lucas Prado", email: "lucas.prado@institutoencorpei.med.br", reg: "CREF 098.211-G/SP", mfa: "604 127" }
+      cardiologista: { name: "Dr. Ricardo Mendes", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 142.819", mfa: "482 910" },
+      endocrinologista: { name: "Dra. Camila Duarte", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 168.402", mfa: "731 504" },
+      nutricionista: { name: "Marina Costa", email: "teste@teste.com.br", pass: "123456", reg: "CRN-3 54.120", mfa: "294 618" },
+      fisioterapeuta: { name: "Rafael Lima", email: "teste@teste.com.br", pass: "123456", reg: "CREFITO-3 219.440-F", mfa: "815 390" },
+      personal: { name: "Lucas Prado", email: "teste@teste.com.br", pass: "123456", reg: "CREF 098.211-G/SP", mfa: "604 127" }
     }
   };
 

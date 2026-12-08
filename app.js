@@ -1450,7 +1450,13 @@
       return;
     }
     if (f.id === "login-patient-form") {
-      s.auth = { isAuthenticated: true, role: "patient", displayName: s.patient.name, email: f.email.value.trim(), reg: "", mfaVerified: false };
+      var pEmail = (f.email.value || "").trim().toLowerCase();
+      var pPass = (f.password.value || "").trim();
+      if (pEmail !== "teste@teste.com.br" || pPass !== "123456") {
+        showToast("E-mail ou senha inválidos. Use teste@teste.com.br e senha 123456.");
+        return;
+      }
+      s.auth = { isAuthenticated: true, role: "patient", displayName: s.patient.name, email: pEmail, reg: "", mfaVerified: false };
       s.ui.route = "patient";
       s.ui.workspace = "patient";
       s.ui.patientPage = "hoje";
@@ -1460,9 +1466,15 @@
       return;
     }
     if (f.id === "login-pro-form") {
+      var proEmail = (f.email.value || "").trim().toLowerCase();
+      var proPass = (f.password.value || "").trim();
+      if (proEmail !== "teste@teste.com.br" || proPass !== "123456") {
+        showToast("E-mail ou senha inválidos. Use teste@teste.com.br e senha 123456.");
+        return;
+      }
       var chosenSpec = s.ui.loginSpecialty || "cardiologista";
       var spObj = s.specialties[chosenSpec];
-      s.auth = { isAuthenticated: true, role: "pro", displayName: spObj.doctorName, email: f.email.value.trim(), reg: spObj.doctorReg, mfaVerified: true };
+      s.auth = { isAuthenticated: true, role: "pro", displayName: spObj.doctorName, email: proEmail, reg: spObj.doctorReg, mfaVerified: true };
       s.ui.proSpecialty = chosenSpec;
       s.ui.proRecordTab = Data.SPECIALTY_RBAC[chosenSpec].allowedTabs[0].id;
       s.ui.route = "pro";
