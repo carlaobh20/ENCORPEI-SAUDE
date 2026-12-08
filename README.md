@@ -1,68 +1,50 @@
-# Encorpei Saúde v7.3 — Plataforma B2B2C de Saúde, Longevidade e Acompanhamento Clínico
+# Encorpei Saúde
 
-Plataforma integrada **Paciente + Profissionais de Saúde** (Cardiologista, Endocrinologista, Nutricionista, Fisioterapeuta e Personal Trainer), com telemetria contínua da **Pulseira H9/H59**, scanner de pratos por foto (IA + TACO/TBCA), ficha semanal completa de treinos, composição corporal com DEXA IA, exames longitudinais no alvo do médico e **Painel Saúde** com controle de acesso por especialidade (**RBAC LGPD**).
+Plataforma em construção para acompanhamento da pessoa e conexão com profissionais. O Encorpei Mamãe permanece separado. Este repositório contém duas experiências distintas:
 
----
+- **`/`**: protótipo com dados fictícios, para demonstração visual. Seus logins, leituras de exame, ECG, supostas análises de IA e dados clínicos não representam operação real. Não inserir dados de pacientes.
+- **`/plataforma/`**: primeira implementação de contas, modelos de acompanhamento, convites, compartilhamento e registros. Ainda está em implantação e não foi liberada para uso clínico nem para dados reais.
 
-## Principais Recursos (v7.3)
+## O que foi implementado na nova área
 
-- **Landing Page Viva & Login Duplo Premium:** osciloscópio fisiológico de **ECG Derivação I** em varredura real de monitor cardíaco (`25 mm/s · 10 mm/mV`), simulador fisiológico da Pulseira H9/H59 (`Sono Profundo`, `Treino Zona 4`, `Almoço IA`, `Alerta Clínico`), alternância automática de fotografia entre **Modo Escuro** e **Modo Claro**, e contas isoladas (**Área do Paciente** × **Painel Saúde**).
-- **Design Dourado Champagne Clean:** paleta dourado champagne claro com sombreamento dourado multicamada nos cards, botão único de tema com ícone **Sol / Lua**, Modo Escuro Obsidian e Modo Claro Marfim, 100% responsivo em Desktop, Mobile real (`390×844`) e simulador de iPhone integrado.
-- **Pulseira H9/H59, ECG ao Vivo & BLE/CSV:** driver Web Bluetooth (`wearable-h59.js`, protocolo Colmi UART `6e40fff0` + GATT `0x180D`), importador de CSV com prévia e deduplicação, osciloscópio ECG fisiológico ao vivo (modelo gaussiano de McSharry com adaptação QT de Bazett e HRV real), Zonas Z1–Z5, HRV, SpO₂, sono e MRPA validado vs. estimativa óptica.
-- **Nutrição & Foto do Prato (IA):** leitura de foto do prato com ajuste de gramatura (TACO/TBCA), lista de refeições um a um com miniatura e **Somatória Consolidada do Dia**.
-- **Treinos, Programação Semanal & Mapa da Semana:** quadro semanal aberto em largura total (`Segunda` a `Domingo`, identificando claramente `Treino A`, `Treino B`, `Cardio + Core`, `Treino C`, `Treino D`, `Cardio Z2` e `Sem treino`), ficha completa aberta sem caixa presa, cronômetro automático de descanso, PRs, volume semanal, ACWR, dor EVA e alternância em 1 clique para **Mapa completo da semana**.
-- **Corpo, Meta & DEXA IA:** curva de jornada até a meta de peso com projeção de data, composição corporal (Massa Muscular vs. Gordura), RCE, idade biológica estimada e leitura IA de Densitometria Óssea (DEXA).
-- **Exames, Rotina, Bem-Estar & LGPD:** alvos personalizados pelo médico (somente leitura para o paciente com solicitação de revisão), check-in `"Como estou agora?"` com triagem de 6 sinais de alarme (192 sempre fora de fila), modo **Cuidador / Familiar** somente leitura revogável, **Resumo do Mês (PDF)**, fluxo de alertas em 4 estágios e **Notas Privadas do Profissional**.
+- Cadastro e autenticação por Supabase Auth; recuperação de acesso e configuração de nome.
+- Solicitação de acesso profissional sujeita à verificação por responsável. O usuário não pode aprovar a própria solicitação.
+- Segundo fator TOTP na área profissional; no banco, o acesso profissional exige autenticação com nível `aal2` e registro ativo.
+- Modelo configurável por profissional: áreas exibidas ao paciente e categorias solicitadas. O modelo é individualizado por vínculo e o paciente pode visualizar os próprios dados completos.
+- Convite com código aleatório, validade de sete dias e uso único; o paciente escolhe quais categorias solicitadas quer compartilhar. É possível reduzir permissões, encerrar o vínculo e aceitar um novo convite para revisar as escolhas.
+- Registros pessoais simples, visões autorizadas ao profissional e orientações registradas pelo profissional. Não há alertas clínicos automáticos ou promessa de monitoramento contínuo.
+- Conexão experimental Web Bluetooth para frequência cardíaca em dispositivos e navegadores compatíveis, além de importação de CSV com prévia, limite de tamanho e deduplicação. Datas de CSV sem fuso usam o horário local do dispositivo que faz a importação. Sem finalidade diagnóstica, sem sincronização em segundo plano e ainda sem validação em aparelhos físicos.
 
----
+O código tenta conectar as telas ao Supabase informado. A jornada completa ainda precisa ser testada no ambiente publicado com contas de teste reais do Auth, confirmação de e-mail, aprovação profissional e TOTP. Não há integração implementada com Apple HealthKit, Android Health Connect, fornecedores de wearables, IA, prontuários externos ou telemedicina.
 
-## Estrutura do Projeto
+## Configuração e banco
 
-```text
-.
-├── index.html                                  # Entrada principal (zero build)
-├── styles.css                                  # Design system Dourado Champagne (Escuro/Claro)
-├── portal.css                                  # Estilos da Landing Page e Login Duplo
-├── data.js                                     # Estado inicial, RBAC de 5 especialidades e modelos de treino
-├── charts.js                                   # Gráficos SVG premium e motor fisiológico de ECG 25 mm/s
-├── wearable-h59.js                             # Driver Web Bluetooth H9/H59 + importador CSV com deduplicação
-├── supabase-client.js                          # Ponte de configuração Supabase (domtibkesnchgmyrecxy)
-├── portal.js                                   # Landing Page viva, Login Duplo e motor de partículas/ECG
-├── app.js                                      # Área do Paciente (8 telas) e Painel Saúde (6 telas)
-├── vercel.json                                 # Headers de segurança e cache para deploy instantâneo na Vercel
-├── .env.example                                # Variáveis Supabase (sem segredos reais)
-├── assets/                                     # Fotografias editoriais Dark/Light e pratos
-├── docs/PLANO-MESTRE.md                        # Plano mestre executivo, clínico, regulatório e comercial
-└── supabase/migrations/
-    └── 001_encorpei_saude_schema.sql           # Schema Postgres completo com RLS e RBAC LGPD
-```
+O projeto `domtibkesnchgmyrecxy` estava vazio no início deste trabalho. A estrutura de `supabase/sql/acompanhamento_v1.sql` foi aplicada nesse projeto em 08/12/2026 com a migration `encorpei_acompanhamento_v1` (versão `20261208125559`). As seis tabelas públicas usam RLS. As funções privilegiadas ficam no schema não exposto `es_private`; as funções públicas são `security invoker`.
 
----
+`plataforma/config.js` contém apenas a URL e a chave **publishable**, própria para uso público em clientes. Nunca adicionar a `service_role`, senha do banco ou chave secreta no navegador ou neste repositório. Em outro ambiente, substituir a URL e a chave publicável e ajustar a política de segurança de conteúdo em `vercel.json`.
 
-## Como Rodar Localmente
+Para ambientes novos, gerar uma migration pelo Supabase CLI com `supabase migration new` e copiar nela a estrutura de `supabase/sql/acompanhamento_v1.sql`; revisar as diferenças do banco antes de aplicar. O arquivo SQL é a referência versionada da implementação e a migration do projeto atual já está registrada no Supabase. Não executar a migração antiga `001_encorpei_saude_schema.sql` nesse fluxo sem uma revisão independente, pois ela pertence ao protótipo anterior.
+
+## Liberar um profissional para testes controlados
+
+O profissional precisa criar a própria conta, preencher o nome e solicitar acesso. Uma pessoa responsável deve conferir identidade, conselho, registro e especialidade e atualizar o status somente no ambiente administrativo autorizado. Não existe autoaprovação e não há painel administrativo implementado. Não habilitar usuários reais até completar os bloqueios abaixo. Não divulgar comandos administrativos nem credenciais em telas públicas.
+
+## Testes
 
 ```bash
-python3 -m http.server 8765
+node --check plataforma/platform.js
+node --test tests/*.test.js
 ```
 
-Abra `http://localhost:8765` no navegador.
+`tests/db_security.sql` contém testes transacionais com identidades fictícias. Deve ser executado em uma transação que termine em `ROLLBACK`, em um projeto de teste com a estrutura já aplicada. Ele cobre bloqueio sem MFA, separação entre pacientes, restrição de categorias por profissão, aceite único, renovação e revogação de compartilhamento. Não constitui pentest nem substitui revisão independente.
 
----
+## Bloqueios antes de pacientes reais
 
-## Deploy na Vercel
+1. Revisar e testar toda a superfície do banco e dos endpoints com contas separadas, inclusive permissões de storage quando ele for adicionado; fazer revisão independente de segurança.
+2. Testar autenticação, confirmação de e-mail, recuperação, segundo fator, sessão, convite e revogação no site publicado; definir atendimento e recuperação de acesso.
+3. Definir e verificar responsável clínico, uso pretendido, termos, privacidade, política de retenção, direitos dos titulares e processo de aprovação de profissionais.
+4. Configurar e testar backup, restauração, monitoramento, resposta a incidentes e procedimentos administrativos. O histórico de eventos de vínculo não é uma auditoria completa de leitura.
+5. Revisar a confiabilidade de equipamentos, origem dos dados e eventuais exigências da Anvisa antes de oferecer monitoramento ou funções clínicas.
+6. Não oferecer telemedicina, alertas de emergência, ECG, interpretação de exame ou IA clínica até sua implementação e validação específicas.
 
-1. Acesse [vercel.com/new](https://vercel.com/new) e importe o repositório **`carlaobh20/ENCORPEI-SAUDE`**.
-2. Como o projeto é estático com `vercel.json` pronto, não exige comando de build (`Framework Preset: Other`).
-3. Opcionalmente, cadastre em **Settings → Environment Variables**:
-   - `NEXT_PUBLIC_SUPABASE_URL=https://domtibkesnchgmyrecxy.supabase.co`
-   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<sua sb_publishable_...>`
-4. Clique em **Deploy**.
-
----
-
-## Ativação do Banco no Supabase (`domtibkesnchgmyrecxy`)
-
-1. Abra o **SQL Editor** em `https://supabase.com/dashboard/project/domtibkesnchgmyrecxy/sql/new`.
-2. Cole e execute o arquivo [`supabase/migrations/001_encorpei_saude_schema.sql`](supabase/migrations/001_encorpei_saude_schema.sql).
-   - Cria todas as **15 tabelas** do ecossistema Encorpei Saúde com **RLS habilitado em 100% das tabelas**, políticas LGPD granulares por especialidade e índices de performance.
-3. No menu **Project Settings → API Keys**, copie a **Publishable Key (`sb_publishable_...`)** (nunca use a `service_role` no frontend).
+O [plano executor](docs/PLANO-EXECUTOR.md) detalha a próxima sequência de entregas e dependências. O arquivo `docs/PLANO-MESTRE.md` é histórico e contém simulações e hipóteses que não devem ser apresentadas como funções prontas.
