@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encorpei Saúde · Seja o CEO da sua própria saúde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7.3">
+  <link rel="stylesheet" href="portal.css?v=7.3">
+</head>
+<body>
+  <div class="portal-root" id="portal-root" style="display:none;"></div>
+
+  <header class="topbar" id="topbar" style="display:none;">
+    <div class="topbar-inner">
+      <button type="button" class="brand-group brand-btn" data-action="go-landing" title="Voltar à página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" opacity="0.14"/>
+            <path d="M5.5 12.5H9L11 8L13.5 16L15.5 12.5H18.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name" id="brand-name">Encorpei Saúde</span>
+      </button>
+
+      <div class="platform-identity" id="platform-identity"></div>
+
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </div>
+  </header>
+
+  <div class="app-shell" id="app-shell" style="display:none;">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal"></aside>
+    <main class="main-stage" id="main-stage">
+      <div class="stage-inner" id="main-content"></div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel" style="display:none;"></nav>
+
+  <div class="mobile-sheet-root" id="mobile-sheet-root" aria-hidden="true"></div>
+  <div class="modal-root" id="modal-root" aria-hidden="true"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+  <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true"></div>
+
+  <script src="data.js?v=7.3"></script>
+  <script src="charts.js?v=7.3"></script>
+  <script src="wearable-h59.js?v=7.3"></script>
+  <script src="supabase-client.js?v=7.3"></script>
+  <script src="portal.js?v=7.3"></script>
+  <script src="app.js?v=7.3"></script>
+</body>
+</html>
