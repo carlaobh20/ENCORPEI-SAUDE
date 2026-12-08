@@ -117,3 +117,36 @@ test('edição envia filtro do dono e preserva a origem manual', async () => {
   assert.ok(write.filters.some(([key, value]) => key === 'patient_id' && value === 'owner'));
   assert.ok(write.filters.some(([key, value]) => key === 'source' && value === 'manual'));
 });
+
+test('edição de modelo envia filtro do profissional e apenas categorias permitidas', async () => {
+  const app = await loadApp();
+  app.setUser({ id: 'pro' });
+  Object.assign(app.state, { user: { id: 'pro' }, profile: { display_name: 'Profissional' }, mode: 'professional',
+    professional: { specialty: 'personal' }, editingTemplate: 'template', templates: [{ id: 'template' }] });
+  const form = {
+    id: 'template-form', fields: { name: ' Treino ' }, classList: { contains: () => false },
+    querySelectorAll: selector => selector.includes('modules') ? [{ value: 'treino' }] : [{ value: 'peso' }]
+  };
+  app.listeners.submit({ preventDefault() {}, target: form });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(app.writes.length, 1);
+  const write = app.writes[0];
+  assert.equal(write.table, 'es_templates');
+  assert.equal(write.operation, 'update');
+  assert.equal(write.values.name, 'Treino');
+  assert.ok(write.filters.some(([key, value]) => key === 'professional_id' && value === 'pro'));
+  assert.ok(write.filters.some(([key, value]) => key === 'id' && value === 'template'));
+});
+
+test('modelo não envia solicitação de dado cardíaco para profissional de educação física', async () => {
+  const app = await loadApp();
+  Object.assign(app.state, { user: { id: 'pro' }, profile: { display_name: 'Profissional' }, mode: 'professional',
+    professional: { specialty: 'personal' }, editingTemplate: 'template', templates: [{ id: 'template' }] });
+  const form = {
+    id: 'template-form', fields: { name: 'Treino' }, classList: { contains: () => false },
+    querySelectorAll: () => [{ value: 'cardiaco' }]
+  };
+  app.listeners.submit({ preventDefault() {}, target: form });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(app.writes.length, 0);
+});
