@@ -10,60 +10,71 @@
     simHrv: 48,
     simColor: "#E6C478",
     lastBeatTick: 0,
-    onMove: null
+    onMove: null,
+    revealObserver: null,
+    liveTimer: null,
+    heroSlideTimer: null,
+    heroLeaveTimer: null,
+    heroSlideIdx: 0,
+    heroDotsHandler: null
   };
 
-  var LANDING_WORKOUT_DAYS = {
-    seg: {
-      short: "Seg A",
-      title: "Treino A · Peito e Tríceps",
-      meta: "ACWR 1.08 · Teto <= 158 bpm",
-      items: [
-        { name: "1. Supino inclinado halteres", detail: "4x 8-10 · 30 kg · PR +2kg", status: "3/4 séries" },
-        { name: "2. Crucifixo máquina", detail: "3x 12 · 45 kg · RPE 8", status: "Previsto" },
-        { name: "3. Tríceps corda polia", detail: "3x 12 · 25 kg · Desc. 60s", status: "Previsto" }
-      ]
+  var HERO_SLIDES = [
+    {
+      id: "corrida",
+      base: "assets/hero-runner-diagonal.jpg",
+      label: "Corrida na orla",
+      short: "Corrida",
+      bpm: 146,
+      alt: "Corredor em movimento diagonal na orla representando saúde ativa e performance"
     },
-    ter: {
-      short: "Ter B",
-      title: "Treino B · Costas e Bíceps",
-      meta: "Concluído · 16 séries válidas",
-      items: [
-        { name: "1. Puxada aberta frontal", detail: "4x 10 · 65 kg · PR +5kg", status: "4/4 OK" },
-        { name: "2. Remada articulada", detail: "4x 10 · 58 kg · RPE 8,5", status: "4/4 OK" },
-        { name: "3. Rosca direta barra W", detail: "3x 12 · 28 kg · Controle", status: "3/3 OK" }
-      ]
+    {
+      id: "tenis",
+      base: "assets/hero-tennis.jpg",
+      label: "Tênis em quadra",
+      short: "Tênis",
+      bpm: 138,
+      alt: "Atleta jogando tênis em quadra ensolarada com pulseira biométrica no pulso"
     },
-    qua: {
-      short: "Qua Z2",
-      title: "Cardio Zona 2 e Core",
-      meta: "FC alvo 122-136 bpm · 45 min",
-      items: [
-        { name: "1. Bike ergométrica Z2", detail: "35 min · FC média 128 bpm", status: "Concluído" },
-        { name: "2. Prancha frontal ativa", detail: "3x 60s · Estabilidade", status: "Concluído" },
-        { name: "3. Mobilidade torácica", detail: "10 min · Liberação Fisio", status: "Concluído" }
-      ]
+    {
+      id: "praia",
+      base: "assets/hero-beach.jpg",
+      label: "Caminhada na praia",
+      short: "Praia",
+      bpm: 108,
+      alt: "Casal saudável fazendo caminhada ativa na beira da praia"
     },
-    qui: {
-      short: "Qui C",
-      title: "Treino C · Pernas e Glúteo",
-      meta: "ACWR 1.08 · Carga progressiva",
-      items: [
-        { name: "1. Leg press 45°", detail: "4x 10 · 180 kg · PR +10kg", status: "4/4 OK" },
-        { name: "2. Cadeira flexora", detail: "4x 12 · 55 kg · RPE 8,5", status: "4/4 OK" },
-        { name: "3. Panturrilha em pé", detail: "4x 15 · 70 kg · Cadência", status: "4/4 OK" }
-      ]
+    {
+      id: "basquete",
+      base: "assets/hero-basketball.jpg",
+      label: "Basquete",
+      short: "Basquete",
+      bpm: 154,
+      alt: "Jovem jogando basquete em quadra aberta acompanhando sua performance"
     },
-    sex: {
-      short: "Sex D",
-      title: "Treino D · Ombros e Braços",
-      meta: "Previsto · 14 séries",
-      items: [
-        { name: "1. Desenvolvimento halteres", detail: "4x 10 · 22 kg por lado", status: "Previsto" },
-        { name: "2. Elevação lateral cabo", detail: "4x 12 · 12 kg · Foco", status: "Previsto" },
-        { name: "3. Face pull corda", detail: "3x 15 · 20 kg · Postura", status: "Previsto" }
-      ]
+    {
+      id: "academia",
+      base: "assets/hero-gym.jpg",
+      label: "Treino na academia",
+      short: "Academia",
+      bpm: 132,
+      alt: "Atleta realizando treino de força em academia moderna e iluminada"
     }
+  ];
+  var HERO_SLIDE_INTERVAL_MS = 5200;
+
+  var REAL_APP_SCREENS = [
+    { id: "hoje", short: "Hoje", icon: "home", title: "Hoje · Visão 360°", desc: "Prontidão, hidratação, humor, rotina e orientação do médico." },
+    { id: "treinos", short: "Treinos", icon: "dumbbell", title: "Treinos na academia", desc: "Semana completa, aparelhos, séries e cargas." },
+    { id: "nutricao", short: "Nutri", icon: "meal", title: "Nutrição e Prato IA", desc: "Foto do prato, base TACO/TBCA e somatória do dia." },
+    { id: "exames", short: "Exames", icon: "lab", title: "Exames no alvo médico", desc: "Biomarcadores, HOMA-IR e metas do especialista." },
+    { id: "pulseira", short: "Pulseira", icon: "watch", title: "Pulseira e ECG ao vivo", desc: "Batimentos, sono, HRV e traçado ECG contínuo." }
+  ];
+
+  var REAL_APP_EXTRA_LABELS = {
+    corpo: "Corpo e DEXA",
+    remedios: "Rotina e Remédios",
+    bemestar: "IA e Equipe"
   };
 
   function esc(str) {
@@ -116,13 +127,13 @@
 
   function initParticles() {
     engine.particles = [];
-    for (var i = 0; i < 22; i++) {
+    for (var i = 0; i < 20; i++) {
       engine.particles.push({
         x: Math.random(),
         y: Math.random(),
-        r: 1.1 + Math.random() * 1.6,
-        vx: (Math.random() - 0.5) * 0.00016,
-        vy: -0.00011 - Math.random() * 0.00020,
+        r: 1.1 + Math.random() * 1.5,
+        vx: (Math.random() - 0.5) * 0.00014,
+        vy: -0.00010 - Math.random() * 0.00018,
         gold: i % 2 === 0
       });
     }
@@ -152,9 +163,9 @@
     ctx.clearRect(0, 0, w, h);
 
     var isLight = document.documentElement.getAttribute("data-theme") === "light";
-    var goldCol = isLight ? "rgba(173, 130, 45, 0.24)" : "rgba(230, 196, 120, 0.28)";
-    var iceCol = isLight ? "rgba(47, 100, 137, 0.24)" : "rgba(167, 199, 220, 0.30)";
-    var headCol = isLight ? "rgba(47, 100, 137, 0.58)" : "#A7C7DC";
+    var goldCol = isLight ? "rgba(173, 130, 45, 0.20)" : "rgba(230, 196, 120, 0.24)";
+    var iceCol = isLight ? "rgba(47, 100, 137, 0.20)" : "rgba(167, 199, 220, 0.26)";
+    var headCol = isLight ? "rgba(47, 100, 137, 0.45)" : "rgba(167, 199, 220, 0.78)";
 
     for (var i = 0; i < engine.particles.length; i++) {
       var pt = engine.particles[i];
@@ -165,7 +176,7 @@
         if (pt.x < -0.02) pt.x = 1.02;
         if (pt.x > 1.02) pt.x = -0.02;
       }
-      var px = pt.x * w + (engine.mouseX - 0.5) * 16;
+      var px = pt.x * w + (engine.mouseX - 0.5) * 14;
       var py = pt.y * h + (engine.mouseY - 0.5) * 10;
       ctx.beginPath();
       ctx.arc(px, py, pt.r, 0, Math.PI * 2);
@@ -174,16 +185,16 @@
     }
 
     var elapsedSec = (nowMs - engine.startTime) / 1000;
-    var sweepPeriod = 7.4;
+    var sweepPeriod = 7.2;
     var sweepFrac = reduced ? 0.72 : (elapsedSec % sweepPeriod) / sweepPeriod;
     var headX = sweepFrac * w;
-    var baseY = Math.min(h * 0.495, 365);
-    var amp = 26;
-    var totalSecAcross = Math.max(4.6, w / 220);
+    var baseY = Math.round(h * 0.865);
+    var amp = 20;
+    var totalSecAcross = Math.max(4.8, w / 210);
 
     var grad = ctx.createLinearGradient(0, 0, w, 0);
     grad.addColorStop(0, "rgba(230, 196, 120, 0.02)");
-    grad.addColorStop(Math.max(0.01, Math.min(0.98, sweepFrac - 0.24)), isLight ? "rgba(173, 130, 45, 0.11)" : "rgba(230, 196, 120, 0.17)");
+    grad.addColorStop(Math.max(0.01, Math.min(0.98, sweepFrac - 0.24)), isLight ? "rgba(173, 130, 45, 0.16)" : "rgba(230, 196, 120, 0.20)");
     grad.addColorStop(Math.max(0.02, Math.min(0.99, sweepFrac)), headCol);
     grad.addColorStop(Math.min(1, sweepFrac + 0.015), "rgba(167, 199, 220, 0)");
 
@@ -225,30 +236,124 @@
     });
   }
 
-  function updateLiveHeroBpm(nowMs, reduced) {
-    if (reduced) return;
-    if (nowMs - engine.lastBeatTick < 2100) return;
-    engine.lastBeatTick = nowMs;
-    var el = document.getElementById("live-hero-bpm");
-    if (!el) return;
-    var seq = [58, 59, 58, 57, 58, 60];
-    var idx = Math.floor(nowMs / 2100) % seq.length;
-    el.textContent = seq[idx] + " bpm";
-  }
-
   function tickEngine(nowMs) {
     if (!engine.running) return;
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     drawHeroCanvas(nowMs, reduced);
     drawSimEcgCanvas(nowMs, reduced);
-    updateLiveHeroBpm(nowMs, reduced);
     if (!reduced) {
       engine.rafId = window.requestAnimationFrame(tickEngine);
     }
   }
 
+  function activateHeroSlide(nextIdx, animateTransition, reduced) {
+    var container = document.getElementById("hero-cinema-slides");
+    if (!container) return;
+    var slides = container.querySelectorAll(".hero-cinema-slide");
+    var dots = document.querySelectorAll(".hero-slide-bar");
+    var stateEl = document.getElementById("hero-live-status");
+    var bpmEl = document.getElementById("hero-live-bpm");
+    var sheen = document.getElementById("hero-motion-sheen");
+    if (!slides.length) return;
+
+    var prevIdx = engine.heroSlideIdx;
+    var targetIdx = ((nextIdx % slides.length) + slides.length) % slides.length;
+    engine.heroSlideIdx = targetIdx;
+
+    if (engine.heroLeaveTimer) {
+      window.clearTimeout(engine.heroLeaveTimer);
+      engine.heroLeaveTimer = null;
+    }
+
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.remove("is-leaving");
+      if (i !== targetIdx && !(animateTransition && i === prevIdx && prevIdx !== targetIdx)) {
+        slides[i].classList.remove("is-active");
+      }
+    }
+
+    if (animateTransition && prevIdx !== targetIdx && slides[prevIdx]) {
+      slides[prevIdx].classList.remove("is-active");
+      slides[prevIdx].classList.add("is-leaving");
+      var leavingEl = slides[prevIdx];
+      engine.heroLeaveTimer = window.setTimeout(function () {
+        leavingEl.classList.remove("is-leaving");
+      }, 1500);
+    }
+
+    var incoming = slides[targetIdx];
+    if (animateTransition && !reduced) {
+      incoming.classList.remove("is-active");
+      void incoming.offsetWidth;
+    }
+    incoming.classList.add("is-active");
+
+    if (sheen && !reduced && animateTransition) {
+      sheen.classList.remove("is-sweeping");
+      void sheen.offsetWidth;
+      sheen.classList.add("is-sweeping");
+    }
+
+    var meta = HERO_SLIDES[targetIdx] || HERO_SLIDES[0];
+    if (stateEl) stateEl.textContent = meta.label;
+    if (bpmEl) bpmEl.textContent = meta.bpm + " bpm";
+
+    for (var d = 0; d < dots.length; d++) {
+      var fill = dots[d].querySelector(".hero-slide-bar-fill");
+      dots[d].classList.remove("is-active", "is-done");
+      dots[d].setAttribute("aria-selected", d === targetIdx ? "true" : "false");
+      if (d < targetIdx) dots[d].classList.add("is-done");
+      if (fill) {
+        fill.style.animation = "none";
+        void fill.offsetWidth;
+        fill.style.animation = "";
+      }
+      if (d === targetIdx) dots[d].classList.add("is-active");
+    }
+  }
+
+  function startHeroSlideshow(reduced) {
+    if (engine.heroSlideTimer) {
+      window.clearInterval(engine.heroSlideTimer);
+      engine.heroSlideTimer = null;
+    }
+    activateHeroSlide(engine.heroSlideIdx || 0, false, reduced);
+    if (!reduced) {
+      engine.heroSlideTimer = window.setInterval(function () {
+        if (!engine.running || document.hidden) return;
+        activateHeroSlide(engine.heroSlideIdx + 1, true, false);
+      }, HERO_SLIDE_INTERVAL_MS);
+    }
+  }
+
+  function setupScrollReveals(reduced) {
+    var nodes = document.querySelectorAll(".reveal-on-scroll");
+    if (!nodes.length) return;
+    if (reduced || typeof window.IntersectionObserver !== "function") {
+      for (var i = 0; i < nodes.length; i++) nodes[i].classList.add("is-visible");
+      return;
+    }
+    engine.revealObserver = new window.IntersectionObserver(function (entries) {
+      for (var j = 0; j < entries.length; j++) {
+        if (entries[j].isIntersecting) {
+          entries[j].target.classList.add("is-visible");
+          engine.revealObserver.unobserve(entries[j].target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    for (var k = 0; k < nodes.length; k++) {
+      var rect = nodes[k].getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.94) {
+        nodes[k].classList.add("is-visible");
+      } else {
+        engine.revealObserver.observe(nodes[k]);
+      }
+    }
+  }
+
   function startLandingEngine(state) {
     stopLandingEngine();
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var modeKey = (state && state.ui && state.ui.landingPhysioMode) || "treino";
     var mode = window.EncorpeiData && window.EncorpeiData.PHYSIO_SIM_MODES[modeKey];
     engine.simBpm = mode ? mode.bpm : 152;
@@ -258,11 +363,48 @@
     if (!engine.startTime) engine.startTime = performance.now();
     if (!engine.particles.length) initParticles();
 
+    startHeroSlideshow(reduced);
+    setupScrollReveals(reduced);
+
     engine.onMove = function (ev) {
       engine.mouseX = ev.clientX / Math.max(1, window.innerWidth);
       engine.mouseY = ev.clientY / Math.max(1, window.innerHeight);
     };
     window.addEventListener("pointermove", engine.onMove, { passive: true });
+
+    var dotsWrap = document.getElementById("hero-slide-dots");
+    if (dotsWrap) {
+      engine.heroDotsHandler = function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-hero-slide]") : null;
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute("data-hero-slide"), 10);
+        if (isNaN(idx)) return;
+        activateHeroSlide(idx, true, reduced);
+        if (!reduced) {
+          if (engine.heroSlideTimer) window.clearInterval(engine.heroSlideTimer);
+          engine.heroSlideTimer = window.setInterval(function () {
+            if (!engine.running || document.hidden) return;
+            activateHeroSlide(engine.heroSlideIdx + 1, true, false);
+          }, HERO_SLIDE_INTERVAL_MS);
+        }
+      };
+      dotsWrap.addEventListener("click", engine.heroDotsHandler);
+    }
+
+    if (!reduced) {
+      var bpmSamples = [62, 63, 61, 62, 64, 62];
+      var syncLabels = ["Sincronizado agora", "Atualizado há 2s", "Stream ativo · 24h", "Sincronizado agora"];
+      var tickIdx = 0;
+      engine.liveTimer = window.setInterval(function () {
+        tickIdx++;
+        var docBpm = document.getElementById("doc-live-bpm");
+        var docSync = document.getElementById("doc-live-sync");
+        var val = bpmSamples[tickIdx % bpmSamples.length];
+        if (docBpm) docBpm.textContent = val + " bpm";
+        if (docSync) docSync.textContent = syncLabels[tickIdx % syncLabels.length];
+      }, 2600);
+    }
+
     engine.rafId = window.requestAnimationFrame(tickEngine);
   }
 
@@ -276,231 +418,138 @@
       window.removeEventListener("pointermove", engine.onMove);
       engine.onMove = null;
     }
+    if (engine.revealObserver) {
+      engine.revealObserver.disconnect();
+      engine.revealObserver = null;
+    }
+    if (engine.liveTimer) {
+      window.clearInterval(engine.liveTimer);
+      engine.liveTimer = null;
+    }
+    if (engine.heroSlideTimer) {
+      window.clearInterval(engine.heroSlideTimer);
+      engine.heroSlideTimer = null;
+    }
+    if (engine.heroLeaveTimer) {
+      window.clearTimeout(engine.heroLeaveTimer);
+      engine.heroLeaveTimer = null;
+    }
+    var dotsWrap = document.getElementById("hero-slide-dots");
+    if (dotsWrap && engine.heroDotsHandler) {
+      dotsWrap.removeEventListener("click", engine.heroDotsHandler);
+      engine.heroDotsHandler = null;
+    }
   }
 
-  /* ==================== 4-SMARTPHONE REAL SCREENS SHOWCASE ==================== */
-  function phoneTabBarHtml(activeKey) {
+  /* ==================== REAL IPHONE 16 PRO LIVE APP SHOWCASE ==================== */
+  function iosStatusIconsHtml() {
     return (
-      '<div class="ph-tabbar">' +
-        '<span class="ph-tab-item ' + (activeKey === "hoje" ? "is-act" : "") + '">Hoje</span>' +
-        '<span class="ph-tab-item ' + (activeKey === "treinos" ? "is-act" : "") + '">Treinos</span>' +
-        '<span class="ph-tab-360 ' + (activeKey === "360" ? "is-act" : "") + '">360°</span>' +
-        '<span class="ph-tab-item ' + (activeKey === "nutri" ? "is-act" : "") + '">Nutri</span>' +
-        '<span class="ph-tab-item">Mais</span>' +
-      '</div>'
+      '<span class="ios-status-icons" aria-hidden="true">' +
+        '<svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor"><rect x="0" y="6" width="2.5" height="4" rx="0.8"/><rect x="4" y="4.2" width="2.5" height="5.8" rx="0.8"/><rect x="8" y="2.2" width="2.5" height="7.8" rx="0.8"/><rect x="12" y="0" width="2.5" height="10" rx="0.8"/></svg>' +
+        '<svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.2 9.2 0 0 1 13 0"/><path d="M4.2 7a5.4 5.4 0 0 1 7.6 0"/><circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none"/></svg>' +
+        '<svg width="23" height="11" viewBox="0 0 25 12" fill="none"><rect x="0.8" y="1" width="20.4" height="10" rx="2.8" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.2" height="6.4" rx="1.5" fill="currentColor"/><path d="M22.8 4.2v3.6a1.4 1.4 0 0 0 0-3.6Z" fill="currentColor" fill-opacity="0.5"/></svg>' +
+      '</span>'
     );
   }
 
-  function renderFourPhonesShowcase(state, Data) {
-    var p = state.patient;
-    var totals = Data.computeNutritionTotals(state);
-    var idx = Data.computeClinicalIndices(p);
-    var proj = Data.computeWeightGoalProjection(p);
-    var readiness = Data.computeReadinessScore(state);
-    var waterMl = p.hydration.currentMl;
-    var waterGoal = p.hydration.goalMl;
-    var waterPct = Math.min(100, Math.round((waterMl / waterGoal) * 100));
-    var protPct = Math.min(100, Math.round((totals.protein / p.nutrition.targets.protein) * 100));
-    var skin = state.ui.landingPhoneSkin || "mixed";
-    var dayKey = state.ui.landingWorkoutDay || "seg";
-    var wd = LANDING_WORKOUT_DAYS[dayKey] || LANDING_WORKOUT_DAYS.seg;
+  function renderRealPhoneShowcase(state, Data, ICONS, renderRealPatientScreen) {
+    var s = state;
+    var p = s.patient;
+    var icons = ICONS || {};
+    var validMainIds = REAL_APP_SCREENS.map(function (it) { return it.id; });
+    var rawTab = s.ui.landingPhoneTab || "hoje";
+    var isExtra = !!REAL_APP_EXTRA_LABELS[rawTab];
+    var activeTab = (validMainIds.indexOf(rawTab) !== -1 || isExtra) ? rawTab : "hoje";
+    var curScreen = REAL_APP_SCREENS.find(function (it) { return it.id === activeTab; });
+    var headerLabel = curScreen ? curScreen.short : (REAL_APP_EXTRA_LABELS[activeTab] || "Hoje");
 
-    function skinCls(i) {
-      if (skin === "dark") return "is-phone-dark";
-      if (skin === "light") return "is-phone-light";
-      return i === 0 ? "is-phone-dark" : "is-phone-light";
-    }
+    var rawSkin = s.ui.landingPhoneSkin || "auto";
+    var skinPref = (rawSkin === "dark" || rawSkin === "light") ? rawSkin : "auto";
+    var resolvedPhoneTheme = skinPref === "auto" ? (s.ui.theme === "light" ? "light" : "dark") : skinPref;
+    var isLightStage = s.ui.theme === "light";
+    var handImgSrc = isLightStage ? "assets/hand-phone-light.jpg" : "assets/hand-phone-dark.jpg";
+    var handStageCls = isLightStage ? "is-hand-light" : "is-hand-dark";
 
-    var ringOffset = (106.8 * (1 - readiness / 100)).toFixed(1);
+    var liveAppHtml = renderRealPatientScreen ? renderRealPatientScreen(activeTab) : "";
 
-    var phone1 =
-      '<div class="phone-unit">' +
-        '<div class="mock-phone"><div class="mock-screen ' + skinCls(0) + '">' +
-          '<div class="ph-demo-bar"><span>Demonstração · dados fictícios</span><span>Sair</span></div>' +
-          '<div class="ph-body">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-              '<div><div class="ph-sub">Bom dia,</div><div class="ph-title">' + esc(p.name.split(" ").slice(0, 2).join(" ")) + '</div></div>' +
-              '<span class="cv-medallion" style="width:26px;height:26px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>' +
-            '</div>' +
-            '<div class="ph-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-              '<div>' +
-                '<div class="ph-kv-lbl">Prontidão Encorpei</div>' +
-                '<div class="ph-kv-val" style="font-size:17px;color:var(--ph-gold);">' + readiness + ' <span style="font-size:10px;color:var(--ph-muted);font-weight:600;">/ 100</span></div>' +
-                '<div class="ph-kv-sub">Sono ' + esc(p.wearable.sleepHours) + ' · HRV ' + p.wearable.hrvMs + ' ms</div>' +
-              '</div>' +
-              '<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">' +
-                '<circle cx="22" cy="22" r="17" fill="none" stroke="var(--ph-card2)" stroke-width="4"/>' +
-                '<circle cx="22" cy="22" r="17" fill="none" stroke="var(--ph-gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="' + ringOffset + '" transform="rotate(-90 22 22)"/>' +
-                '<text x="22" y="25.5" text-anchor="middle" fill="var(--ph-txt)" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11">' + readiness + '</text>' +
-              '</svg>' +
-            '</div>' +
-            '<div class="ph-grid-2">' +
-              '<div class="ph-card"><div class="ph-kv-lbl">FC Repouso</div><div class="ph-kv-val" style="color:var(--ph-ice);">' + p.wearable.restingHr + ' bpm</div><div class="ph-kv-sub">0 FA em 30d</div></div>' +
-              '<div class="ph-card"><div class="ph-kv-lbl">HRV Noturna</div><div class="ph-kv-val" style="color:var(--ph-ok);">' + p.wearable.hrvMs + ' ms</div><div class="ph-kv-sub">+6 ms vs 14d</div></div>' +
-              '<div class="ph-card">' +
-                '<div class="ph-kv-lbl">Hidratação</div>' +
-                '<div class="ph-kv-val" id="ph1-water-val">' + waterMl + ' ml</div>' +
-                '<div class="ph-kv-sub">' + waterPct + '% da meta</div>' +
-                '<button type="button" class="ph-mini-btn" data-action="landing-add-water">+250 ml</button>' +
-              '</div>' +
-              '<div class="ph-card">' +
-                '<div class="ph-kv-lbl">Proteína hoje</div>' +
-                '<div class="ph-kv-val" style="color:var(--ph-gold);">' + Math.round(totals.protein) + ' g</div>' +
-                '<div class="ph-kv-sub">Meta ' + p.nutrition.targets.protein + ' g · TACO</div>' +
-                '<div class="ph-bar-track"><div class="ph-bar-fill" style="width:' + protPct + '%;"></div></div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="ph-card">' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
-                '<span class="ph-kv-lbl">ECG Derivação I · H9/H59</span><span style="font-size:9px;color:var(--ph-ok);font-weight:700;">Sinusal</span>' +
-              '</div>' +
-              '<svg width="100%" height="34" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true">' +
-                '<path d="M0 22 H24 Q28 19 32 22 H40 L43 25 L47 5 L51 29 L54 22 H62 Q68 15 74 22 H112 Q116 19 120 22 H128 L131 25 L135 5 L139 29 L142 22 H150 Q156 15 162 22 H220" fill="none" stroke="var(--ph-ice)" stroke-width="1.6" stroke-linejoin="round"/>' +
-              '</svg>' +
-            '</div>' +
-            '<div class="ph-card" style="display:flex;justify-content:space-between;align-items:center;">' +
-              '<div><div class="ph-kv-val" style="font-size:11px;margin:0;">Treino A · Peito e Tríceps</div><div class="ph-kv-sub">Teto cardio &lt;= ' + p.trainingHrMax + ' bpm</div></div>' +
-              '<span style="font-size:9.5px;color:var(--ph-gold);font-weight:700;">Hoje</span>' +
-            '</div>' +
-          '</div>' +
-          phoneTabBarHtml("hoje") +
-        '</div></div>' +
-        '<div class="phone-caption"><div class="phone-caption-title">Visão do dia</div><div class="phone-caption-sub">Acompanhe prontidão, ECG e hidratação.</div></div>' +
-      '</div>';
+    var navListHtml = REAL_APP_SCREENS.map(function (scr, idx) {
+      var isAct = activeTab === scr.id;
+      return (
+        '<button type="button" class="app-screen-btn ' + (isAct ? "is-active" : "") + '" data-action="set-landing-phone-tab" data-value="' + scr.id + '" aria-pressed="' + (isAct ? "true" : "false") + '">' +
+          '<span class="app-screen-icon" aria-hidden="true">' + (icons[scr.icon] || "") + '</span>' +
+          '<span class="app-screen-text">' +
+            '<span class="app-screen-title">' + esc(scr.title) + '</span>' +
+            '<span class="app-screen-desc">' + esc(scr.desc) + '</span>' +
+          '</span>' +
+          '<span class="app-screen-idx tabular">0' + (idx + 1) + '</span>' +
+        '</button>'
+      );
+    }).join("");
 
-    var phone2 =
-      '<div class="phone-unit">' +
-        '<div class="mock-phone"><div class="mock-screen ' + skinCls(1) + '">' +
-          '<div class="ph-demo-bar"><span>Demonstração · dados fictícios</span><span>Sair</span></div>' +
-          '<div class="ph-body">' +
-            '<div><div class="ph-title">Treinos</div><div class="ph-sub">Programação semanal aberta, cargas e ACWR.</div></div>' +
-            '<div class="ph-day-row">' +
-              Object.keys(LANDING_WORKOUT_DAYS).map(function (dk) {
-                var item = LANDING_WORKOUT_DAYS[dk];
-                return '<button type="button" class="ph-day-btn ' + (dayKey === dk ? "is-active" : "") + '" data-action="set-landing-workout-day" data-value="' + dk + '">' + item.short.replace(" ", "<br/>") + '</button>';
-              }).join("") +
-            '</div>' +
-            '<div class="ph-card" style="display:flex;justify-content:space-between;align-items:center;">' +
-              '<div><div class="ph-kv-val" style="font-size:11.5px;margin:0;" id="ph2-wk-title">' + esc(wd.title) + '</div><div class="ph-kv-sub">' + esc(wd.meta) + '</div></div>' +
-              '<span style="font-size:9.5px;color:var(--ph-ok);font-weight:700;">Ótimo</span>' +
-            '</div>' +
-            '<div class="ph-card">' +
-              wd.items.map(function (ex) {
-                return (
-                  '<div class="ph-list-row">' +
-                    '<div><div style="font-weight:700;color:var(--ph-txt);">' + esc(ex.name) + '</div><div class="ph-kv-sub">' + esc(ex.detail) + '</div></div>' +
-                    '<span style="font-size:9px;font-weight:700;color:var(--ph-gold);white-space:nowrap;">' + esc(ex.status) + '</span>' +
-                  '</div>'
-                );
-              }).join("") +
-            '</div>' +
-            '<div class="ph-card">' +
-              '<div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;margin-bottom:5px;"><span>Volume semanal</span><span style="color:var(--ph-ice);">42 séries</span></div>' +
-              '<div style="display:flex;flex-direction:column;gap:5px;font-size:9px;color:var(--ph-muted);">' +
-                '<div>Peito · 14 séries<div class="ph-bar-track"><div class="ph-bar-fill" style="width:82%;"></div></div></div>' +
-                '<div>Costas · 16 séries<div class="ph-bar-track"><div class="ph-bar-fill" style="width:94%;"></div></div></div>' +
-                '<div>Pernas · 12 séries<div class="ph-bar-track"><div class="ph-bar-fill" style="width:74%;"></div></div></div>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-          phoneTabBarHtml("treinos") +
-        '</div></div>' +
-        '<div class="phone-caption"><div class="phone-caption-title">Treinos da semana</div><div class="phone-caption-sub">Registre cargas, séries e volume ACWR.</div></div>' +
-      '</div>';
-
-    var phone3 =
-      '<div class="phone-unit">' +
-        '<div class="mock-phone"><div class="mock-screen ' + skinCls(2) + '">' +
-          '<div class="ph-demo-bar"><span>Demonstração · dados fictícios</span><span>Sair</span></div>' +
-          '<div class="ph-body">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-              '<div><div class="ph-title">Nutrição</div><div class="ph-sub">Leitura por foto TACO/TBCA.</div></div>' +
-              '<span style="font-size:9.5px;font-weight:700;color:var(--ph-gold);">Prato IA</span>' +
-            '</div>' +
-            '<div class="ph-grid-2">' +
-              '<div class="ph-card"><div class="ph-kv-lbl">Calorias</div><div class="ph-kv-val">' + Math.round(totals.kcal) + '</div><div class="ph-kv-sub">Meta ' + p.nutrition.targets.kcal + ' kcal</div></div>' +
-              '<div class="ph-card"><div class="ph-kv-lbl">Proteína</div><div class="ph-kv-val" style="color:var(--ph-gold);">' + Math.round(totals.protein) + ' g</div><div class="ph-kv-sub">' + protPct + '% · Alvo ' + p.nutrition.targets.protein + 'g</div></div>' +
-              '<div class="ph-card"><div class="ph-kv-lbl">Carboidratos</div><div class="ph-kv-val" style="color:var(--ph-ice);">' + Math.round(totals.carbs) + ' g</div><div class="ph-kv-sub">Alvo ' + p.nutrition.targets.carbs + ' g</div></div>' +
-              '<div class="ph-card"><div class="ph-kv-lbl">Gorduras</div><div class="ph-kv-val" style="color:var(--ph-ok);">' + Math.round(totals.fat) + ' g</div><div class="ph-kv-sub">Alvo ' + p.nutrition.targets.fat + ' g</div></div>' +
-            '</div>' +
-            '<div class="ph-card" style="display:flex;align-items:center;gap:9px;">' +
-              '<img src="assets/meal-salmon.jpg" alt="Salmão e quinoa" style="width:42px;height:42px;border-radius:9px;object-fit:cover;flex-shrink:0;" />' +
-              '<div style="min-width:0;"><div style="font-size:10.5px;font-weight:700;color:var(--ph-txt);">Salmão + Quinoa IA</div><div class="ph-kv-sub">48g P · 590 kcal · 12:40</div></div>' +
-            '</div>' +
-            '<div class="ph-card" style="display:flex;align-items:center;gap:9px;">' +
-              '<img src="assets/meal-chicken.jpg" alt="Frango e legumes" style="width:42px;height:42px;border-radius:9px;object-fit:cover;flex-shrink:0;" />' +
-              '<div style="min-width:0;"><div style="font-size:10.5px;font-weight:700;color:var(--ph-txt);">Frango + Legumes</div><div class="ph-kv-sub">42g P · 460 kcal · 19:20</div></div>' +
-            '</div>' +
-            '<div class="ph-card">' +
-              '<div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;"><span>Hidratação do dia</span><span id="ph3-water-val" style="color:var(--ph-ice);">' + waterMl + ' / ' + waterGoal + ' ml</span></div>' +
-              '<div class="ph-bar-track"><div class="ph-bar-fill" style="width:' + waterPct + '%;"></div></div>' +
-            '</div>' +
-          '</div>' +
-          phoneTabBarHtml("nutri") +
-        '</div></div>' +
-        '<div class="phone-caption"><div class="phone-caption-title">Nutrição e Prato IA</div><div class="phone-caption-sub">Escaneie refeições pela base TACO/TBCA.</div></div>' +
-      '</div>';
-
-    var phone4 =
-      '<div class="phone-unit">' +
-        '<div class="mock-phone"><div class="mock-screen ' + skinCls(3) + '">' +
-          '<div class="ph-demo-bar"><span>Demonstração · dados fictícios</span><span>Sair</span></div>' +
-          '<div class="ph-body">' +
-            '<div><div class="ph-title">Minha saúde 360°</div><div class="ph-sub">Exames no alvo do médico e longevidade.</div></div>' +
-            '<div class="ph-card">' +
-              '<div style="font-size:11px;font-weight:800;color:var(--ph-txt);">Pulseira H9/H59 sincronizada</div>' +
-              '<div class="ph-kv-sub" style="margin:3px 0 8px;">ECG, HRV, sono e exames integrados com ' + p.careTeam.length + ' especialistas via LGPD.</div>' +
-              '<button type="button" class="ph-mini-btn" style="padding:7px 10px;font-size:10px;" data-action="go-login" data-role="patient">Abrir prontuário 360° &rarr;</button>' +
-            '</div>' +
-            '<div class="ph-grid-2">' +
-              '<div class="ph-card"><div class="ph-kv-lbl">Idade biológica</div><div class="ph-kv-val" style="color:var(--ph-gold);">' + idx.bioAge + ' anos</div><div class="ph-kv-sub">' + idx.bioDelta + 'a cronológica</div></div>' +
-              '<div class="ph-card"><div class="ph-kv-lbl">Meta DEXA</div><div class="ph-kv-val" style="color:var(--ph-ice);">' + p.weightGoalKg.toFixed(1) + ' kg</div><div class="ph-kv-sub">Hoje ' + p.weightCurrentKg.toFixed(1) + ' · ' + esc(proj.etaDateLabel) + '</div></div>' +
-            '</div>' +
-            '<div class="ph-card">' +
-              '<div class="ph-kv-lbl" style="margin-bottom:3px;">Exames no alvo do médico</div>' +
-              '<div class="ph-list-row"><span>ApoB</span><strong style="color:var(--ph-ok);">68 mg/dL · Ótimo</strong></div>' +
-              '<div class="ph-list-row"><span>Colesterol LDL</span><strong style="color:var(--ph-gold);">92 · Alvo &lt; 70</strong></div>' +
-              '<div class="ph-list-row"><span>HOMA-IR</span><strong style="color:var(--ph-ok);">' + idx.homaIr + ' · Ótimo</strong></div>' +
-            '</div>' +
-            '<div class="ph-card">' +
-              '<div class="ph-kv-lbl">Equipe conectada (RBAC LGPD)</div>' +
-              '<div class="ph-kv-sub" style="color:var(--ph-txt);font-weight:600;margin-top:3px;">Dr. Ricardo (Cardio) · Dra. Camila (Nutri) · Prof. Lucas</div>' +
-            '</div>' +
-          '</div>' +
-          phoneTabBarHtml("360") +
-        '</div></div>' +
-        '<div class="phone-caption"><div class="phone-caption-title">Visão 360° e Exames</div><div class="phone-caption-sub">Conecte biomarcadores e sua equipe médica.</div></div>' +
-      '</div>';
+    var phoneTabsHtml = REAL_APP_SCREENS.map(function (scr) {
+      var isAct = activeTab === scr.id;
+      return (
+        '<button type="button" class="real-tab-btn ' + (isAct ? "is-active" : "") + '" data-action="set-landing-phone-tab" data-value="' + scr.id + '">' +
+          (icons[scr.icon] || "") +
+          '<span>' + esc(scr.short) + '</span>' +
+        '</button>'
+      );
+    }).join("");
 
     return (
-      '<section class="landing-section-wide" id="telas">' +
-        '<div class="showcase-head">' +
-          '<div><h2 class="landing-h2">Explore o aplicativo.<br/><span class="saude-grad">De verdade.</span></h2></div>' +
-          '<div class="showcase-head-right">' +
-            '<p>Conheça as telas reais que ajudam você a acompanhar sua saúde, treinos, nutrição e exames todos os dias.</p>' +
-            '<div class="segmented" style="flex-wrap:nowrap;" role="tablist" aria-label="Estilo visual das telas dos smartphones">' +
-              '<button type="button" class="segmented-btn ' + (skin === "mixed" ? "is-active" : "") + '" data-action="set-landing-phone-skin" data-value="mixed">Misto</button>' +
-              '<button type="button" class="segmented-btn ' + (skin === "dark" ? "is-active" : "") + '" data-action="set-landing-phone-skin" data-value="dark">Escuro</button>' +
-              '<button type="button" class="segmented-btn ' + (skin === "light" ? "is-active" : "") + '" data-action="set-landing-phone-skin" data-value="light">Claro</button>' +
+      '<section class="full-band-surface" id="telas">' +
+        '<div class="real-app-inner">' +
+          '<div class="real-app-stage">' +
+            '<div class="real-app-controls">' +
+              '<h2 class="landing-h2">Explore o aplicativo.<br/><span class="saude-grad">De verdade.</span></h2>' +
+              '<p class="real-app-lead">Navegue pelas telas reais do Encorpei Saúde direto neste celular interativo.</p>' +
+              '<div class="app-screen-nav" role="tablist" aria-label="Escolher tela real do aplicativo">' + navListHtml + '</div>' +
+              '<div class="real-app-foot-bar">' +
+                '<div class="segmented" style="flex-wrap:nowrap;" role="group" aria-label="Tema do celular">' +
+                  '<button type="button" class="segmented-btn ' + (skinPref === "auto" ? "is-active" : "") + '" data-action="set-landing-phone-skin" data-value="auto">Automático</button>' +
+                  '<button type="button" class="segmented-btn ' + (skinPref === "dark" ? "is-active" : "") + '" data-action="set-landing-phone-skin" data-value="dark">Escuro</button>' +
+                  '<button type="button" class="segmented-btn ' + (skinPref === "light" ? "is-active" : "") + '" data-action="set-landing-phone-skin" data-value="light">Claro</button>' +
+                '</div>' +
+                '<button type="button" class="showcase-demo-link" data-action="go-login" data-role="patient">Abrir plataforma completa &#8599;</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="real-iphone-wrap">' +
+              '<div class="hand-phone-stage ' + handStageCls + '" aria-label="Mão segurando um smartphone real com o aplicativo Encorpei Saúde ao vivo">' +
+                '<img class="hand-phone-photo" src="' + handImgSrc + '" alt="Mão segurando smartphone real exibindo o aplicativo Encorpei Saúde">' +
+                '<div class="hand-screen-mount real-iphone-screen" data-phone-theme="' + resolvedPhoneTheme + '">' +
+                  '<div class="real-ios-status">' +
+                    '<span class="ios-time tabular">9:41</span>' +
+                    '<div class="ios-dynamic-island" aria-hidden="true"><span class="ios-camera-lens"></span></div>' +
+                    iosStatusIconsHtml() +
+                  '</div>' +
+                  '<div class="real-app-topbar">' +
+                    '<div class="real-app-brand">' +
+                      brandMarkSvg(20) +
+                      '<span>' + brandWordmarkHtml(s.clinic.name) + '</span>' +
+                    '</div>' +
+                    '<div class="real-app-topbar-right">' +
+                      '<span class="real-app-page-lbl">' + esc(headerLabel) + '</span>' +
+                      '<span class="avatar-circle" style="width:22px;height:22px;font-size:9.5px;">' + esc(p.initials) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="real-phone-viewport phone-chassis-scope" id="landing-phone-scroll" data-tab="' + esc(activeTab) + '">' +
+                    liveAppHtml +
+                  '</div>' +
+                  '<nav class="real-phone-tabbar" aria-label="Abas do aplicativo">' + phoneTabsHtml + '</nav>' +
+                  '<div class="ios-home-indicator-wrap" aria-hidden="true"><span class="ios-home-indicator"></span></div>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="phones-grid-4">' + phone1 + phone2 + phone3 + phone4 + '</div>' +
-        '<div class="showcase-foot">' +
-          '<span>Telas reais do aplicativo Encorpei Saúde com dados fictícios.</span>' +
-          '<button type="button" class="showcase-demo-link" data-action="go-login" data-role="patient">Explorar demonstração interativa &#8599;</button>' +
         '</div>' +
       '</section>'
     );
   }
 
-  /* ==================== LANDING PAGE V8.0 ==================== */
-  function renderLanding(state, Data, Charts) {
+  /* ==================== LANDING PAGE V10.0 (HARMONIOUS DUAL THEME + REAL IPHONE) ==================== */
+  function renderLanding(state, Data, Charts, ICONS, renderRealPatientScreen) {
     var s = state;
-    var p = s.patient;
-    var idx = Data.computeClinicalIndices(p);
-    var totals = Data.computeNutritionTotals(s);
-    var proj = Data.computeWeightGoalProjection(p);
+    var isLight = s.ui.theme === "light";
     var physioKey = s.ui.landingPhysioMode || "treino";
     var physio = Data.PHYSIO_SIM_MODES[physioKey] || Data.PHYSIO_SIM_MODES.treino;
     var spec = s.ui.landingSpecialty || "cardiologista";
@@ -516,10 +565,10 @@
             '<span class="landing-brand-title">' + brandWordmarkHtml(s.clinic.name) + '</span>' +
           '</button>' +
           '<nav class="landing-links" aria-label="Navegação da página">' +
+            '<a class="landing-link" href="#vida">Vida ativa</a>' +
             '<a class="landing-link" href="#telas">O aplicativo</a>' +
-            '<a class="landing-link" href="#pulseira">Pulseira H9/H59</a>' +
-            '<a class="landing-link" href="#clinicas">Para médicos</a>' +
-            '<a class="landing-link" href="#seguranca">Segurança</a>' +
+            '<a class="landing-link" href="#nutricao">Nutrição</a>' +
+            '<a class="landing-link" href="#profissionais">Médicos</a>' +
           '</nav>' +
           '<div class="landing-nav-actions">' +
             themeSwitchHtml(s.ui.theme) +
@@ -528,209 +577,336 @@
         '</div>' +
       '</header>';
 
+    /* ACT 1: FULL-BLEED 100DVH LIVING KINETIC RUNNER HERO + 3-PATH JOURNEY CHOOSER */
+    var rawJourney = s.ui.landingJourney || "medico";
+    var journey = (rawJourney === "medico" || rawJourney === "profissional" || rawJourney === "sozinho") ? rawJourney : "medico";
+    var journeyConfig = {
+      medico: {
+        label: "Quero acompanhamento médico",
+        desc: "Conectamos você a um médico da rede Encorpei (mensal, semestral ou anual) ou integramos o seu médico atual.",
+        cta: "Solicitar acompanhamento médico",
+        actionAttr: 'data-action="open-connect-pro" data-mode="medico"',
+        auxHtml: '<button type="button" class="hero-aux-link" data-action="open-invite-code">Já tenho código do meu médico</button>'
+      },
+      profissional: {
+        label: "Quero ajuda de um profissional",
+        desc: "Nutricionista, personal trainer ou fisioterapeuta acompanhando seu cardápio, cargas e evolução mês a mês.",
+        cta: "Escolher profissional de saúde",
+        actionAttr: 'data-action="open-connect-pro" data-mode="profissional"',
+        auxHtml: '<button type="button" class="hero-aux-link" data-action="go-login" data-role="pro">Sou profissional de saúde</button>'
+      },
+      sozinho: {
+        label: "Quero tocar minha vida sozinho",
+        desc: "Use o aplicativo completo para você (B2C): academia, pratos por foto, peso, exames e pulseira opcional no seu ritmo.",
+        cta: "Começar sozinho no app",
+        actionAttr: 'data-action="go-login" data-role="patient"',
+        auxHtml: '<a class="hero-aux-link" href="#telas">Ver telas reais do app</a>'
+      }
+    };
+    var activeJourney = journeyConfig[journey];
+
+    var initSlideIdx = engine.heroSlideIdx || 0;
+    var initSlideMeta = HERO_SLIDES[initSlideIdx] || HERO_SLIDES[0];
+    var heroSlidesHtml = HERO_SLIDES.map(function (sl, idx) {
+      return '<img class="hero-cinema-slide ' + (idx === initSlideIdx ? "is-active" : "") + '" src="' + themedAsset(sl.base, s.ui.theme) + '" alt="' + esc(sl.alt) + '" loading="' + (idx === 0 ? "eager" : "eager") + '">';
+    }).join("");
+    var heroSlideBarsHtml = HERO_SLIDES.map(function (sl, idx) {
+      return (
+        '<button type="button" role="tab" aria-selected="' + (idx === initSlideIdx ? "true" : "false") + '" class="hero-slide-bar ' + (idx === initSlideIdx ? "is-active" : (idx < initSlideIdx ? "is-done" : "")) + '" data-hero-slide="' + idx + '" title="' + esc(sl.label) + '" aria-label="Ver cena: ' + esc(sl.label) + '">' +
+          '<span class="hero-slide-bar-label">' + esc(sl.short) + '</span>' +
+          '<span class="hero-slide-bar-track"><span class="hero-slide-bar-fill"></span></span>' +
+        '</button>'
+      );
+    }).join("");
+
     var heroHtml =
-      '<section class="landing-hero">' +
-        '<canvas id="hero-bio-canvas" class="hero-bio-canvas" aria-hidden="true"></canvas>' +
-        '<div class="landing-hero-inner">' +
-          '<h1 class="hero-display">Seja o CEO da sua própria <span class="saude-grad">saúde.</span></h1>' +
-          '<p class="hero-sub">Pulseira H9/H59, leitura de pratos por foto, exames no alvo do seu médico e acompanhamento clínico contínuo.</p>' +
-          '<div class="hero-cta-wrap">' +
-            '<button type="button" class="btn btn-primary btn-lg" data-action="go-login" data-role="patient">Entrar na plataforma</button>' +
+      '<section class="landing-hero-cinema">' +
+        '<div id="hero-cinema-slides" class="hero-cinema-slides" aria-live="off">' + heroSlidesHtml + '</div>' +
+        '<div id="hero-motion-sheen" class="hero-motion-sheen" aria-hidden="true"></div>' +
+        '<canvas id="hero-bio-canvas" class="hero-cinema-canvas" aria-hidden="true"></canvas>' +
+        '<div class="hero-cinema-scrim" aria-hidden="true"></div>' +
+        '<div class="hero-cinema-inner">' +
+          '<div class="hero-cinema-copy">' +
+            '<h1 class="hero-cinema-h1">Seja o CEO da sua própria <span class="saude-grad">saúde.</span></h1>' +
+            '<p class="hero-cinema-sub">Escolha como você quer começar hoje:</p>' +
+            '<div class="hero-path-chooser" role="tablist" aria-label="Como você quer usar a Encorpei Saúde">' +
+              '<button type="button" role="tab" aria-selected="' + (journey === "medico" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "medico" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="medico">Quero acompanhamento médico</button>' +
+              '<button type="button" role="tab" aria-selected="' + (journey === "profissional" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "profissional" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="profissional">Quero ajuda de um profissional</button>' +
+              '<button type="button" role="tab" aria-selected="' + (journey === "sozinho" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "sozinho" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="sozinho">Quero tocar minha vida sozinho</button>' +
+            '</div>' +
+            '<p class="hero-path-desc">' + esc(activeJourney.desc) + '</p>' +
+            '<div class="hero-cinema-cta">' +
+              '<button type="button" class="btn btn-primary btn-lg" ' + activeJourney.actionAttr + '>' + esc(activeJourney.cta) + '</button>' +
+              activeJourney.auxHtml +
+            '</div>' +
           '</div>' +
-          '<div class="hero-living-stage">' +
-            '<div class="hero-card-stack">' +
-              '<div class="live-card">' +
-                '<div class="live-card-head"><span class="live-card-title">Batimento e ECG</span><span class="delta-up tabular" style="font-size:0.8125rem;">0 FA (30d)</span></div>' +
-                '<div class="bpm-heart-beat"><span class="bpm-heart-icon" style="color:var(--ice);">' + heartIconSvg() + '</span><span class="live-card-val" id="live-hero-bpm">' + p.wearable.restingHr + ' bpm</span></div>' +
-                '<div class="live-card-sub tabular">HRV ' + p.wearable.hrvMs + ' ms · SpO2 ' + p.wearable.spo2 + '% · Sono ' + p.wearable.sleepHours + '</div>' +
-              '</div>' +
-              '<div class="live-card">' +
-                '<div class="live-card-head"><span class="live-card-title">Prato escaneado por IA</span><span class="text-gold tabular" style="font-size:0.8125rem;">TACO/TBCA</span></div>' +
-                '<div style="display:flex;align-items:center;gap:12px;">' +
-                  '<div class="scan-photo-wrap"><img src="assets/meal-salmon.jpg" alt="Prato fotografado de salmão e quinoa"><div class="scan-beam"></div></div>' +
-                  '<div style="min-width:0;flex:1;"><div class="live-card-val" style="font-size:1.15rem;">' + Math.round(totals.protein) + ' / ' + p.nutrition.targets.protein + 'g</div><div class="live-card-sub tabular">Proteína hoje · ' + Math.round(totals.kcal) + ' kcal</div></div>' +
-                '</div>' +
-              '</div>' +
+        '</div>' +
+        '<div class="hero-live-rail">' +
+          '<div class="hero-live-rail-inner">' +
+            '<div class="hero-live-pulse">' +
+              '<span class="live-dot-ring" aria-hidden="true"></span>' +
+              '<span id="hero-live-status">' + esc(initSlideMeta.label) + '</span>' +
+              '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
+              '<strong id="hero-live-bpm" class="tabular">' + initSlideMeta.bpm + ' bpm</strong>' +
             '</div>' +
-            '<div class="hero-band-stage">' +
-              '<img class="hero-band-img" src="' + themedAsset("assets/landing-hero-wristband.jpg", s.ui.theme) + '" alt="Pulseira biométrica H9/H59 em titânio preto e ouro champagne">' +
-              '<div class="hero-band-aura" aria-hidden="true"></div>' +
-              '<div class="hero-band-caption">' +
-                '<div><div class="hero-band-name">Pulseira Biométrica H9 / H59</div><div class="hero-band-meta">Coleta contínua 24h · FC, HRV, ECG, SpO2, sono e esforço</div></div>' +
-                '<div class="hero-band-bat tabular">' + p.wearable.battery + '% bateria</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="hero-card-stack">' +
-              '<div class="live-card">' +
-                '<div class="live-card-head"><span class="live-card-title">Idade biológica e meta</span><span class="delta-up tabular" style="font-size:0.8125rem;">' + idx.bioDelta + ' anos</span></div>' +
-                '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
-                  '<div><div class="live-card-val text-gold">' + idx.bioAge + ' anos</div><div class="live-card-sub tabular">Peso ' + p.weightCurrentKg.toFixed(1) + ' -> ' + p.weightGoalKg.toFixed(1) + ' kg · ' + esc(proj.etaDateLabel) + '</div></div>' +
-                  Charts.renderReadinessRing(Data.computeReadinessScore(s), 64) +
-                '</div>' +
-              '</div>' +
-              '<div class="live-card">' +
-                '<div class="live-card-head"><span class="live-card-title">Equipe sincronizada</span><span class="tabular" style="font-size:0.8125rem;color:var(--ice);font-weight:700;">5 especialistas</span></div>' +
-                '<div class="live-card-val" style="font-size:1.05rem;">Dr. Ricardo Mendes</div>' +
-                '<div class="live-card-sub tabular">MRPA 122x78 (TIR ' + p.cardiology.tirMrpaPct + '%) · Teto treino &lt;= ' + p.trainingHrMax + ' bpm</div>' +
-              '</div>' +
+            '<div id="hero-slide-dots" class="hero-slide-dots" role="tablist" aria-label="Escolher cena esportiva de fundo">' +
+              heroSlideBarsHtml +
             '</div>' +
           '</div>' +
         '</div>' +
       '</section>';
 
-    var tickerItems = [
-      "<strong>Pulseira H9/H59</strong> · Telemetria 24h",
-      "<strong>ECG Derivação I</strong> · Ritmo Sinusal · 0 FA",
-      "<strong>Idade Biológica</strong> · " + idx.bioAge + " anos (" + idx.bioDelta + "a)",
-      "<strong>HOMA-IR</strong> · " + idx.homaIr + " (Ótimo)",
-      "<strong>Relação TG/HDL</strong> · " + idx.tgHdl,
-      "<strong>Scanner de Pratos IA</strong> · Base TACO/TBCA",
-      "<strong>70 Aparelhos de Academia</strong> · ACWR " + p.performance.acwr,
-      "<strong>Densitometria DEXA IA</strong> · Projeção da Meta",
-      "<strong>LGPD Art. 11</strong> · RBAC por Especialidade",
-      "<strong>CFM 2.454/2026</strong> · IA Assistiva Zero-PII"
+    /* LIVING KINETIC TELEMETRY RIBBON */
+    var marqueeItems = [
+      '<strong>Acompanhamento médico</strong> · Mensal, semestral ou anual',
+      '<strong>Jovens na academia</strong> · Treinos, cargas e recuperação',
+      '<strong>Longevidade 60+</strong> · Força, mobilidade e autonomia',
+      '<strong>Nutricionista integrada</strong> · Pratos reais lidos por foto',
+      '<strong>Uso livre no app (B2C)</strong> · Toque sua rotina no seu ritmo',
+      '<strong>Privacidade LGPD</strong> · Seu médico vê só você'
     ];
-    var tickerRow = tickerItems.map(function (it) { return '<span class="telemetry-item"><span class="telemetry-sep"></span>' + it + '</span>'; }).join("");
-    var marqueeHtml = '<div class="telemetry-marquee" aria-hidden="true"><div class="telemetry-track">' + tickerRow + tickerRow + '</div></div>';
+    var marqueeTrackHtml = marqueeItems.concat(marqueeItems).map(function (txt) {
+      return '<span class="telemetry-item">' + txt + '</span><span class="telemetry-sep" aria-hidden="true"></span>';
+    }).join("");
+    var marqueeHtml =
+      '<div class="telemetry-marquee" aria-label="Destaques vivos do ecossistema Encorpei Saúde">' +
+        '<div class="telemetry-track">' + marqueeTrackHtml + '</div>' +
+      '</div>';
 
-    var phonesShowcaseHtml = renderFourPhonesShowcase(s, Data);
-
-    var physioHtml =
-      '<section class="landing-section" id="pulseira">' +
-        '<div class="landing-section-head">' +
-          '<h2 class="landing-h2">Veja a Pulseira H9/H59 reagir ao seu corpo em tempo real.</h2>' +
-          '<p class="landing-lead">Alterne os momentos do dia abaixo e observe o osciloscópio de ECG acelerar ou desacelerar ao vivo, atualizando simultaneamente o aplicativo do paciente e o painel do médico.</p>' +
+    /* ACT 2: FULL-BLEED EDGE-TO-EDGE 2x2 ARCHITECTURAL PHOTO MOSAIC (#vida) */
+    var lifeScenesHtml =
+      '<section class="life-mosaic-band" id="vida" aria-label="Cuidado em cada fase da vida">' +
+        '<div class="life-mosaic-head">' +
+          '<div class="life-mosaic-head-inner reveal-on-scroll">' +
+            '<h2 class="landing-h2">Para cada fase da sua saúde.</h2>' +
+            '<p class="strip-header-sub">Dos jovens na academia à longevidade 60+, da comida de verdade aos cuidados médicos especiais.</p>' +
+          '</div>' +
         '</div>' +
-        '<div class="physio-grid">' +
-          '<div class="band-showcase-col">' +
-            '<div class="band-showcase-frame">' +
-              '<img src="' + themedAsset("assets/landing-band-macro.jpg", s.ui.theme) + '" alt="Sensores ópticos PPG e SpO2 da pulseira H9/H59">' +
-              '<div class="band-sensor-overlay" style="--sim-color:' + physio.sensorColor + ';"></div>' +
-              '<div class="band-showcase-foot">' +
-                '<div class="band-foot-title">Sensor Óptico H9 / H59 · ' + esc(physio.label) + ' (' + esc(physio.time) + ')</div>' +
-                '<div class="band-foot-sub">' + esc(physio.status) + '</div>' +
-              '</div>' +
+        '<div class="life-mosaic-grid">' +
+          '<article class="life-mosaic-tile reveal-on-scroll">' +
+            '<img src="assets/scene-wide-young-gym.jpg" alt="Jovens brasileiros treinando com energia em academia clara e moderna com pulseira inteligente">' +
+            '<div class="life-mosaic-scrim" aria-hidden="true"></div>' +
+            '<div class="life-mosaic-copy">' +
+              '<h3 class="life-mosaic-title">Força e ritmo desde cedo.</h3>' +
+              '<p class="life-mosaic-sub">Jovens na academia com treinos estruturados, evolução de cargas e recuperação no pulso.</p>' +
             '</div>' +
-            '<div class="segmented" role="group" aria-label="Simular momento fisiológico do dia">' +
-              Object.keys(Data.PHYSIO_SIM_MODES).map(function (mk) {
-                return '<button type="button" class="segmented-btn ' + (physioKey === mk ? "is-active" : "") + '" data-action="set-landing-physio" data-value="' + mk + '">' + esc(Data.PHYSIO_SIM_MODES[mk].label) + '</button>';
-              }).join("") +
+          '</article>' +
+          '<article class="life-mosaic-tile reveal-on-scroll">' +
+            '<img src="assets/scene-wide-seniors-gym.jpg" alt="Casal sênior ativo e sorridente em academia iluminada olhando a pulseira e o celular juntos">' +
+            '<div class="life-mosaic-scrim" aria-hidden="true"></div>' +
+            '<div class="life-mosaic-copy">' +
+              '<h3 class="life-mosaic-title">Envelhecer com força.</h3>' +
+              '<p class="life-mosaic-sub">Longevidade 60+ com mobilidade, autonomia e acompanhamento ativo em qualquer idade.</p>' +
             '</div>' +
-          '</div>' +
-          '<div class="physio-monitor">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
-              '<div><strong style="font-family:var(--font-display);font-size:1rem;">Osciloscópio ECG ao vivo · ' + esc(physio.label) + '</strong><div class="section-meta">Frequência cardíaca gerada em tempo real no ritmo fisiológico selecionado</div></div>' +
-              '<span class="tabular" style="font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:' + physio.sensorColor + ';">' + physio.bpm + ' bpm</span>' +
+          '</article>' +
+          '<article class="life-mosaic-tile reveal-on-scroll">' +
+            '<img src="assets/scene-wide-nutrition.jpg" alt="Mulher em sala clara fotografando seu prato saudável de salmão e abacate à mesa">' +
+            '<div class="life-mosaic-scrim" aria-hidden="true"></div>' +
+            '<div class="life-mosaic-copy">' +
+              '<h3 class="life-mosaic-title">Alimentação real, sem planilhas.</h3>' +
+              '<p class="life-mosaic-sub">Sua nutricionista monta o cardápio com pratos de verdade. Você só fotografa.</p>' +
             '</div>' +
-            '<div class="sim-ecg-wrap"><canvas id="sim-ecg-canvas" class="sim-ecg-canvas" aria-label="Traçado ECG em tempo real"></canvas></div>' +
-            '<div class="physio-kpi-row">' +
-              '<div><div class="metric-label">Frequência cardíaca</div><div class="metric-value tabular" style="color:' + physio.sensorColor + ';">' + physio.bpm + ' bpm</div></div>' +
-              '<div><div class="metric-label">Variabilidade HRV</div><div class="metric-value tabular">' + physio.hrv + ' ms</div></div>' +
-              '<div><div class="metric-label">Oxigenação · Calorias</div><div class="metric-value tabular">' + physio.spo2 + '% · ' + physio.kcal + '</div></div>' +
+          '</article>' +
+          '<article class="life-mosaic-tile reveal-on-scroll">' +
+            '<img src="assets/scene-wide-doctor.jpg" alt="Médico e paciente sorrindo em consultório claro analisando a evolução de saúde em um tablet">' +
+            '<div class="life-mosaic-scrim" aria-hidden="true"></div>' +
+            '<div class="life-mosaic-copy">' +
+              '<h3 class="life-mosaic-title">Cuidados especiais no seu ritmo.</h3>' +
+              '<p class="life-mosaic-sub">Prevenção, exames no alvo e acompanhamento contínuo para condições especiais.</p>' +
             '</div>' +
-            '<div class="physio-sync-pair">' +
-              '<div class="physio-sync-box"><div class="physio-sync-title">No App do Paciente</div><p class="physio-sync-text">' + esc(physio.patientCard) + '</p></div>' +
-              '<div class="physio-sync-box"><div class="physio-sync-title">No Painel Saúde do Profissional</div><p class="physio-sync-text">' + esc(physio.doctorCard) + '</p></div>' +
-            '</div>' +
-          '</div>' +
+          '</article>' +
         '</div>' +
       '</section>';
 
-    var unboxingHtml =
-      '<section class="landing-section">' +
-        '<div class="unboxing-grid">' +
-          '<div class="unboxing-photo">' +
-            '<img src="assets/stationery/papelaria-caixa-h9.jpg" alt="Caixa rígida Midnight Navy Encorpei Saúde com emblema Coroa Vital 360° e pulseira biométrica H9/H59">' +
-          '</div>' +
-          '<div>' +
-            '<h2 class="landing-h2">Hardware sem distrações, projetado para uso contínuo.</h2>' +
-            '<p class="landing-lead">Sem tela para roubar sua atenção e sem recargas diárias. A pulseira H9/H59 trabalha em silêncio no seu pulso e entrega dados clínicos limpos para você e sua equipe.</p>' +
-            '<div class="spec-rows">' +
-              '<div class="spec-row"><strong style="font-family:var(--font-display);font-size:0.95rem;">Até 14 dias de autonomia em titânio leve</strong><span class="section-meta">Confortável para dormir, nadar e treinar com carga pesada sem tirar do pulso.</span></div>' +
-              '<div class="spec-row"><strong style="font-family:var(--font-display);font-size:0.95rem;">Leitura óptica contínua e ECG sob demanda</strong><span class="section-meta">Frequência cardíaca, HRV noturna, SpO2, estágios do sono e carga cardiovascular.</span></div>' +
-              '<div class="spec-row"><strong style="font-family:var(--font-display);font-size:0.95rem;">Ecossistema aberto com seus dispositivos</strong><span class="section-meta">Sincronia nativa com Pulseira H9/H59, Apple Health, Garmin, Oura e Whoop.</span></div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-      '</section>';
+    /* ACT 3: REAL IPHONE 16 PRO RUNNING THE LIVE APP */
+    var realPhoneHtml = renderRealPhoneShowcase(s, Data, ICONS, renderRealPatientScreen);
 
-    var doctorHtml =
-      '<section class="landing-section" id="clinicas">' +
-        '<div class="landing-section-head">' +
-          '<h2 class="landing-h2">O médico analisa toda a evolução do paciente antes da consulta começar.</h2>' +
-          '<p class="landing-lead">Uma plataforma dedicada exclusivamente aos profissionais de saúde: carteira triada por risco, prontuário vivo 360 graus, alvos laboratoriais próprios e privacidade clínica por especialidade.</p>' +
-        '</div>' +
-        '<div class="doctor-photo-frame">' +
-          '<img class="doctor-hero-img" src="' + themedAsset("assets/landing-doctor-panel.jpg", s.ui.theme) + '" alt="Médico sentado na cadeira analisando o Painel Saúde com os pacientes em tempo real no monitor grande">' +
-        '</div>' +
-        '<div class="doctor-cards-deck">' +
-          '<div class="live-card"><div class="live-card-title text-gold">Semáforo de Risco em Tempo Real</div><div class="live-card-sub">Roberto Alves (MRPA 146x92 mmHg) e Mariana Silva (perda magra em GLP-1) sobem ao topo automaticamente.</div></div>' +
-          '<div class="live-card"><div class="live-card-title text-gold">Briefing Pré-Consulta IA (CFM)</div><div class="live-card-sub">Síntese de 30 dias de ECG, sono, exames e adesão medicamentosa sem PII, pronta para validação humana.</div></div>' +
-          '<div class="live-card"><div class="live-card-title text-gold">Alvos Próprios + Sincronia Total</div><div class="live-card-sub">Cardio fixa teto de 158 bpm e LDL &lt; 70; Nutri ajusta proteína; Personal recebe limites sem ver dados sigilosos.</div></div>' +
-        '</div>' +
-        '<div class="rbac-showcase" id="especialidades">' +
-          '<div>' +
-            '<h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;">Cada especialidade vê apenas o que compete ao seu conselho (RBAC LGPD)</h3>' +
-            '<p class="landing-lead" style="margin-top:6px;">Clique nas especialidades abaixo para ver a adaptação real do Painel Saúde. Um Personal Trainer não visualiza arritmias ou exames de sangue, mas opera em sintonia com o Cardio e a Fisioterapia.</p>' +
+    /* ACT 4: COHESIVE THEME-MATCHED 4-DISH CULINARY GALLERY WITH HOVER OPTICAL SCAN */
+    var dishes = [
+      {
+        img: isLight ? "assets/meal-breakfast-light.jpg" : "assets/meal-breakfast.jpg",
+        alt: "Café da manhã com ovos cremosos, abacate, frutas vermelhas e pão artesanal",
+        title: "Café da manhã",
+        macros: "28g P · 420 kcal"
+      },
+      {
+        img: isLight ? "assets/meal-salmon.jpg" : "assets/meal-salmon-dark.jpg",
+        alt: "Almoço executivo com salmão grelhado, batata-doce, aspargos e salada",
+        title: "Almoço executivo",
+        macros: "48g P · 590 kcal"
+      },
+      {
+        img: isLight ? "assets/meal-bowl-light.jpg" : "assets/meal-bowl.jpg",
+        alt: "Lanche pós-treino de iogurte grego com mirtilos, banana, castanhas e chia",
+        title: "Lanche pós-treino",
+        macros: "26g P · 310 kcal"
+      },
+      {
+        img: isLight ? "assets/meal-chicken.jpg" : "assets/meal-chicken-dark.jpg",
+        alt: "Jantar equilibrado com frango grelhado, arroz integral, feijão e brócolis",
+        title: "Jantar leve",
+        macros: "42g P · 460 kcal"
+      }
+    ];
+
+    var nutritionHtml =
+      '<section class="culinary-editorial-band" id="nutricao">' +
+        '<div class="culinary-editorial-inner">' +
+          '<div class="culinary-head reveal-on-scroll">' +
+            '<h2 class="landing-h2">Pratos reais no cardápio da sua nutricionista.</h2>' +
+            '<p class="strip-header-sub">Sugestões práticas para o seu dia, com macros lidos por foto.</p>' +
           '</div>' +
-          '<div class="segmented" role="group" aria-label="Simular visão por especialidade">' +
-            Object.keys(s.specialties).map(function (k) {
-              return '<button type="button" class="segmented-btn ' + (spec === k ? "is-active" : "") + '" data-action="set-landing-specialty" data-value="' + k + '">' + esc(s.specialties[k].label) + '</button>';
+          '<div class="culinary-grid-4">' +
+            dishes.map(function (d) {
+              return (
+                '<article class="culinary-card reveal-on-scroll">' +
+                  '<div class="culinary-photo">' +
+                    '<img src="' + d.img + '" alt="' + esc(d.alt) + '">' +
+                    '<span class="culinary-scan-line" aria-hidden="true"></span>' +
+                  '</div>' +
+                  '<div class="culinary-meta">' +
+                    '<span class="culinary-title">' + esc(d.title) + '</span>' +
+                    '<span class="culinary-macros tabular">' + esc(d.macros) + '</span>' +
+                  '</div>' +
+                '</article>'
+              );
             }).join("") +
           '</div>' +
-          '<div class="rbac-columns">' +
-            '<div>' +
-              '<div class="rbac-col-heading">' + esc(spMeta.label) + ' · ' + esc(spMeta.doctorName) + ' (' + esc(spMeta.doctorReg) + ')</div>' +
-              '<p class="section-meta" style="margin-bottom:12px;">' + esc(rbac.focusSummary) + '</p>' +
-              '<ul class="rbac-list">' +
-                rbac.allowedTabs.map(function (t) { return '<li><span>' + esc(t.label) + '</span><span class="delta-up">Liberado</span></li>'; }).join("") +
-              '</ul>' +
+        '</div>' +
+      '</section>';
+
+    /* ACT 5: FULL-BLEED EDGE-TO-EDGE CINEMATIC DOCTOR-AT-DESKTOP BAND (IDENTICAL TO RUNNER HERO) + RBAC BAR */
+    var doctorDesktopImg = isLight
+      ? "assets/doctor-fullbleed-light.jpg"
+      : "assets/doctor-fullbleed-dark.jpg";
+
+    var doctorHtml =
+      '<section class="doctor-cinema-section" id="profissionais">' +
+        '<div class="cinema-full-band doctor-cinema-band">' +
+          '<img class="cinema-full-img doctor-cinema-img" src="' + doctorDesktopImg + '" alt="Médico no consultório acompanhando em tempo real a evolução do paciente no computador pela plataforma Encorpei Saúde">' +
+          '<div class="cinema-full-scrim" aria-hidden="true"></div>' +
+          '<div class="cinema-full-inner">' +
+            '<div class="cinema-full-copy reveal-on-scroll">' +
+              '<div class="doctor-live-indicator">' +
+                '<span class="live-dot-ring" aria-hidden="true"></span>' +
+                '<span id="doc-live-sync">Sincronizado agora</span>' +
+                '<span class="doctor-wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+              '</div>' +
+              '<h2 class="cinema-full-h2">Seu médico acompanha você em tempo real.</h2>' +
+              '<p class="cinema-full-sub">Conecte seu médico atual ou peça acompanhamento com um especialista da rede Encorpei (mensal, semestral ou anual). No computador do consultório, cada profissional vê só a sua carteira.</p>' +
+              '<div class="doctor-inline-telemetry">' +
+                '<span>Batimentos ao vivo: <strong id="doc-live-bpm" class="tabular">62 bpm</strong></span>' +
+                '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
+                '<span>Prato IA: <strong>48g P</strong></span>' +
+                '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
+                '<span>Privacidade LGPD</span>' +
+              '</div>' +
+              '<div class="doctor-realtime-actions">' +
+                '<button type="button" class="btn btn-primary btn-lg" data-action="open-connect-pro" data-mode="medico">Quero acompanhamento médico</button>' +
+                '<button type="button" class="btn btn-secondary btn-lg" data-action="go-login" data-role="pro">Entrar no Painel Médico</button>' +
+              '</div>' +
+              '<button type="button" class="split-text-link" data-action="open-invite-code">Já tenho código do meu médico</button>' +
             '</div>' +
-            '<div>' +
-              '<div class="rbac-col-heading">Ocultado automaticamente pela LGPD</div>' +
-              '<p class="section-meta" style="margin-bottom:12px;">Protegido pelo princípio de necessidade clínica:</p>' +
-              '<ul class="rbac-list">' +
-                rbac.hiddenByLgpd.map(function (item) { return '<li><span>' + esc(item) + '</span><span class="delta-warn">Bloqueado</span></li>'; }).join("") +
-              '</ul>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rbac-full-band" id="especialidades">' +
+          '<div class="rbac-full-inner">' +
+            '<div class="rbac-full-head">' +
+              '<div>' +
+                '<h3 class="rbac-full-title">Privacidade por especialidade (LGPD)</h3>' +
+                '<p class="rbac-full-sub">' + esc(spMeta.label) + ' · ' + esc(spMeta.doctorName) + ' (' + esc(spMeta.doctorReg) + ')</p>' +
+              '</div>' +
+              '<div class="segmented" role="group" aria-label="Simular visão por especialidade">' +
+                Object.keys(s.specialties).map(function (k) {
+                  return '<button type="button" class="segmented-btn ' + (spec === k ? "is-active" : "") + '" data-action="set-landing-specialty" data-value="' + k + '">' + esc(s.specialties[k].label) + '</button>';
+                }).join("") +
+              '</div>' +
+            '</div>' +
+            '<div class="rbac-clean-grid">' +
+              '<div>' +
+                '<div class="rbac-col-heading">Liberado para ' + esc(spMeta.label) + '</div>' +
+                '<ul class="rbac-list">' +
+                  rbac.allowedTabs.map(function (t) { return '<li><span>' + esc(t.label) + '</span><span class="delta-up">Liberado</span></li>'; }).join("") +
+                '</ul>' +
+              '</div>' +
+              '<div>' +
+                '<div class="rbac-col-heading">Ocultado automaticamente pela LGPD</div>' +
+                '<ul class="rbac-list">' +
+                  rbac.hiddenByLgpd.map(function (item) { return '<li><span>' + esc(item) + '</span><span class="delta-warn">Bloqueado</span></li>'; }).join("") +
+                '</ul>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
       '</section>';
 
-    var securityHtml =
-      '<section class="landing-section" id="seguranca">' +
-        '<div class="landing-section-head">' +
-          '<h2 class="landing-h2">Segurança clínica e hardware prontos para escala.</h2>' +
-          '<p class="landing-lead">Arquitetura desenhada para clínicas exigentes no Brasil, unindo conformidade regulatória, contas isoladas e integração direta com pulseiras e wearables.</p>' +
+    /* ACT 6: FULL-BLEED EDGE-TO-EDGE PULSEIRA SHOWCASE (IDENTICAL TO RUNNER HERO) + LIVE 60FPS ECG STRIP */
+    var physioBpmColor = physio.sensorColor;
+    if (isLight) {
+      if (physioBpmColor === "#E8CF96" || physioBpmColor === "#D9B46B" || physioBpmColor === "#E6C478") physioBpmColor = "#9E7322";
+      else if (physioBpmColor === "#3AD195") physioBpmColor = "#0D7E5F";
+      else if (physioBpmColor === "#F06C6C") physioBpmColor = "#B83232";
+    }
+    var pulseiraFullImg = isLight
+      ? "assets/pulseira-fullbleed-light.jpg"
+      : "assets/pulseira-fullbleed-dark.jpg";
+
+    var hardwareHtml =
+      '<section class="full-bleed-band" id="pulseira">' +
+        '<div class="cinema-full-band pulseira-cinema-band">' +
+          '<img class="cinema-full-img pulseira-cinema-img" src="' + pulseiraFullImg + '" alt="Pulseira biométrica sem tela Encorpei Saúde ao lado da sua caixa minimalista">' +
+          '<div class="cinema-full-scrim" aria-hidden="true"></div>' +
+          '<div class="cinema-full-inner">' +
+            '<div class="cinema-full-copy reveal-on-scroll">' +
+              '<h2 class="cinema-full-h2">Pulseira opcional. Entregue na sua casa.</h2>' +
+              '<p class="cinema-full-sub">Use completo só no celular ou peça a pulseira pelo site para sono, batimentos e ECG 24h. Também integra com Apple Health e Garmin.</p>' +
+              '<div class="hero-cinema-cta">' +
+                '<button type="button" class="btn btn-primary btn-lg" data-action="open-order-band">Pedir minha pulseira</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
-        '<div class="compliance-grid">' +
-          '<div class="compliance-item"><h3 class="compliance-title">LGPD e controle granular</h3><p class="compliance-text">Consentimento explícito por profissional e por categoria de dado, com auditoria completa e revogação imediata.</p></div>' +
-          '<div class="compliance-item"><h3 class="compliance-title">Resolução CFM 2.454/2026</h3><p class="compliance-text">IA estritamente assistiva com prompts Zero-PII e validação médica obrigatória registrada no prontuário.</p></div>' +
-          '<div class="compliance-item"><h3 class="compliance-title">ANVISA RDC 657 e 751</h3><p class="compliance-text">Separação técnica entre tendência óptica de pulseira e MRPA validado em manguito, com emergência 192 fora de fila.</p></div>' +
-          '<div class="compliance-item"><h3 class="compliance-title">Pulseira H9/H59 e Wearables</h3><p class="compliance-text">Conexão nativa com a Pulseira H9/H59, Apple HealthKit, Google Health Connect, Garmin, Oura e Whoop.</p></div>' +
+        '<div class="ecg-full-strip">' +
+          '<div class="ecg-full-inner">' +
+            '<div class="ecg-strip-head">' +
+              '<div class="ecg-strip-readout">' +
+                '<span class="ecg-strip-label">Telemetria ao vivo · ' + esc(physio.label) + '</span>' +
+                '<span class="ecg-strip-vals tabular">' +
+                  '<strong style="color:' + physioBpmColor + ';">' + physio.bpm + ' bpm</strong> · HRV ' + physio.hrv + ' ms · SpO₂ ' + physio.spo2 + '%' +
+                '</span>' +
+              '</div>' +
+              '<div class="segmented" role="group" aria-label="Simular momento fisiológico do dia">' +
+                Object.keys(Data.PHYSIO_SIM_MODES).map(function (mk) {
+                  return '<button type="button" class="segmented-btn ' + (physioKey === mk ? "is-active" : "") + '" data-action="set-landing-physio" data-value="' + mk + '">' + esc(Data.PHYSIO_SIM_MODES[mk].label) + '</button>';
+                }).join("") +
+              '</div>' +
+            '</div>' +
+            '<div class="sim-ecg-wrap"><canvas id="sim-ecg-canvas" class="sim-ecg-canvas" aria-label="Traçado ECG em tempo real"></canvas></div>' +
+          '</div>' +
         '</div>' +
       '</section>';
 
+    /* ACT 7: FULL-WIDTH MONUMENTAL CLOSING & CLEAN FOOTER */
     var closingHtml =
-      '<section class="landing-closing">' +
-        '<span class="cv-auto-wrap"><img class="cv-blend" src="assets/logos/logo-09.jpg" alt="Coroa Vital 360°" width="82" height="82" style="width:82px;height:82px;"></span>' +
-        '<div style="font-family:var(--font-display);font-size:1.35rem;font-weight:800;letter-spacing:-0.025em;">' + brandWordmarkHtml(s.clinic.name) + '</div>' +
-        '<h2 class="landing-h2">Entre agora e experimente as duas plataformas integradas.</h2>' +
-        '<p class="landing-lead" style="margin-top:0;max-width:54ch;">Escolha seu perfil abaixo para abrir o portal de login e testar tanto a visão do Paciente quanto o Painel Saúde no Desktop e no Celular.</p>' +
-        '<div class="segmented" role="group" aria-label="Escolher tipo de acesso">' +
-          '<button type="button" class="segmented-btn ' + (closingRole === "patient" ? "is-active" : "") + '" data-action="set-landing-closing-role" data-value="patient">Sou Paciente</button>' +
-          '<button type="button" class="segmented-btn ' + (closingRole === "pro" ? "is-active" : "") + '" data-action="set-landing-closing-role" data-value="pro">Sou Profissional de Saúde</button>' +
+      '<section class="closing-full-band">' +
+        '<div class="closing-full-inner reveal-on-scroll">' +
+          '<span class="cv-auto-wrap"><img class="cv-blend" src="assets/logos/logo-09.jpg" alt="Coroa Vital 360°" width="76" height="76" style="width:76px;height:76px;"></span>' +
+          '<h2 class="closing-full-h2">Comece hoje.</h2>' +
+          '<div class="segmented" role="group" aria-label="Escolher tipo de acesso">' +
+            '<button type="button" class="segmented-btn ' + (closingRole === "patient" ? "is-active" : "") + '" data-action="set-landing-closing-role" data-value="patient">Para você</button>' +
+            '<button type="button" class="segmented-btn ' + (closingRole === "pro" ? "is-active" : "") + '" data-action="set-landing-closing-role" data-value="pro">Para médicos e profissionais</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-primary btn-lg" data-action="go-login-closing">Continuar para o portal</button>' +
         '</div>' +
-        '<button type="button" class="btn btn-primary btn-lg" data-action="go-login-closing">Continuar para o login</button>' +
       '</section>';
 
     var footerHtml =
       '<footer class="landing-footer">' +
-        '<div style="display:flex;align-items:center;gap:10px;">' + brandMarkSvg(26) + '<span><strong>' + brandWordmarkHtml(s.clinic.name) + '</strong> · Pulseira H9/H59, App do Paciente e Painel Saúde Multidisciplinar.</span></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;">' + brandMarkSvg(26) + '<span><strong>' + brandWordmarkHtml(s.clinic.name) + '</strong> · LGPD Art. 11 · CFM 2.454/26</span></div>' +
         '<button type="button" class="footer-link-btn" data-action="go-plan">Ver Mapa Executivo e Simulador MRR</button>' +
       '</footer>';
 
-    return navHtml + '<main>' + heroHtml + marqueeHtml + phonesShowcaseHtml + physioHtml + unboxingHtml + doctorHtml + securityHtml + closingHtml + '</main>' + footerHtml;
+    return navHtml + '<main>' + heroHtml + marqueeHtml + lifeScenesHtml + realPhoneHtml + nutritionHtml + doctorHtml + hardwareHtml + closingHtml + '</main>' + footerHtml;
   }
 
   /* ==================== PREMIUM DUAL LOGIN PORTAL ==================== */
@@ -747,13 +923,13 @@
 
     var visualTitle = role === "patient"
       ? "Seu centro de comando pessoal de longevidade."
-      : "Painel Saúde adaptado ao seu conselho clínico.";
+      : "Painel Saúde exclusivo para a sua carteira clínica.";
     var visualSub = role === "patient"
-      ? "Acompanhe batimentos da pulseira H9/H59, refeições por foto, treinos prescritos, evolução corporal e exames no alvo do seu médico."
+      ? "Organize seus treinos, cardápio da nutricionista, leitura de pratos por foto, evolução corporal e exames no alvo do seu médico."
       : "Você entrará como " + sp.doctorName + " (" + sp.label + " · " + sp.doctorReg + "). " + rbac.focusSummary;
 
     var visualMetaHtml = role === "patient"
-      ? '<div class="login-visual-meta"><div><div class="login-meta-label">Idade biológica atual</div><div class="login-meta-val">' + idx.bioAge + ' anos (' + idx.bioDelta + 'a)</div></div><div><div class="login-meta-label">Equipe conectada</div><div class="login-meta-val">' + s.patient.careTeam.length + ' especialistas · LGPD</div></div></div>'
+      ? '<div class="login-visual-meta"><div><div class="login-meta-label">Idade biológica atual</div><div class="login-meta-val">' + idx.bioAge + ' anos (' + idx.bioDelta + 'a)</div></div><div><div class="login-meta-label">Privacidade ativa</div><div class="login-meta-val">' + s.patient.careTeam.length + ' especialistas autorizados · LGPD</div></div></div>'
       : '<div class="login-visual-meta"><div><div class="login-meta-label">Conselho e segurança</div><div class="login-meta-val">' + esc(sp.doctorReg) + ' · MFA AAL2</div></div><div><div class="login-meta-label">Escopo RBAC ativo</div><div class="login-meta-val">' + rbac.allowedTabs.length + ' abas clínicas liberadas</div></div></div>';
 
     var formHtml = "";

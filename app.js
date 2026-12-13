@@ -1060,6 +1060,20 @@
     nav.classList.toggle("is-scrolled", window.scrollY > 24);
   }
 
+  function renderLandingPhoneScreen(pageId) {
+    var mapP = {
+      hoje: renderPatientHoje,
+      pulseira: renderPatientPulseira,
+      nutricao: renderPatientNutricao,
+      treinos: renderPatientTreinos,
+      corpo: renderPatientCorpo,
+      exames: renderPatientExames,
+      remedios: renderPatientRemedios,
+      bemestar: renderPatientBemEstar
+    };
+    return (mapP[pageId] || renderPatientHoje)();
+  }
+
   function renderMain() {
     var s = Data.state;
     applyThemeFromClinic();
@@ -1085,9 +1099,17 @@
       mobileNav.style.display = "none";
       portalRoot.style.display = "block";
       if (route === "landing") {
-        portalRoot.innerHTML = window.EncorpeiPortal.renderLanding(s, Data, Charts, ICONS);
+        var prevScrollEl = document.getElementById("landing-phone-scroll");
+        var prevPhoneScroll = prevScrollEl ? prevScrollEl.scrollTop : 0;
+        var prevPhoneTab = prevScrollEl ? prevScrollEl.getAttribute("data-tab") : null;
+        portalRoot.innerHTML = window.EncorpeiPortal.renderLanding(s, Data, Charts, ICONS, renderLandingPhoneScreen);
+        var nextScrollEl = document.getElementById("landing-phone-scroll");
+        if (nextScrollEl && prevPhoneTab && nextScrollEl.getAttribute("data-tab") === prevPhoneTab) {
+          nextScrollEl.scrollTop = prevPhoneScroll;
+        }
         updateLandingNavScroll();
         if (window.EncorpeiPortal.startLandingEngine) window.EncorpeiPortal.startLandingEngine(s);
+        if (Charts && Charts.mountLiveEcgCanvases) Charts.mountLiveEcgCanvases();
       } else if (route === "login") {
         if (window.EncorpeiPortal.stopLandingEngine) window.EncorpeiPortal.stopLandingEngine();
         portalRoot.innerHTML = window.EncorpeiPortal.renderLogin(s, Data, ICONS);
@@ -1165,7 +1187,27 @@
     var wsBtn = e.target.closest("[data-workspace]");
     if (wsBtn) { closeMobileSheet(); s.ui.workspace = wsBtn.getAttribute("data-workspace"); Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" }); return; }
     var pNav = e.target.closest("[data-patient-page]");
-    if (pNav) { closeMobileSheet(); s.ui.route = "patient"; s.ui.workspace = "patient"; s.ui.patientPage = pNav.getAttribute("data-patient-page"); Data.save(); renderMain(); var psb = document.getElementById("phone-scroll-body"); if (psb) psb.scrollTop = 0; else window.scrollTo({ top: 0, behavior: "instant" }); return; }
+    if (pNav) {
+      closeMobileSheet();
+      var targetPatientPage = pNav.getAttribute("data-patient-page");
+      if (s.ui.route === "landing") {
+        s.ui.landingPhoneTab = targetPatientPage;
+        Data.save();
+        renderMain();
+        var lps = document.getElementById("landing-phone-scroll");
+        if (lps) lps.scrollTop = 0;
+        return;
+      }
+      s.ui.route = "patient";
+      s.ui.workspace = "patient";
+      s.ui.patientPage = targetPatientPage;
+      Data.save();
+      renderMain();
+      var psb = document.getElementById("phone-scroll-body");
+      if (psb) psb.scrollTop = 0;
+      else window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     var proNav = e.target.closest("[data-pro-page]");
     if (proNav) { closeMobileSheet(); s.ui.route = "pro"; s.ui.workspace = "pro"; s.ui.proPage = proNav.getAttribute("data-pro-page"); Data.save(); renderMain(); var psb2 = document.getElementById("phone-scroll-body"); if (psb2) psb2.scrollTop = 0; else window.scrollTo({ top: 0, behavior: "instant" }); return; }
 
@@ -1181,9 +1223,50 @@
     else if (action === "set-landing-preview") { s.ui.landingPreviewRole = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
     else if (action === "set-landing-module") { s.ui.landingModuleTab = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
     else if (action === "set-landing-physio") { s.ui.landingPhysioMode = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
-    else if (action === "set-landing-phone-tab") { s.ui.landingPhoneTab = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
+    else if (action === "set-landing-phone-tab") {
+      s.ui.landingPhoneTab = actEl.getAttribute("data-value");
+      Data.save();
+      renderMain();
+      var lpsTab = document.getElementById("landing-phone-scroll");
+      if (lpsTab) lpsTab.scrollTop = 0;
+    }
     else if (action === "set-landing-phone-skin") { s.ui.landingPhoneSkin = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
     else if (action === "set-landing-workout-day") { s.ui.landingWorkoutDay = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
+    else if (action === "set-landing-journey") { s.ui.landingJourney = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
+    else if (action === "open-connect-pro") {
+      var cMode = actEl.getAttribute("data-mode") || "medico";
+      var isDocMode = cMode === "medico";
+      var modalTitle = isDocMode
+        ? "Quero acompanhamento médico · Rede Encorpei"
+        : "Quero ajuda de um profissional · Rede Encorpei";
+      var modalLead = isDocMode
+        ? "Conectamos você a um médico especialista da nossa rede para acompanhar seus exames, batimentos e rotina em tempo real."
+        : "Escolha o especialista ideal para montar seu cardápio, treinos e evolução mês a mês dentro do aplicativo.";
+      var specOptions = isDocMode
+        ? '<option>Cardiologista</option><option>Endocrinologista</option><option>Médico de Longevidade / Clínica Geral</option><option>Médico do Esporte</option><option>Equipe Completa (Médico + Nutri + Personal)</option>'
+        : '<option>Nutricionista (Cardápio e Prato IA)</option><option>Personal Trainer (Academia e Cargas)</option><option>Fisioterapeuta (Mobilidade e Lesões)</option><option>Nutricionista + Personal Trainer</option><option>Equipe Completa (Médico + Nutri + Personal)</option>';
+      openModal(modalTitle,
+        '<form id="connect-pro-form" style="display:flex;flex-direction:column;gap:12px;">' +
+          '<p class="section-meta">' + modalLead + '</p>' +
+          '<div class="grid-2">' +
+            '<div class="field-group"><label class="field-label">Especialista desejado</label><select name="specialty" class="select">' + specOptions + '</select></div>' +
+            '<div class="field-group"><label class="field-label">Ciclo de acompanhamento</label><select name="cadence" class="select"><option>Plano Mensal (renovação flexível)</option><option selected>Plano Semestral (acompanhamento contínuo)</option><option>Plano Anual (programa de longevidade 360°)</option></select></div>' +
+          '</div>' +
+          '<div class="field-group"><label class="field-label">Seu objetivo principal</label><input type="text" name="goal" class="input" placeholder="Ex: emagrecer com saúde, ganhar massa, cuidar do coração, longevidade..." required></div>' +
+          '<div class="grid-2">' +
+            '<div class="field-group"><label class="field-label">Seu nome</label><input type="text" name="name" class="input" placeholder="Seu nome completo" required></div>' +
+            '<div class="field-group"><label class="field-label">WhatsApp ou e-mail</label><input type="text" name="contact" class="input" value="' + esc(Data.DEMO_ACCOUNTS.patient.email) + '" required></div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px;">' +
+            '<button type="button" class="split-text-link" style="font-size:0.84rem;" data-action="open-invite-code">Já tenho código do meu médico</button>' +
+            '<div class="modal-actions" style="margin-top:0;"><button type="button" class="btn btn-subtle" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Solicitar conexão</button></div>' +
+          '</div>' +
+        '</form>'
+      );
+    }
+    else if (action === "open-order-band") {
+      openModal("Pedir Pulseira Biométrica H9/H59 · Entrega em casa", '<form id="order-band-form" style="display:flex;flex-direction:column;gap:11px;"><p class="section-meta">Receba sua pulseira pronta para parear com o aplicativo Encorpei Saúde em segundos. Sem tela, leve e com até 14 dias de bateria.</p><div class="grid-2"><div class="field-group"><label class="field-label">Acabamento</label><select name="finish" class="select"><option>Titânio Escuro · Fecho Ouro Champagne</option><option>Preto Matte · Malha Esportiva</option><option>Grafite Escovado · Silicone Clínico</option></select></div><div class="field-group"><label class="field-label">Tamanho do pulso</label><select name="size" class="select"><option>P / M (14 a 18 cm)</option><option>G / GG (18 a 22 cm)</option></select></div></div><div class="grid-2"><div class="field-group"><label class="field-label">CEP de entrega</label><input type="text" name="cep" class="input tabular" placeholder="04538-133" required></div><div class="field-group"><label class="field-label">Seu e-mail</label><input type="email" name="email" class="input" value="' + esc(Data.DEMO_ACCOUNTS.patient.email) + '" required></div></div><div class="modal-actions"><button type="button" class="btn btn-subtle" data-action="close-modal">Agora não</button><button type="submit" class="btn btn-primary">Confirmar pedido da pulseira</button></div></form>');
+    }
     else if (action === "landing-add-water") { s.patient.hydration.currentMl = Math.min(4000, s.patient.hydration.currentMl + 250); s.ui.landingWaterMl = s.patient.hydration.currentMl; Data.save(); renderMain(); showToast("+250 ml registrados em tempo real!"); }
     else if (action === "set-landing-specialty") { s.ui.landingSpecialty = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
     else if (action === "set-landing-closing-role") { s.ui.landingClosingRole = actEl.getAttribute("data-value"); Data.save(); renderMain(); }
@@ -1508,6 +1591,18 @@
     if (f.id === "clinic-onboarding-form") {
       closeModal();
       showToast("Solicitação de credenciamento recebida para " + f.clinic.value.trim() + "!");
+      return;
+    }
+    if (f.id === "connect-pro-form") {
+      var specChosen = f.specialty ? f.specialty.value : "Especialista";
+      var cadenceChosen = f.cadence ? f.cadence.value.split(" (")[0] : "Plano Semestral";
+      closeModal();
+      showToast("Solicitação recebida! Vamos conectar você a " + specChosen + " no " + cadenceChosen + ".");
+      return;
+    }
+    if (f.id === "order-band-form") {
+      closeModal();
+      showToast("Pedido da Pulseira H9/H59 registrado para o CEP " + f.cep.value.trim() + "! Enviaremos os detalhes para " + f.email.value.trim() + ".");
       return;
     }
     if (f.id === "nutri-targets-form") {

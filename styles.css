@@ -74,65 +74,65 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ==================== LIGHT MODE: PORCELANA GLACIAR + AZUL ACO + OURO ==================== */
+/* ==================== LIGHT MODE: ALABASTRO SUAVE + AZUL ACO + OURO ==================== */
 [data-theme="light"] {
   color-scheme: light;
-  --bg-canvas: #F4F7FA;
-  --bg-mid: #ECF1F6;
+  --bg-canvas: #ECEFF3;
+  --bg-mid: #E3E8EE;
   --bg-grid-line: transparent;
-  --bg-glow: rgba(184, 141, 56, 0.14);
-  --bg-surface: #FFFFFF;
-  --bg-surface-grad: linear-gradient(168deg, #FFFFFF 0%, #FAFBFD 100%);
-  --bg-surface-2: #F7FAFD;
-  --bg-subtle: #EDF3F8;
-  --bg-hover: #E4EDF5;
-  --topbar-bg: rgba(255, 255, 255, 0.92);
-  --sidebar-bg: rgba(255, 255, 255, 0.96);
-  --tabbar-bg: rgba(255, 255, 255, 0.96);
-  --modal-bg: #FFFFFF;
-  --input-bg: #FFFFFF;
+  --bg-glow: rgba(184, 141, 56, 0.11);
+  --bg-surface: #F6F7F9;
+  --bg-surface-grad: linear-gradient(168deg, #F9FAFC 0%, #EFF2F6 100%);
+  --bg-surface-2: #E6EBF1;
+  --bg-subtle: #DFE6EE;
+  --bg-hover: #D7E0EA;
+  --topbar-bg: rgba(236, 239, 243, 0.90);
+  --sidebar-bg: rgba(246, 247, 249, 0.96);
+  --tabbar-bg: rgba(246, 247, 249, 0.96);
+  --modal-bg: #F8F9FB;
+  --input-bg: #FAFBFD;
   --tooltip-bg: rgba(14, 24, 36, 0.96);
   --toast-bg: #111C29;
 
   --border: rgba(45, 78, 107, 0.14);
   --border-strong: rgba(45, 78, 107, 0.24);
-  --border-gold: rgba(184, 141, 56, 0.46);
+  --border-gold: rgba(184, 141, 56, 0.44);
 
-  --shadow-card: 0 2px 6px rgba(14, 28, 46, 0.04), 0 12px 28px -6px rgba(14, 28, 46, 0.09), 0 4px 12px -2px rgba(184, 141, 56, 0.12), inset 0 1px 0 #FFFFFF;
-  --shadow-card-hover: 0 4px 12px rgba(14, 28, 46, 0.06), 0 18px 38px -6px rgba(14, 28, 46, 0.12), 0 6px 16px -2px rgba(184, 141, 56, 0.18), inset 0 1px 0 #FFFFFF;
-  --shadow-elevated: 0 6px 18px rgba(14, 28, 46, 0.06), 0 20px 44px -8px rgba(14, 28, 46, 0.14), 0 0 0 1px rgba(184, 141, 56, 0.36), inset 0 1px 0 #FFFFFF;
-  --shadow-soft: 0 3px 12px -2px rgba(14, 28, 46, 0.07), 0 1px 3px rgba(14, 28, 46, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-card: 0 2px 6px rgba(14, 28, 46, 0.04), 0 12px 26px -6px rgba(14, 28, 46, 0.08), 0 4px 12px -2px rgba(184, 141, 56, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-card-hover: 0 4px 12px rgba(14, 28, 46, 0.06), 0 16px 34px -6px rgba(14, 28, 46, 0.11), 0 6px 14px -2px rgba(184, 141, 56, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-elevated: 0 6px 18px rgba(14, 28, 46, 0.06), 0 20px 42px -8px rgba(14, 28, 46, 0.13), 0 0 0 1px rgba(184, 141, 56, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shadow-soft: 0 3px 12px -2px rgba(14, 28, 46, 0.06), 0 1px 3px rgba(14, 28, 46, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
   --text-primary: #0E1824;
-  --text-secondary: #3E5266;
-  --text-muted: #5B7186;
+  --text-secondary: #3B4F63;
+  --text-muted: #586E84;
 
   --ice: #2F6489;
   --ice-soft: rgba(47, 100, 137, 0.11);
   --accent: #AD822D;
   --accent-light: #DFBE74;
   --accent-hover: #966F23;
-  --accent-soft: rgba(184, 141, 56, 0.15);
+  --accent-soft: rgba(184, 141, 56, 0.14);
   --accent-contrast: #0E1824;
   --gold-grad: linear-gradient(90deg, #F5E2B0 0%, #E2C073 52%, #CCA14D 100%);
   --gold-grad-hover: linear-gradient(90deg, #FCF0CE 0%, #ECCC85 52%, #D7AE5B 100%);
-  --saude-grad: linear-gradient(90deg, #B58932 0%, #C99D44 28%, #7C95A4 56%, #2F6489 100%);
+  --saude-grad: linear-gradient(90deg, #B58932 0%, #C99D44 28%, #6D889B 56%, #2F6489 100%);
 
-  --hero-bg: radial-gradient(ellipse 80% 95% at 100% 0%, rgba(230, 196, 120, 0.22), transparent 62%), radial-gradient(ellipse 65% 85% at 0% 100%, rgba(167, 199, 220, 0.18), transparent 62%), linear-gradient(145deg, #FFFFFF 0%, #F7FAFD 100%);
-  --session-bg: radial-gradient(ellipse 70% 110% at 100% 0%, rgba(230, 196, 120, 0.18), transparent 64%), linear-gradient(135deg, #FFFFFF 0%, #F5F8FC 100%);
-  --ai-bg: radial-gradient(ellipse 65% 85% at 100% 0%, rgba(47, 100, 137, 0.10), transparent 65%), linear-gradient(165deg, #FFFFFF 0%, #F7FAFD 100%);
+  --hero-bg: radial-gradient(ellipse 80% 95% at 100% 0%, rgba(206, 168, 86, 0.16), transparent 62%), radial-gradient(ellipse 65% 85% at 0% 100%, rgba(92, 138, 173, 0.12), transparent 62%), linear-gradient(145deg, #F5F7FA 0%, #E9EEF4 100%);
+  --session-bg: radial-gradient(ellipse 70% 110% at 100% 0%, rgba(206, 168, 86, 0.14), transparent 64%), linear-gradient(135deg, #F6F8FB 0%, #EAEFF5 100%);
+  --ai-bg: radial-gradient(ellipse 65% 85% at 100% 0%, rgba(47, 100, 137, 0.09), transparent 65%), linear-gradient(165deg, #F7F9FB 0%, #ECF1F6 100%);
   --phone-border: #C4D2E0;
   --progress-track: rgba(47, 100, 137, 0.13);
-  --switch-off: #C8D4E0;
+  --switch-off: #C4D0DC;
 
   --ok: #0D7E5F;
-  --ok-soft: #E4F5EE;
+  --ok-soft: #E2F3EC;
   --warn: #A85E0B;
-  --warn-soft: #FDF2E4;
+  --warn-soft: #FBF0E0;
   --alert: #BF3232;
-  --alert-soft: #FCEAEA;
+  --alert-soft: #FBE8E8;
   --info: #2F6489;
-  --info-soft: #E7F1F8;
+  --info-soft: #E3EFF7;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -491,21 +491,47 @@ button, input, select, textarea { font-family: var(--font-body); font-size: var(
 
 .phone-chassis .grid-6, .phone-chassis .grid-4, .phone-chassis .grid-3, .phone-chassis .grid-2,
 .phone-chassis .cockpit-3, .phone-chassis .cockpit-nutrition, .phone-chassis .cockpit-split-eq,
-.phone-chassis .split-main, .phone-chassis .meal-stage { grid-template-columns: 1fr; }
-.phone-chassis .bento-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.phone-chassis .scroll-box, .phone-chassis .scroll-box-md, .phone-chassis .scroll-box-tall { max-height: none; overflow: visible; padding-right: 0; }
-.phone-chassis .desktop-table-only { display: none; }
-.phone-chassis .mobile-cards-only { display: flex; flex-direction: column; gap: 8px; }
-.phone-chassis .week-strip { grid-template-columns: repeat(7, minmax(66px, 1fr)); overflow-x: auto; padding-bottom: 4px; }
-.phone-chassis .week-schedule-grid { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
-.phone-chassis .week-schedule-grid::-webkit-scrollbar { display: none; }
-.phone-chassis .week-day-card { min-width: 136px; flex: 0 0 136px; }
-.phone-chassis .workout-main-layout, .phone-chassis .week-overview-grid { grid-template-columns: 1fr; }
-.phone-chassis .workout-sticky-side { position: static; }
-.phone-chassis .hevy-set-row { grid-template-columns: 32px 1fr 54px 48px 30px; gap: 5px; }
-.phone-chassis .hevy-rpe-col { display: none; }
-.phone-chassis .meal-presets { grid-template-columns: 1fr; }
-.phone-chassis .ingredient-row { grid-template-columns: minmax(0, 1fr) 74px 66px; gap: 6px; }
+.phone-chassis .split-main, .phone-chassis .meal-stage,
+.phone-chassis-scope .grid-6, .phone-chassis-scope .grid-4, .phone-chassis-scope .grid-3, .phone-chassis-scope .grid-2,
+.phone-chassis-scope .cockpit-3, .phone-chassis-scope .cockpit-nutrition, .phone-chassis-scope .cockpit-split-eq,
+.phone-chassis-scope .split-main, .phone-chassis-scope .meal-stage { grid-template-columns: 1fr; }
+.phone-chassis .bento-2, .phone-chassis-scope .bento-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.phone-chassis .scroll-box, .phone-chassis .scroll-box-md, .phone-chassis .scroll-box-tall,
+.phone-chassis-scope .scroll-box, .phone-chassis-scope .scroll-box-md, .phone-chassis-scope .scroll-box-tall { max-height: none; overflow: visible; padding-right: 0; }
+.phone-chassis .desktop-table-only, .phone-chassis-scope .desktop-table-only { display: none; }
+.phone-chassis .mobile-cards-only, .phone-chassis-scope .mobile-cards-only { display: flex; flex-direction: column; gap: 8px; }
+.phone-chassis .week-strip, .phone-chassis-scope .week-strip { grid-template-columns: repeat(7, minmax(66px, 1fr)); overflow-x: auto; padding-bottom: 4px; }
+.phone-chassis .week-schedule-grid, .phone-chassis-scope .week-schedule-grid { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+.phone-chassis .week-schedule-grid::-webkit-scrollbar, .phone-chassis-scope .week-schedule-grid::-webkit-scrollbar { display: none; }
+.phone-chassis .week-day-card, .phone-chassis-scope .week-day-card { min-width: 132px; flex: 0 0 132px; }
+.phone-chassis .workout-main-layout, .phone-chassis .week-overview-grid,
+.phone-chassis-scope .workout-main-layout, .phone-chassis-scope .week-overview-grid { grid-template-columns: 1fr; }
+.phone-chassis .workout-sticky-side, .phone-chassis-scope .workout-sticky-side { position: static; }
+.phone-chassis .hevy-set-row, .phone-chassis-scope .hevy-set-row { grid-template-columns: 24px 1fr 44px 38px 24px; gap: 3px; }
+.phone-chassis .hevy-rpe-col, .phone-chassis-scope .hevy-rpe-col { display: none; }
+.phone-chassis .meal-presets, .phone-chassis-scope .meal-presets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.phone-chassis .ingredient-row, .phone-chassis-scope .ingredient-row { grid-template-columns: minmax(0, 1fr) 56px 46px; gap: 4px; }
+.phone-chassis-scope .quick-pill-strip { display: none !important; }
+.phone-chassis-scope .page-title { font-size: 0.92rem; line-height: 1.18; }
+.phone-chassis-scope .page-subtitle { font-size: 0.72rem; line-height: 1.3; }
+.phone-chassis-scope .section-title { font-size: 0.84rem; }
+.phone-chassis-scope .section-meta { font-size: 0.72rem; }
+.phone-chassis-scope .metric-label { font-size: 0.7rem; }
+.phone-chassis-scope .metric-value { font-size: 1.05rem; }
+.phone-chassis-scope .surface { padding: 9px 10px; }
+.phone-chassis-scope .vitality-hero-card { padding: 10px 11px; gap: 8px; }
+.phone-chassis-scope .vitality-hero-top { gap: 10px; }
+.phone-chassis-scope .vitality-hero-top svg { width: 66px; height: 66px; flex-shrink: 0; }
+.phone-chassis-scope .vitality-stat-box { padding: 6px 7px; }
+.phone-chassis-scope .vitality-stat-val { font-size: 0.86rem; }
+.phone-chassis-scope .bento-2 { gap: 6px; }
+.phone-chassis-scope .bento-tile { padding: 8px 8px; gap: 5px; }
+.phone-chassis-scope .header-controls { gap: 5px; }
+.phone-chassis-scope .header-controls .btn-sm { padding: 4px 7px; font-size: 0.69rem; }
+.phone-chassis-scope .preset-btn { padding: 5px 4px; font-size: 0.72rem; }
+.phone-chassis-scope .mood-btn { padding: 5px 2px; font-size: 0.72rem; }
+.phone-chassis-scope .list-row { font-size: 0.78rem; padding: 5px 0; }
+.phone-chassis-scope .table-wrap { overflow-x: auto; }
 
 /* ==================== FUTURISTIC SURFACES & HERO CARD ==================== */
 .surface {
