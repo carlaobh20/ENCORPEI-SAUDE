@@ -64,17 +64,17 @@
   var HERO_SLIDE_INTERVAL_MS = 5200;
 
   var REAL_APP_SCREENS = [
-    { id: "hoje", short: "Hoje", icon: "home", title: "Hoje · Visão 360°", desc: "Prontidão, hidratação, humor, rotina e orientação do médico." },
-    { id: "treinos", short: "Treinos", icon: "dumbbell", title: "Treinos na academia", desc: "Semana completa, aparelhos, séries e cargas." },
-    { id: "nutricao", short: "Nutri", icon: "meal", title: "Nutrição e Prato IA", desc: "Foto do prato, base TACO/TBCA e somatória do dia." },
+    { id: "hoje", short: "Hoje", icon: "home", title: "Hoje · Visão CEO 360°", desc: "Prontidão, ECG ao vivo, suporte médico em 1 toque e ações do dia." },
+    { id: "treinos", short: "Treinar", icon: "dumbbell", title: "Treinos na academia", desc: "Semana completa, aparelhos, séries, cargas e PRs." },
+    { id: "nutricao", short: "Comer", icon: "meal", title: "Nutrição e Prato IA", desc: "Foto do prato, base TACO/TBCA e somatória do dia." },
     { id: "exames", short: "Exames", icon: "lab", title: "Exames no alvo médico", desc: "Biomarcadores, HOMA-IR e metas do especialista." },
-    { id: "pulseira", short: "Pulseira", icon: "watch", title: "Pulseira e ECG ao vivo", desc: "Batimentos, sono, HRV e traçado ECG contínuo." }
+    { id: "bemestar", short: "Médico", icon: "heart", title: "Suporte Médico e LGPD", desc: "Equipe conectada, triagem 192, cuidador e privacidade." }
   ];
 
   var REAL_APP_EXTRA_LABELS = {
     corpo: "Corpo e DEXA",
     remedios: "Rotina e Remédios",
-    bemestar: "IA e Equipe"
+    pulseira: "Pulseira e ECG"
   };
 
   function esc(str) {

@@ -13,6 +13,7 @@
     lab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.2 18a2 2 0 0 0 1.8 2.9h10a2 2 0 0 0 1.8-2.9L14 8.5V3"/><path d="M7.5 14.5h9"/></svg>',
     pill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 9.5l5 5"/></svg>',
     spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.2 4 7.8 4c2 0 3.5 1 4.2 2.4C12.7 5 14.2 4 16.2 4 19.8 4 22.5 7.5 21 11.5 19 16.5 12 21 12 21z"/></svg>',
     more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg>',
     users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 18.5a4 4 0 0 1 5-1.5"/></svg>',
     record: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
@@ -23,13 +24,13 @@
 
   var PATIENT_NAV = [
     { id: "hoje", label: "Hoje", shortLabel: "Hoje", icon: "home" },
+    { id: "treinos", label: "Treinos e Aparelhos", shortLabel: "Treinar", icon: "dumbbell" },
+    { id: "nutricao", label: "Nutrição e Prato IA", shortLabel: "Comer", icon: "meal" },
+    { id: "exames", label: "Exames e Alvos Médicos", shortLabel: "Exames", icon: "lab" },
+    { id: "bemestar", label: "Médico, Equipe e LGPD", shortLabel: "Médico", icon: "heart" },
     { id: "pulseira", label: "Pulseira, ECG e Vitais", shortLabel: "Pulseira", icon: "watch" },
-    { id: "nutricao", label: "Nutrição e Prato IA", shortLabel: "Nutrição", icon: "meal" },
-    { id: "treinos", label: "Treinos e Aparelhos", shortLabel: "Treinos", icon: "dumbbell" },
     { id: "corpo", label: "Corpo, Meta e DEXA", shortLabel: "Corpo", icon: "body" },
-    { id: "exames", label: "Exames e Histórico", shortLabel: "Exames", icon: "lab" },
-    { id: "remedios", label: "Medicamentos e Rotina", shortLabel: "Rotina", icon: "pill" },
-    { id: "bemestar", label: "Bem-Estar, IA e Equipe", shortLabel: "IA e Equipe", icon: "spark" }
+    { id: "remedios", label: "Medicamentos e Rotina", shortLabel: "Rotina", icon: "pill" }
   ];
 
   var PRO_NAV = [
@@ -216,7 +217,7 @@
     var simToggleHtml = '<div class="segmented hide-mobile" role="group" aria-label="Alternar modo de visualização"><button type="button" class="segmented-btn ' + (!s.ui.mobileSim ? "is-active" : "") + '" data-action="set-mobile-sim" data-value="0">Desktop</button><button type="button" class="segmented-btn ' + (s.ui.mobileSim ? "is-active" : "") + '" data-action="set-mobile-sim" data-value="1">Celular</button></div>';
     if (s.ui.route === "patient") {
       el.innerHTML = themeHtml + simToggleHtml +
-        '<button type="button" class="btn btn-danger-ghost btn-sm hide-mobile" data-action="open-emergency">192</button>' +
+        '<button type="button" class="btn btn-support-live btn-sm" data-action="open-medical-support"><span class="app2-live-dot" aria-hidden="true"></span><span>Suporte Médico</span></button>' +
         '<button type="button" class="btn btn-subtle btn-sm" data-action="logout">Sair</button>';
     } else if (s.ui.route === "pro") {
       el.innerHTML = themeHtml + simToggleHtml +
@@ -228,10 +229,21 @@
   }
 
   function renderPatientTabBarHtml() {
-    var cur = Data.state.ui.patientPage, isMoreActive = ["pulseira", "corpo", "remedios", "bemestar"].indexOf(cur) !== -1;
-    var tabs = [{ id: "hoje", label: "Hoje", icon: "home" }, { id: "treinos", label: "Treinos", icon: "dumbbell" }, { id: "nutricao", label: "Nutrição", icon: "meal" }, { id: "exames", label: "Exames", icon: "lab" }];
-    return tabs.map(function (t) { return '<button type="button" class="mnav-btn ' + (cur === t.id ? "is-active" : "") + '" data-patient-page="' + t.id + '">' + ICONS[t.icon] + '<span>' + t.label + '</span></button>'; }).join("") +
-      '<button type="button" class="mnav-btn ' + (isMoreActive ? "is-active" : "") + '" data-action="open-mobile-sheet">' + ICONS.more + '<span>Mais</span></button>';
+    var cur = Data.state.ui.patientPage;
+    var careMode = Data.state.ui.patientCareMode || "team";
+    var isSaudeActive = ["exames", "corpo", "pulseira", "remedios"].indexOf(cur) !== -1;
+    var tabs = [
+      { id: "hoje", label: "Hoje", icon: "home", active: cur === "hoje" },
+      { id: "treinos", label: "Treinar", icon: "dumbbell", active: cur === "treinos" },
+      { id: "nutricao", label: "Comer", icon: "meal", active: cur === "nutricao" },
+      { id: "exames", label: "Saúde", icon: "lab", active: isSaudeActive },
+      { id: "bemestar", label: "Médico", icon: "heart", active: cur === "bemestar", dot: careMode === "team" }
+    ];
+    return tabs.map(function (t) {
+      return '<button type="button" class="mnav-btn ' + (t.active ? "is-active" : "") + '" data-patient-page="' + t.id + '">' +
+        (t.dot ? '<span class="mnav-live-dot" aria-hidden="true"></span>' : '') +
+        ICONS[t.icon] + '<span>' + t.label + '</span></button>';
+    }).join("");
   }
 
   function renderProTabBarHtml() {
@@ -248,13 +260,17 @@
 
     if (s.ui.route === "patient") {
       var p = s.patient, outCount = p.labs.biomarkers.filter(function (b) { return !Data.evaluateBiomarker(b).inDoctorRange; }).length;
+      var careMode = s.ui.patientCareMode || "team";
       sidebar.innerHTML =
         '<div class="sidebar-profile"><span class="avatar-circle">' + esc(p.initials) + '</span><div><div class="sidebar-profile-name">' + esc(p.name.split(" ").slice(0, 2).join(" ")) + '</div><div class="sidebar-profile-sub">Pulseira H59 · ' + p.wearable.battery + '%</div></div></div>' +
         '<nav class="nav-list">' + PATIENT_NAV.map(function (item) {
-          var badge = item.id === "exames" && outCount > 0 ? '<span class="nav-count">' + outCount + '</span>' : "";
+          var badge = item.id === "exames" && outCount > 0 ? '<span class="nav-count">' + outCount + '</span>' : (item.id === "bemestar" && careMode === "team" ? '<span class="app2-live-dot" aria-hidden="true"></span>' : "");
           return '<button type="button" class="nav-item ' + (s.ui.patientPage === item.id ? "is-active" : "") + '" data-patient-page="' + item.id + '"><span class="nav-item-left">' + ICONS[item.icon] + '<span>' + esc(item.label) + '</span></span>' + badge + '</button>';
         }).join("") + '</nav>' +
-        '<div class="sidebar-footer"><div>Equipe: ' + p.careTeam.length + ' especialistas</div><div>LGPD · Consentimento ativo</div></div>';
+        '<div class="sidebar-support-box">' +
+          '<button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-action="open-medical-support">Suporte Médico · 1 toque</button>' +
+          '<div class="sidebar-footer" style="padding:8px 2px 0;border-top:none;"><div>' + (careMode === "team" ? 'Equipe ativa: ' + p.careTeam.length + ' especialistas' : 'Modo Autônomo (B2C)') + '</div><div>LGPD · Consentimento ativo</div></div>' +
+        '</div>';
       mnav.innerHTML = renderPatientTabBarHtml();
       return;
     }
@@ -310,6 +326,48 @@
     if (stage === "contato_feito") return { cls: "status-info", label: "Contato feito", next: "resolvido", btn: "Resolver" };
     if (stage === "resolvido") return { cls: "status-ok", label: "Resolvido", next: null, btn: null };
     return { cls: "status-alert", label: "Aberto", next: "em_avaliacao", btn: "Avaliar" };
+  }
+
+  function openMedicalSupportModal() {
+    var s = Data.state, p = s.patient, totals = Data.computeNutritionTotals(s);
+    var careMode = s.ui.patientCareMode || "team";
+    var ctxLine = "Contexto anexado automaticamente: FC " + p.wearable.restingHr + " bpm · HRV " + p.wearable.hrvMs + " ms · Sono " + p.wearable.sleepHours + " · Proteína hoje " + Math.round(totals.protein) + "g.";
+    var html =
+      '<div class="app2-support-stack">' +
+        '<p class="section-meta">Suporte clínico estruturado em 3 níveis com privacidade LGPD e protocolo de segurança CFM.</p>' +
+        '<form id="medical-support-msg-form" class="app2-support-tier is-ok">' +
+          '<div class="app2-support-tier-head"><strong>1. ' + (careMode === "team" ? "Falar com sua Equipe Médica" : "Enviar dúvida para um Especialista") + '</strong><span class="status-cell status-ok">Rotina</span></div>' +
+          '<p class="section-meta">' + esc(ctxLine) + '</p>' +
+          '<div class="grid-2" style="gap:8px;margin-top:6px;">' +
+            '<select name="recipient" class="select">' +
+              '<option value="Dr. Ricardo Mendes (Cardiologia)">Dr. Ricardo Mendes · Cardiologia</option>' +
+              '<option value="Dra. Marina Costa (Nutrição)">Dra. Marina Costa · Nutrição</option>' +
+              '<option value="Lucas Ferreira (Personal)">Lucas Ferreira · Personal</option>' +
+              '<option value="Equipe Multidisciplinar Encorpei">Toda a equipe autorizada</option>' +
+            '</select>' +
+            '<input type="text" name="message" class="input" placeholder="Ex: dúvida sobre carga, prato ou exame..." required>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:flex-end;margin-top:8px;"><button type="submit" class="btn btn-primary btn-sm">Enviar com meus dados de hoje</button></div>' +
+        '</form>' +
+        '<div class="app2-support-tier is-gold">' +
+          '<div class="app2-support-tier-head"><strong>2. ' + (careMode === "team" ? "Agendar Teleconsulta ou Adicionar Especialista" : "Ativar Acompanhamento Médico / Profissional") + '</strong><span class="status-cell status-info">Rede Encorpei</span></div>' +
+          '<p class="section-meta">Conecte Cardiologista, Endocrinologista, Nutricionista, Fisioterapeuta ou Personal em planos Mensal, Semestral ou Anual.</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
+            '<button type="button" class="btn btn-primary btn-sm" data-action="open-connect-pro" data-mode="medico">Conectar Médico</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="open-connect-pro" data-mode="profissional">Nutri / Personal</button>' +
+            '<button type="button" class="btn btn-subtle btn-sm" data-action="open-invite-code">Tenho código do meu médico</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="app2-support-tier is-alert">' +
+          '<div class="app2-support-tier-head"><strong>3. Sinal de Alarme · Emergência 192</strong><span class="status-cell status-alert">Imediato</span></div>' +
+          '<p class="section-meta">Dor no peito, falta de ar súbita, tontura forte ou desmaio não aguardam resposta no aplicativo.</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
+            '<button type="button" class="btn btn-danger-ghost btn-sm" data-action="open-como-estou">Fazer triagem "Como estou agora?"</button>' +
+            '<button type="button" class="btn btn-danger-ghost btn-sm" data-action="open-emergency">Ver telefones 192 / 193</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    openModal("Suporte Médico · Encorpei Saúde", html);
   }
 
   function openComoEstouModal() {
@@ -403,51 +461,149 @@
     var proj = Data.computeWeightGoalProjection(p), idx = Data.computeClinicalIndices(p);
     var todayWorkout = p.workouts.days[p.workouts.selectedDayKey] || p.workouts.days.seg;
     var dayStats = Data.computeDayStats(todayWorkout);
+    var workoutPct = dayStats.totalSets ? Math.round((dayStats.doneSets / dayStats.totalSets) * 100) : 0;
     var outLabs = p.labs.biomarkers.filter(function (b) { return !Data.evaluateBiomarker(b).inDoctorRange; });
+    var mrpa = computeValidatedMrpaStats(p.wearable.bpReadings);
     var moodLabels = ["", "Muito baixo", "Baixo", "Estável", "Bom", "Excelente"];
+    var careMode = s.ui.patientCareMode || "team";
+    var firstName = p.name.split(" ")[0];
+
+    var careCardHtml = careMode === "team"
+      ? (
+        '<section class="app2-care-card">' +
+          '<div class="app2-care-top">' +
+            '<div class="app2-care-identity">' +
+              '<span class="app2-care-avatar">RM</span>' +
+              '<div style="min-width:0;">' +
+                '<div class="app2-care-name"><span class="app2-live-dot" aria-hidden="true"></span><span>Dr. Ricardo Mendes · Cardio</span></div>' +
+                '<div class="section-meta">Monitoramento ativo · Privacidade LGPD</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="segmented" role="group" aria-label="Alternar modo de cuidado">' +
+              '<button type="button" class="segmented-btn is-active" data-action="set-patient-care-mode" data-value="team">Com médico</button>' +
+              '<button type="button" class="segmented-btn" data-action="set-patient-care-mode" data-value="solo">Solo B2C</button>' +
+            '</div>' +
+          '</div>' +
+          (p.clinicianOrientations.length
+            ? '<div class="app2-care-note"><div class="app2-care-note-lbl">Última orientação · ' + esc(p.clinicianOrientations[0].author) + '</div><p>' + esc(p.clinicianOrientations[0].text) + '</p></div>'
+            : '') +
+          '<div class="app2-care-actions">' +
+            '<button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-action="open-medical-support">Falar com minha equipe</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-patient-page="bemestar">Equipe (' + p.careTeam.length + ')</button>' +
+          '</div>' +
+        '</section>'
+      )
+      : (
+        '<section class="app2-care-card is-solo">' +
+          '<div class="app2-care-top">' +
+            '<div style="min-width:0;">' +
+              '<div class="app2-care-name"><span class="text-gold">Modo Autônomo (B2C)</span></div>' +
+              '<div class="section-meta">Todos os recursos liberados no seu ritmo</div>' +
+            '</div>' +
+            '<div class="segmented" role="group" aria-label="Alternar modo de cuidado">' +
+              '<button type="button" class="segmented-btn" data-action="set-patient-care-mode" data-value="team">Com médico</button>' +
+              '<button type="button" class="segmented-btn is-active" data-action="set-patient-care-mode" data-value="solo">Solo B2C</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="app2-care-note"><div class="app2-care-note-lbl">Suporte sob demanda</div><p>Quando quiser, conecte um médico, nutricionista ou personal da Rede Encorpei (mensal, semestral ou anual) recebendo todo o seu histórico pronto.</p></div>' +
+          '<div class="app2-care-actions">' +
+            '<button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-action="open-medical-support">Ativar suporte médico</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="open-invite-code">Código médico</button>' +
+          '</div>' +
+        '</section>'
+      );
 
     return (
       renderQuickMobilePillStrip() +
-      '<div class="page-header">' +
-        '<div><h1 class="page-title">Bom dia, Carlos Eduardo</h1><p class="page-subtitle">Idade biológica estimada: <strong class="delta-up">' + idx.bioAge + ' anos (' + idx.bioDelta + 'a)</strong> · Pulseira ' + esc(p.wearable.lastConfirmedSync || p.wearable.lastSync) + '</p></div>' +
-        '<div class="header-controls"><button type="button" class="btn btn-secondary btn-sm" data-action="open-como-estou">Como estou agora?</button><button type="button" class="btn btn-subtle btn-sm" data-action="open-monthly-report">Resumo do Mês</button><button type="button" class="btn btn-secondary btn-sm" data-patient-page="treinos">Treino</button><button type="button" class="btn btn-primary btn-sm" data-patient-page="nutricao">Prato IA</button></div>' +
+      '<div class="app2-page-head">' +
+        '<div>' +
+          '<h1 class="app2-greeting">Bom dia, <span class="saude-grad">' + esc(firstName) + '</span></h1>' +
+          '<p class="page-subtitle">Idade biológica <strong class="delta-up">' + idx.bioAge + ' anos (' + idx.bioDelta + 'a)</strong> · Pulseira ' + esc(p.wearable.lastConfirmedSync || p.wearable.lastSync) + '</p>' +
+        '</div>' +
+        '<div class="header-controls">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-action="open-medical-support">Suporte Médico</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-action="open-como-estou">Como estou?</button>' +
+          '<button type="button" class="btn btn-subtle btn-sm" data-action="open-monthly-report">Resumo 30d</button>' +
+        '</div>' +
       '</div>' +
 
-      '<div class="cockpit-3">' +
-        '<section class="vitality-hero-card">' +
-          '<div class="vitality-hero-top">' + Charts.renderReadinessRing(readiness, { size: 88 }) +
-            '<div style="min-width:0;"><h2 class="section-title">Prontidão Encorpei</h2><p class="vitality-hero-sub">Sono ' + p.wearable.sleepEfficiency + '% · HRV ' + esc(p.wearable.hrvDelta) + ' · ACWR ' + p.performance.acwr + '</p></div>' +
+      '<div class="app2-hero-grid">' +
+        '<section class="app2-vitality-hero">' +
+          '<div class="app2-vitality-main">' +
+            Charts.renderReadinessRing(readiness, { size: 92 }) +
+            '<div style="min-width:0;flex:1;">' +
+              '<div class="app2-kicker-gold">Prontidão Encorpei · Hoje</div>' +
+              '<h2 class="app2-hero-headline">Recuperação alta para evoluir hoje.</h2>' +
+              '<p class="app2-hero-insight">' + esc(buildPatientAiSummary()) + '</p>' +
+            '</div>' +
           '</div>' +
-          '<div class="vitality-stats">' +
-            '<div class="vitality-stat-box"><div class="vitality-stat-label">FC repouso</div><div class="vitality-stat-val">' + p.wearable.restingHr + ' bpm</div></div>' +
-            '<div class="vitality-stat-box"><div class="vitality-stat-label">HRV noturna</div><div class="vitality-stat-val">' + p.wearable.hrvMs + ' ms</div></div>' +
-            '<div class="vitality-stat-box"><div class="vitality-stat-label">Sono</div><div class="vitality-stat-val">' + p.wearable.sleepHours + '</div></div>' +
-            '<div class="vitality-stat-box"><div class="vitality-stat-label">Passos</div><div class="vitality-stat-val">' + p.wearable.steps.toLocaleString("pt-BR") + '</div></div>' +
+          '<div class="app2-vitals-strip">' +
+            '<div class="app2-vital-item"><span>FC repouso</span><strong class="tabular">' + p.wearable.restingHr + ' bpm</strong></div>' +
+            '<div class="app2-vital-item"><span>HRV noite</span><strong class="tabular delta-up">' + p.wearable.hrvMs + ' ms</strong></div>' +
+            '<div class="app2-vital-item"><span>Sono</span><strong class="tabular">' + p.wearable.sleepHours + '</strong></div>' +
+            '<div class="app2-vital-item"><span>Passos</span><strong class="tabular">' + p.wearable.steps.toLocaleString("pt-BR") + '</strong></div>' +
           '</div>' +
+          '<div class="app2-hero-ecg">' + Charts.renderEcgStrip(p.wearable.restingHr, { hrv: p.wearable.hrvMs }) + '</div>' +
         '</section>' +
+        careCardHtml +
+      '</div>' +
 
-        '<div class="bento-2">' +
-          '<div class="bento-tile"><div><div class="metric-label">Hidratação</div><div class="metric-value tabular">' + p.hydration.currentMl + ' ml</div><div class="section-meta tabular">Meta ' + p.hydration.goalMl + ' (' + hydroPct + '%)</div></div><div class="progress-track"><div class="progress-fill is-info" style="width:' + hydroPct + '%;"></div></div><div style="display:flex;gap:5px;"><button type="button" class="btn btn-secondary btn-sm" style="flex:1;padding:4px;" data-action="add-water" data-ml="250">+250</button><button type="button" class="btn btn-primary btn-sm" style="flex:1;padding:4px;" data-action="add-water" data-ml="500">+500</button></div></div>' +
-          '<div class="bento-tile"><div><div class="metric-label">Proteína / Kcal</div><div class="metric-value tabular">' + Math.round(totals.protein) + ' g</div><div class="section-meta tabular">Meta ' + p.nutrition.targets.protein + 'g · ' + Math.round(totals.kcal) + ' kcal</div></div><div class="progress-track"><div class="progress-fill" style="width:' + protPct + '%;"></div></div><button type="button" class="btn btn-subtle btn-sm" data-patient-page="nutricao">Somatória</button></div>' +
-          '<div class="bento-tile"><div><div class="metric-label">Meta de peso</div><div class="metric-value tabular">' + p.weightCurrentKg.toFixed(1) + ' kg</div><div class="section-meta">Meta ' + p.weightGoalKg.toFixed(1) + ' · ' + esc(proj.etaDateLabel) + '</div></div><div class="progress-track"><div class="progress-fill is-ok" style="width:' + proj.progressPct + '%;"></div></div><button type="button" class="btn btn-subtle btn-sm" data-patient-page="corpo">Curva e DEXA</button></div>' +
-          '<div class="bento-tile"><div><div class="metric-label">Treino do dia</div><div class="metric-value tabular">' + dayStats.doneSets + '/' + dayStats.totalSets + '</div><div class="section-meta">' + todayWorkout.exercises.length + ' aparelhos</div></div><div class="progress-track"><div class="progress-fill" style="width:' + (dayStats.totalSets ? Math.round((dayStats.doneSets / dayStats.totalSets) * 100) : 0) + '%;"></div></div><button type="button" class="btn btn-subtle btn-sm" data-patient-page="treinos">Executar</button></div>' +
-        '</div>' +
+      '<div class="app2-daily-3">' +
+        '<article class="app2-action-card">' +
+          '<div class="app2-action-top">' +
+            '<div><div class="app2-action-tag text-gold">Treino de hoje</div><h3 class="app2-action-title">' + esc(todayWorkout.splitCode || "Treino") + ' · ' + esc(todayWorkout.shortFocus || todayWorkout.title) + '</h3></div>' +
+            '<span class="status-cell status-ok tabular">ACWR ' + p.performance.acwr + '</span>' +
+          '</div>' +
+          '<div class="app2-action-metric tabular">' + dayStats.doneSets + '/' + dayStats.totalSets + ' <span>séries · ' + todayWorkout.exercises.length + ' aparelhos</span></div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + workoutPct + '%;"></div></div>' +
+          '<div class="app2-action-foot"><button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-patient-page="treinos">Iniciar treino</button></div>' +
+        '</article>' +
 
-        '<div style="display:flex;flex-direction:column;gap:10px;">' +
-          '<section class="ai-block" style="flex:1;"><div class="section-head" style="margin-bottom:6px;"><h2 class="section-title">Parecer IA e Correlação</h2><span class="section-meta">CFM 2.454/26</span></div><p style="font-size:13px;color:var(--text-secondary);">' + esc(buildPatientAiSummary()) + '</p></section>' +
-          '<section class="surface surface-tight"><div class="section-head" style="margin-bottom:7px;"><h2 class="section-title">Humor hoje</h2><span class="text-gold">' + moodLabels[p.wellbeing.todayMood] + '</span></div><div class="mood-scale">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="mood-btn ' + (p.wellbeing.todayMood === n ? "is-active" : "") + '" data-action="set-mood" data-mood="' + n + '">' + n + '/5</button>'; }).join("") + '</div></section>' +
-        '</div>' +
+        '<article class="app2-action-card">' +
+          '<div class="app2-action-top">' +
+            '<div><div class="app2-action-tag" style="color:var(--info);">Alimentação · Prato IA</div><h3 class="app2-action-title">Meta de proteína e pratos</h3></div>' +
+            '<span class="section-meta tabular">' + Math.round(totals.kcal) + ' kcal</span>' +
+          '</div>' +
+          '<div class="app2-action-metric tabular">' + Math.round(totals.protein) + 'g <span>de ' + p.nutrition.targets.protein + 'g hoje (' + protPct + '%)</span></div>' +
+          '<div class="progress-track"><div class="progress-fill is-ok" style="width:' + protPct + '%;"></div></div>' +
+          '<div class="app2-action-foot"><button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-patient-page="nutricao">Fotografar prato / Cardápio</button></div>' +
+        '</article>' +
+
+        '<article class="app2-action-card">' +
+          '<div class="app2-action-top">' +
+            '<div><div class="app2-action-tag">Corpo e hidratação</div><h3 class="app2-action-title">' + p.weightCurrentKg.toFixed(1) + ' kg · Meta ' + p.weightGoalKg.toFixed(1) + ' kg</h3></div>' +
+            '<button type="button" class="btn btn-subtle btn-sm" data-patient-page="corpo">DEXA</button>' +
+          '</div>' +
+          '<div class="app2-action-metric tabular">' + p.hydration.currentMl + ' ml <span>de ' + p.hydration.goalMl + ' ml água (' + hydroPct + '%)</span></div>' +
+          '<div class="progress-track"><div class="progress-fill is-info" style="width:' + hydroPct + '%;"></div></div>' +
+          '<div class="app2-action-foot" style="display:flex;gap:6px;"><button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-action="add-water" data-ml="250">+250 ml</button><button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-action="add-water" data-ml="500">+500 ml</button></div>' +
+        '</article>' +
       '</div>' +
 
       '<div class="cockpit-split-eq">' +
-        '<section class="surface"><div class="section-head"><div><h2 class="section-title">Medicamentos e suplementos</h2><span class="section-meta tabular">' + takenMeds + '/' + p.medsAndSupps.length + ' confirmados · adesão autorrelatada</span></div><button type="button" class="btn btn-subtle btn-sm" data-patient-page="remedios">Gerenciar</button></div><div class="grid-2" style="gap:4px 16px;">' +
-          p.medsAndSupps.map(function (m) { return '<div class="list-row" style="padding:6px 0;"><label class="check-row"><input type="checkbox" class="check-box" data-action="toggle-med" data-id="' + m.id + '" ' + (m.taken ? "checked" : "") + '><div><div class="' + (m.taken ? "is-done-text" : "") + '" style="font-weight:600;">' + esc(m.name) + '</div><div class="section-meta">' + esc(m.schedule) + '</div></div></label><span class="section-meta tabular">' + m.adherence30d + '%</span></div>'; }).join("") +
-        '</div></section>' +
-        '<section class="surface"><div class="section-head"><h2 class="section-title">Índices clínicos e equipe</h2><button type="button" class="btn btn-subtle btn-sm" data-patient-page="exames">Exames</button></div><div class="list-stack">' +
-          '<div class="list-row"><span>HOMA-IR: <strong>' + idx.homaIr + '</strong> · TG/HDL: <strong>' + idx.tgHdl + '</strong> · RCE: <strong>' + idx.rce + '</strong></span><span class="status-cell status-ok">Ótimo</span></div>' +
-          (outLabs.length ? '<div class="list-row"><div><strong>' + esc(outLabs[0].name) + ': ' + Data.evaluateBiomarker(outLabs[0]).current.value + ' ' + esc(outLabs[0].unit) + '</strong><div class="section-meta">Alvo ' + esc(outLabs[0].doctorOwner) + ': ' + esc(Data.formatRange(outLabs[0].doctorMin, outLabs[0].doctorMax, outLabs[0].unit)) + '</div></div><span class="status-cell status-warn">Fora alvo</span></div>' : '') +
-          (p.clinicianOrientations.length ? '<div class="list-row" style="align-items:flex-start;"><div><div class="text-gold">' + esc(p.clinicianOrientations[0].author) + '</div><div class="section-meta">' + esc(p.clinicianOrientations[0].text) + '</div></div></div>' : '') +
-        '</div></section>' +
+        '<section class="surface">' +
+          '<div class="section-head"><div><h2 class="section-title">Rotina de medicamentos e suplementos</h2><span class="section-meta tabular">' + takenMeds + '/' + p.medsAndSupps.length + ' confirmados hoje</span></div><button type="button" class="btn btn-subtle btn-sm" data-patient-page="remedios">Gerenciar</button></div>' +
+          '<div class="grid-2" style="gap:4px 16px;">' +
+            p.medsAndSupps.map(function (m) { return '<div class="list-row" style="padding:6px 0;"><label class="check-row"><input type="checkbox" class="check-box" data-action="toggle-med" data-id="' + m.id + '" ' + (m.taken ? "checked" : "") + '><div><div class="' + (m.taken ? "is-done-text" : "") + '" style="font-weight:600;">' + esc(m.name) + '</div><div class="section-meta">' + esc(m.schedule) + '</div></div></label><span class="section-meta tabular">' + m.adherence30d + '%</span></div>'; }).join("") +
+          '</div>' +
+        '</section>' +
+        '<section class="surface">' +
+          '<div class="section-head"><h2 class="section-title">Saúde em linguagem clara</h2><button type="button" class="btn btn-subtle btn-sm" data-patient-page="exames">Exames</button></div>' +
+          '<div class="list-stack">' +
+            '<div class="list-row"><div><strong>Coração e Pressão</strong><div class="section-meta">' + (mrpa.latest ? mrpa.latest.sys + 'x' + mrpa.latest.dia + ' mmHg validado · ' + mrpa.pct + '% no alvo' : 'Ritmo sinusal estável') + '</div></div><span class="status-cell status-ok">No alvo</span></div>' +
+            '<div class="list-row"><div><strong>Metabolismo</strong><div class="section-meta">HOMA-IR ' + idx.homaIr + ' · TG/HDL ' + idx.tgHdl + ' · RCE ' + idx.rce + '</div></div><span class="status-cell status-ok">Ótimo</span></div>' +
+            (outLabs.length
+              ? '<div class="list-row"><div><strong>' + esc(outLabs[0].name) + ': ' + Data.evaluateBiomarker(outLabs[0]).current.value + ' ' + esc(outLabs[0].unit) + '</strong><div class="section-meta">Alvo médico: ' + esc(Data.formatRange(outLabs[0].doctorMin, outLabs[0].doctorMax, outLabs[0].unit)) + '</div></div>' +
+                (careMode === "solo"
+                  ? '<button type="button" class="btn btn-primary btn-sm" data-action="open-medical-support">Avaliar</button>'
+                  : '<span class="status-cell status-warn">Em ajuste</span>') +
+                '</div>'
+              : '') +
+          '</div>' +
+          '<div class="divider"></div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><span class="section-meta" style="font-weight:600;">Como está seu humor hoje?</span><span class="text-gold" style="font-size:12.5px;">' + moodLabels[p.wellbeing.todayMood] + '</span></div>' +
+          '<div class="mood-scale">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="mood-btn ' + (p.wellbeing.todayMood === n ? "is-active" : "") + '" data-action="set-mood" data-mood="' + n + '">' + n + '/5</button>'; }).join("") + '</div>' +
+        '</section>' +
       '</div>'
     );
   }
@@ -793,7 +949,28 @@
   }
 
   function renderPatientBemEstar() {
-    var p = Data.state.patient, wb = p.wellbeing, cgs = p.caregivers || [];
+    var s = Data.state, p = s.patient, wb = p.wellbeing, cgs = p.caregivers || [];
+    var careMode = s.ui.patientCareMode || "team";
+    var supportHubHtml =
+      '<section class="app2-care-hub">' +
+        '<div class="app2-care-hub-copy">' +
+          '<div class="app2-kicker-gold">Suporte Médico Sempre à Mão · 3 Níveis</div>' +
+          '<h2 class="app2-hero-headline">' + (careMode === "team" ? "Sua equipe acompanha você em tempo real." : "Conecte um especialista sempre que precisar.") + '</h2>' +
+          '<p class="section-meta" style="max-width:62ch;">' + (careMode === "team"
+            ? "Fale com seus especialistas anexando automaticamente HRV, sono, treinos e exames — ou acione a triagem de sinais de alarme e 192 imediatamente."
+            : "Você usa o app livremente no Modo Solo B2C e pode ativar um médico, nutricionista ou personal da Rede Encorpei (mensal, semestral ou anual) em 1 toque.") + '</p>' +
+        '</div>' +
+        '<div class="header-controls">' +
+          '<div class="segmented" role="group" aria-label="Alternar modo de acompanhamento">' +
+            '<button type="button" class="segmented-btn ' + (careMode === "team" ? "is-active" : "") + '" data-action="set-patient-care-mode" data-value="team">Com médico</button>' +
+            '<button type="button" class="segmented-btn ' + (careMode === "solo" ? "is-active" : "") + '" data-action="set-patient-care-mode" data-value="solo">Modo Solo B2C</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-action="open-medical-support">Abrir Suporte Médico</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-action="open-monthly-report">Relatório PDF</button>' +
+          '<button type="button" class="btn btn-danger-ghost btn-sm" data-action="open-emergency">Emergência 192</button>' +
+        '</div>' +
+      '</section>';
+
     var cgHtml =
       '<section class="surface"><div class="section-head"><div><h2 class="section-title">Modo Cuidador · Familiar (Somente leitura · LGPD)</h2><span class="section-meta">Convide esposa, filho ou cuidador com acesso revogável em 1 clique.</span></div><div style="display:flex;gap:7px;flex-wrap:wrap;">' +
         (cgs.length ? '<button type="button" class="btn btn-subtle btn-sm" data-action="open-caregiver-preview">Ver tela do Cuidador</button>' : '') +
@@ -804,7 +981,7 @@
         return '<div class="list-row" style="flex-wrap:wrap;gap:10px;"><div><strong>' + esc(cg.name) + '</strong> <span class="section-meta">· ' + esc(cg.relation) + ' · Código ' + esc(cg.inviteCode) + '</span></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' + csw("remedios", "Remédios") + csw("pressao", "Pressão") + csw("resumo", "Resumo") + '<button type="button" class="btn btn-danger-ghost btn-sm" data-action="revoke-caregiver" data-id="' + cg.id + '">Revogar</button></div></div>';
       }).join("") + '</div>') +
       '</section>';
-    return renderQuickMobilePillStrip() + '<div class="page-header"><div><h1 class="page-title">Bem-Estar, Relatórios IA e Equipe (LGPD)</h1></div><button type="button" class="btn btn-secondary btn-sm" data-action="simulate-doc-upload">Simular laudo</button></div><div class="cockpit-3"><section class="surface"><div class="section-head"><h2 class="section-title">Check-in</h2></div><div style="display:flex;flex-direction:column;gap:8px;"><div><div class="field-label" style="margin-bottom:4px;">Humor (' + wb.todayMood + '/5)</div><div class="mood-scale">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="mood-btn ' + (wb.todayMood === n ? "is-active" : "") + '" data-action="set-mood" data-mood="' + n + '">' + n + '</button>'; }).join("") + '</div></div><div><div class="field-label" style="margin-bottom:4px;">Energia (' + wb.todayEnergy + '/5)</div><div class="mood-scale">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="mood-btn ' + (wb.todayEnergy === n ? "is-active" : "") + '" data-action="set-energy" data-energy="' + n + '">' + n + '</button>'; }).join("") + '</div></div><div><div class="field-label" style="margin-bottom:4px;">Estresse (' + wb.todayStress + '/5)</div><div class="mood-scale">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="mood-btn ' + (wb.todayStress === n ? "is-active" : "") + '" data-action="set-stress" data-stress="' + n + '">' + n + '</button>'; }).join("") + '</div></div></div></section><section class="surface"><div class="section-head"><h2 class="section-title">Humor (7 dias)</h2></div>' + Charts.renderPremiumLineChart(wb.history.map(function (d) { return { label: d.label, value: d.mood }; }), { height: 155, unit: "/5", targetMin: 3.5, targetMax: 5, targetLabel: "Positivo" }) + '</section><section class="surface"><div class="section-head"><h2 class="section-title">Documentos IA</h2></div><div class="list-stack scroll-box" style="max-height:190px;">' + wb.documents.map(function (doc) { return '<div class="list-row" style="align-items:flex-start;"><div><div style="font-weight:700;font-size:13px;">' + esc(doc.title) + '</div><div class="section-meta">' + esc(doc.aiSummary) + '</div></div></div>'; }).join("") + '</div></section></div>' + cgHtml + '<section class="surface"><div class="section-head"><h2 class="section-title">Minha Equipe de Saúde e Privacidade (LGPD)</h2></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Profissional</th><th>Exames</th><th>Pulseira</th><th>Nutrição</th><th>Treinos</th><th>Humor</th></tr></thead><tbody>' + p.careTeam.map(function (ct) { function sw(sc) { return '<label class="switch"><input type="checkbox" data-action="toggle-scope" data-ct="' + ct.id + '" data-scope="' + sc + '" ' + (ct.scopes[sc] ? "checked" : "") + '><span class="switch-slider"></span></label>'; } return '<tr><td><strong>' + esc(ct.name) + '</strong> <span class="section-meta">· ' + esc(ct.role) + '</span></td><td>' + sw("exames") + '</td><td>' + sw("wearables") + '</td><td>' + sw("nutricao") + '</td><td>' + sw("treinos") + '</td><td>' + sw("humor") + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
+    return renderQuickMobilePillStrip() + '<div class="page-header"><div><h1 class="page-title">Médico, Equipe, Bem-Estar e Privacidade (LGPD)</h1></div><button type="button" class="btn btn-secondary btn-sm" data-action="simulate-doc-upload">Simular laudo</button></div>' + supportHubHtml + '<div class="cockpit-3"><section class="surface"><div class="section-head"><h2 class="section-title">Check-in diário</h2></div><div style="display:flex;flex-direction:column;gap:8px;"><div><div class="field-label" style="margin-bottom:4px;">Humor (' + wb.todayMood + '/5)</div><div class="mood-scale">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="mood-btn ' + (wb.todayMood === n ? "is-active" : "") + '" data-action="set-mood" data-mood="' + n + '">' + n + '</button>'; }).join("") + '</div></div><div><div class="field-label" style="margin-bottom:4px;">Energia (' + wb.todayEnergy + '/5)</div><div class="mood-scale">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="mood-btn ' + (wb.todayEnergy === n ? "is-active" : "") + '" data-action="set-energy" data-energy="' + n + '">' + n + '</button>'; }).join("") + '</div></div><div><div class="field-label" style="margin-bottom:4px;">Estresse (' + wb.todayStress + '/5)</div><div class="mood-scale">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="mood-btn ' + (wb.todayStress === n ? "is-active" : "") + '" data-action="set-stress" data-stress="' + n + '">' + n + '</button>'; }).join("") + '</div></div></div></section><section class="surface"><div class="section-head"><h2 class="section-title">Humor (7 dias)</h2></div>' + Charts.renderPremiumLineChart(wb.history.map(function (d) { return { label: d.label, value: d.mood }; }), { height: 155, unit: "/5", targetMin: 3.5, targetMax: 5, targetLabel: "Positivo" }) + '</section><section class="surface"><div class="section-head"><h2 class="section-title">Documentos IA</h2></div><div class="list-stack scroll-box" style="max-height:190px;">' + wb.documents.map(function (doc) { return '<div class="list-row" style="align-items:flex-start;"><div><div style="font-weight:700;font-size:13px;">' + esc(doc.title) + '</div><div class="section-meta">' + esc(doc.aiSummary) + '</div></div></div>'; }).join("") + '</div></section></div>' + cgHtml + '<section class="surface"><div class="section-head"><h2 class="section-title">Minha Equipe de Saúde e Privacidade (LGPD)</h2></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Profissional</th><th>Exames</th><th>Pulseira</th><th>Nutrição</th><th>Treinos</th><th>Humor</th></tr></thead><tbody>' + p.careTeam.map(function (ct) { function sw(sc) { return '<label class="switch"><input type="checkbox" data-action="toggle-scope" data-ct="' + ct.id + '" data-scope="' + sc + '" ' + (ct.scopes[sc] ? "checked" : "") + '><span class="switch-slider"></span></label>'; } return '<tr><td><strong>' + esc(ct.name) + '</strong> <span class="section-meta">· ' + esc(ct.role) + '</span></td><td>' + sw("exames") + '</td><td>' + sw("wearables") + '</td><td>' + sw("nutricao") + '</td><td>' + sw("treinos") + '</td><td>' + sw("humor") + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
   }
 
   /* ==================== PROFESSIONAL PAGES (SPECIALTY-DRIVEN RBAC) ==================== */
@@ -1302,6 +1479,12 @@
     else if (action === "set-mood") { s.patient.wellbeing.todayMood = Number(actEl.getAttribute("data-mood")); s.patient.wellbeing.history[s.patient.wellbeing.history.length - 1].mood = s.patient.wellbeing.todayMood; Data.save(); renderMain(); showToast("Humor atualizado."); }
     else if (action === "set-energy") { s.patient.wellbeing.todayEnergy = Number(actEl.getAttribute("data-energy")); Data.save(); renderMain(); }
     else if (action === "set-stress") { s.patient.wellbeing.todayStress = Number(actEl.getAttribute("data-stress")); Data.save(); renderMain(); }
+    else if (action === "open-medical-support") { closeMobileSheet(); openMedicalSupportModal(); }
+    else if (action === "set-patient-care-mode") {
+      s.ui.patientCareMode = actEl.getAttribute("data-value") === "solo" ? "solo" : "team";
+      Data.save(); renderMain();
+      showToast(s.ui.patientCareMode === "team" ? "Modo Com Médico Conectado ativo." : "Modo Autônomo (B2C) ativo.");
+    }
     else if (action === "open-como-estou") openComoEstouModal();
     else if (action === "open-monthly-report") openMonthlyReportModal();
     else if (action === "print-monthly-report") { window.print(); }
@@ -1591,6 +1774,23 @@
     if (f.id === "clinic-onboarding-form") {
       closeModal();
       showToast("Solicitação de credenciamento recebida para " + f.clinic.value.trim() + "!");
+      return;
+    }
+    if (f.id === "medical-support-msg-form") {
+      var recName = f.recipient ? f.recipient.value : "Equipe Encorpei";
+      var msgTxt = f.message ? f.message.value.trim() : "";
+      if (msgTxt) {
+        s.patient.careTeamNotes = s.patient.careTeamNotes || [];
+        s.patient.careTeamNotes.unshift({
+          id: "sup-" + Date.now(),
+          date: "Agora",
+          author: s.patient.name + " → " + recName,
+          text: msgTxt + " [Anexo automático: FC " + s.patient.wearable.restingHr + " bpm · HRV " + s.patient.wearable.hrvMs + " ms · Sono " + s.patient.wearable.sleepHours + "]"
+        });
+        Data.save();
+      }
+      closeModal();
+      showToast("Mensagem enviada para " + recName + " com seus dados de hoje!");
       return;
     }
     if (f.id === "connect-pro-form") {
