@@ -253,7 +253,10 @@
       ctx.globalAlpha = 0.92;
       ctx.font = "600 10.5px Inter, -apple-system, sans-serif";
       ctx.fillStyle = p.axisText;
-      ctx.fillText("Derivação I · 25 mm/s · 10 mm/mV · " + Math.round(bpm) + " bpm · Ritmo Sinusal", 10, 15);
+      var hudLabel = w < 410
+        ? "DI · 25 mm/s · " + Math.round(bpm) + " bpm · Sinusal"
+        : "Derivação I · 25 mm/s · 10 mm/mV · " + Math.round(bpm) + " bpm · Ritmo Sinusal";
+      ctx.fillText(hudLabel, 10, 15);
     }
 
     ctx.restore();
@@ -535,6 +538,321 @@
     return '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="400" height="250" fill="' + (p.isLight ? "#EFEDE7" : "#181C25") + '"/><circle cx="200" cy="125" r="96" fill="' + (p.isLight ? "#FFFFFF" : "#232836") + '" stroke="' + p.gold + '" stroke-opacity="0.4" stroke-width="3"/>' + (type === "chicken" ? '<ellipse cx="165" cy="108" rx="38" ry="22" fill="#D4AF6A"/><circle cx="235" cy="105" r="28" fill="#C9B996"/><circle cx="232" cy="155" r="22" fill="#7D5239"/><circle cx="164" cy="154" r="19" fill="#3AD195"/>' : '<ellipse cx="180" cy="125" rx="46" ry="34" fill="#E6B84C"/><circle cx="240" cy="112" r="24" fill="#BFA882"/><circle cx="236" cy="154" r="13" fill="#F0D89E"/>') + '</svg>';
   }
 
+  function renderHumanBody360(opts) {
+    opts = opts || {};
+    var p = themePalette();
+    var isLight = typeof opts.isLight === "boolean" ? opts.isLight : p.isLight;
+    var pct = Math.max(0, Math.min(100, Number(opts.pct || 0)));
+    var startPct = typeof opts.startPct === "number" ? Math.max(0, Math.min(100, opts.startPct)) : pct;
+    var bodyModel = opts.bodyModel === "feminino" ? "feminino" : "masculino";
+    var primaryGoal = opts.primaryGoal || "secar";
+    var painZones = opts.painZones || [];
+    var uidBase = nextId("body360");
+
+    // Anatomically proportional 8.2-head Vitruvian silhouettes centered at x=120, y=20..420
+    var malePath =
+      "M120 20 " +
+      "C133 20 139 30 139 44 C139 56 134 65 129 69 " +
+      "L130 82 C137 86 154 91 166 98 C174 103 179 112 181 124 " +
+      "C184 146 187 172 191 198 C194 216 197 232 195 244 C193 252 186 252 183 244 " +
+      "C179 228 175 204 170 178 C166 158 162 142 157 134 " +
+      "C156 152 153 174 148 196 C152 210 156 222 156 236 " +
+      "C156 264 152 292 149 320 C152 346 151 372 144 402 " +
+      "C149 409 154 414 152 418 C148 421 134 421 131 417 C129 412 130 404 131 396 " +
+      "C132 372 133 346 131 320 C129 294 127 268 124 249 " +
+      "C122 246 118 246 116 249 " +
+      "C113 268 111 294 109 320 C107 346 108 372 109 396 " +
+      "C110 404 111 412 109 417 C106 421 92 421 88 418 C86 414 91 409 96 402 " +
+      "C89 372 88 346 91 320 C88 292 84 264 84 236 " +
+      "C84 222 88 210 92 196 C87 174 84 152 83 134 " +
+      "C78 142 74 158 70 178 C65 204 61 228 57 244 " +
+      "C54 252 47 252 45 244 C43 232 46 216 49 198 " +
+      "C53 172 56 146 59 124 C61 112 66 103 74 98 " +
+      "C86 91 103 86 110 82 L111 69 " +
+      "C106 65 101 56 101 44 C101 30 107 20 120 20 Z";
+
+    var femalePath =
+      "M120 22 " +
+      "C132 22 138 32 138 45 C138 57 133 65 128 69 " +
+      "L129 83 C136 87 150 92 160 99 C168 104 172 113 174 126 " +
+      "C177 148 180 174 184 199 C187 216 189 231 187 242 C185 250 179 250 176 242 " +
+      "C172 226 168 202 164 178 C160 158 156 142 151 135 " +
+      "C151 154 147 173 142 192 C148 206 158 220 158 238 " +
+      "C158 266 151 294 147 320 C150 346 149 374 142 403 " +
+      "C147 410 151 415 149 418 C145 421 133 421 130 417 C128 412 129 404 130 396 " +
+      "C131 372 132 346 130 320 C128 294 126 268 123 249 " +
+      "C122 246 118 246 117 249 " +
+      "C114 268 112 294 110 320 C108 346 109 372 110 396 " +
+      "C111 404 112 412 110 417 C107 421 95 421 91 418 C89 415 93 410 98 403 " +
+      "C91 374 90 346 93 320 C89 294 82 266 82 238 " +
+      "C82 220 92 206 98 192 C93 173 89 154 89 135 " +
+      "C84 142 80 158 76 178 C72 202 68 226 64 242 " +
+      "C61 250 55 250 53 242 C51 231 53 216 56 199 " +
+      "C60 174 63 148 66 126 C68 113 72 104 80 99 " +
+      "C90 92 104 87 111 83 L112 69 " +
+      "C107 65 102 57 102 45 C102 32 108 22 120 22 Z";
+
+    var bodyPath = bodyModel === "feminino" ? femalePath : malePath;
+    var bodyTop = 20, bodyBottom = 421, bodyH = bodyBottom - bodyTop;
+    var targetFillH = (pct / 100) * bodyH;
+    var targetTopY = bodyBottom - targetFillH;
+    var initFillH = (startPct / 100) * bodyH;
+    var initTopY = bodyBottom - initFillH;
+
+    // Theme-tuned glass & liquid palette
+    var glassFill = isLight ? "rgba(18, 42, 68, 0.055)" : "rgba(167, 199, 220, 0.075)";
+    var glassStroke = isLight ? "rgba(18, 42, 68, 0.24)" : "rgba(230, 196, 120, 0.34)";
+    var guideStroke = isLight ? "rgba(18, 42, 68, 0.11)" : "rgba(167, 199, 220, 0.14)";
+    var fillStroke = isLight ? "#9E7322" : "#F3D998";
+    var waveStroke = isLight ? "#C89B3C" : "#FFF1C7";
+    var tagBg = isLight ? "#FFFFFF" : "#111B27";
+    var tagBorder = isLight ? "rgba(158, 115, 34, 0.45)" : "rgba(230, 196, 120, 0.55)";
+    var tagText = isLight ? "#0E1824" : "#F7E6B6";
+
+    // Goal-specific subtle anatomical aura highlight
+    var goalAuraSvg = "";
+    if (primaryGoal === "perder_peso" || primaryGoal === "secar") {
+      goalAuraSvg = '<ellipse cx="120" cy="196" rx="34" ry="18" fill="none" stroke="' + (isLight ? "#AD822D" : "#E6C478") + '" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55"/>';
+    } else if (primaryGoal === "ganhar_massa" || primaryGoal === "ganhar_peso") {
+      goalAuraSvg = '<path d="M84 118 Q120 104 156 118" fill="none" stroke="' + (isLight ? "#0D7E5F" : "#3AD195") + '" stroke-width="1.6" opacity="0.6"/><ellipse cx="101" cy="276" rx="13" ry="26" fill="none" stroke="' + (isLight ? "#0D7E5F" : "#3AD195") + '" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.45"/><ellipse cx="139" cy="276" rx="13" ry="26" fill="none" stroke="' + (isLight ? "#0D7E5F" : "#3AD195") + '" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.45"/>';
+    } else if (primaryGoal === "fisioterapia") {
+      goalAuraSvg = '<line x1="120" y1="86" x2="120" y2="236" stroke="' + (isLight ? "#245C82" : "#7EC4E8") + '" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.65"/>';
+    }
+
+    // Interactive clickable joint hotspots directly on the human body
+    var joints = [
+      { id: "ombro", label: "Ombro", x: bodyModel === "feminino" ? 160 : 165, y: 112, tagX: 204, tagY: 112 },
+      { id: "quadril", label: "Quadril", x: 150, y: 224, tagX: 204, tagY: 224 },
+      { id: "joelho", label: "Joelho", x: 141, y: 320, tagX: 204, tagY: 320 }
+    ];
+    var hotspotsSvg = joints.map(function (j) {
+      var active = painZones.indexOf(j.id) !== -1;
+      var col = active ? (isLight ? "#C73E3E" : "#F57E73") : (isLight ? "rgba(18,42,68,0.34)" : "rgba(230,196,120,0.42)");
+      return (
+        '<g class="v360-joint-hit ' + (active ? "is-active" : "") + '" data-action="toggle-v360-pain" data-zone="' + j.id + '" role="button" tabindex="0" aria-label="Alternar foco de dor no ' + j.label + '">' +
+          (active
+            ? '<circle cx="' + j.x + '" cy="' + j.y + '" r="15" fill="' + col + '" opacity="0.18" class="v360-pulse-ring"/>' +
+              '<circle cx="' + j.x + '" cy="' + j.y + '" r="9" fill="' + col + '" opacity="0.28"/>' +
+              '<line x1="' + (j.x + 7) + '" y1="' + j.y + '" x2="' + (j.tagX - 4) + '" y2="' + j.tagY + '" stroke="' + col + '" stroke-width="1.1" stroke-dasharray="2 2"/>' +
+              '<rect x="' + (j.tagX - 4) + '" y="' + (j.tagY - 10) + '" width="56" height="20" rx="10" fill="' + (isLight ? "#FFF1F0" : "rgba(240,101,101,0.18)") + '" stroke="' + col + '" stroke-width="1"/>' +
+              '<text x="' + (j.tagX + 24) + '" y="' + (j.tagY + 3.5) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="' + col + '">' + j.label + '</text>'
+            : '<circle cx="' + j.x + '" cy="' + j.y + '" r="7" fill="transparent" stroke="' + col + '" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>') +
+          '<circle cx="' + j.x + '" cy="' + j.y + '" r="' + (active ? 4.2 : 2.6) + '" fill="' + (active ? col : "transparent") + '" stroke="' + col + '" stroke-width="1.6"/>' +
+          '<circle cx="' + j.x + '" cy="' + j.y + '" r="16" fill="transparent"/>' +
+        '</g>'
+      );
+    }).join("");
+
+    // Left-side composition stratum markers (auto-faded if within ±22px of active altimeter pill to guarantee zero overlap)
+    var strata = [
+      { y: 368, label: "Base & Água" },
+      { y: 278, label: "Força & Pernas" },
+      { y: 186, label: "Metabolismo" },
+      { y: 112, label: "Cardio & Sono" },
+      { y: 44, label: "Mente 360°" }
+    ];
+    var clampedInitTagY = Math.max(30, Math.min(406, initTopY));
+    var clampedTargetTagY = Math.max(30, Math.min(406, targetTopY));
+
+    var strataSvg = strata.map(function (st) {
+      var nearAltimeter = Math.abs(st.y - clampedTargetTagY) < 24;
+      var reached = targetTopY <= st.y + 8;
+      var stCol = reached ? (isLight ? "#9E7322" : "#F1D38A") : (isLight ? "rgba(18,42,68,0.52)" : "rgba(214,228,242,0.52)");
+      return '<text x="-28" y="' + (st.y + 3) + '" font-family="Inter, sans-serif" font-size="8.8" font-weight="' + (reached ? "700" : "500") + '" fill="' + stCol + '" opacity="' + (nearAltimeter ? "0" : "1") + '">' + st.label + '</text>';
+    }).join("");
+
+    return (
+      '<svg class="v360-body-svg" viewBox="-34 0 302 440" role="img" aria-label="Silhueta do corpo humano preenchida em ' + pct + '%" data-target-pct="' + pct + '" data-body-top="' + bodyTop + '" data-body-bottom="' + bodyBottom + '">' +
+        '<defs>' +
+          '<linearGradient id="' + uidBase + '-fill" x1="0%" y1="100%" x2="10%" y2="0%">' +
+            '<stop offset="0%" stop-color="' + (isLight ? "#2B6287" : "#2D648A") + '" stop-opacity="' + (isLight ? "0.86" : "0.90") + '"/>' +
+            '<stop offset="48%" stop-color="' + (isLight ? "#6EA3C2" : "#78AFCE") + '" stop-opacity="' + (isLight ? "0.82" : "0.86") + '"/>' +
+            '<stop offset="82%" stop-color="' + (isLight ? "#D2A64F" : "#E6C478") + '" stop-opacity="' + (isLight ? "0.90" : "0.92") + '"/>' +
+            '<stop offset="100%" stop-color="' + (isLight ? "#F0D38C" : "#FAF0CF") + '" stop-opacity="0.96"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + uidBase + '-sheen" x1="0%" y1="0%" x2="100%" y2="0%">' +
+            '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>' +
+            '<stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.02"/>' +
+            '<stop offset="100%" stop-color="#0B121B" stop-opacity="0.22"/>' +
+          '</linearGradient>' +
+          '<clipPath id="' + uidBase + '-body-clip"><path d="' + bodyPath + '"/></clipPath>' +
+          '<clipPath id="' + uidBase + '-level-clip">' +
+            '<rect class="v360-level-rect" x="30" y="' + initTopY.toFixed(1) + '" width="185" height="' + initFillH.toFixed(1) + '" data-target-y="' + targetTopY.toFixed(1) + '" data-target-h="' + targetFillH.toFixed(1) + '"/>' +
+          '</clipPath>' +
+        '</defs>' +
+
+        /* Subtle floor halo under feet */
+        '<ellipse cx="120" cy="424" rx="54" ry="8" fill="' + (isLight ? "rgba(173,130,45,0.14)" : "rgba(230,196,120,0.16)") + '"/>' +
+        '<ellipse cx="120" cy="424" rx="32" ry="4" fill="' + (isLight ? "rgba(47,100,137,0.14)" : "rgba(167,199,220,0.18)") + '"/>' +
+
+        /* Left anatomical stratum labels */
+        strataSvg +
+
+        /* 1. TRANSLUCENT UNFILLED HUMAN BODY SILHOUETTE */
+        '<path d="' + bodyPath + '" fill="' + glassFill + '" stroke="' + glassStroke + '" stroke-width="1.45" stroke-linejoin="round"/>' +
+
+        /* Subtle internal biometric scan lines inside translucent silhouette */
+        '<g clip-path="url(#' + uidBase + '-body-clip)" opacity="0.85">' +
+          '<line x1="120" y1="26" x2="120" y2="246" stroke="' + guideStroke + '" stroke-width="1" stroke-dasharray="3 4"/>' +
+          '<line x1="60" y1="114" x2="180" y2="114" stroke="' + guideStroke + '" stroke-width="0.9"/>' +
+          '<line x1="76" y1="168" x2="164" y2="168" stroke="' + guideStroke + '" stroke-width="0.8" stroke-dasharray="2 3"/>' +
+          '<line x1="78" y1="224" x2="162" y2="224" stroke="' + guideStroke + '" stroke-width="0.9"/>' +
+          '<line x1="80" y1="320" x2="160" y2="320" stroke="' + guideStroke + '" stroke-width="0.8" stroke-dasharray="2 3"/>' +
+        '</g>' +
+
+        /* 2. RISING LIQUID COMPOSITION FILL (CLIPPED BY FILL LEVEL + BODY PATH) */
+        '<g clip-path="url(#' + uidBase + '-level-clip)">' +
+          '<path d="' + bodyPath + '" fill="url(#' + uidBase + '-fill)"/>' +
+          '<path d="' + bodyPath + '" fill="url(#' + uidBase + '-sheen)"/>' +
+          /* Delicate glowing stratum bands inside filled region */
+          '<g clip-path="url(#' + uidBase + '-body-clip)" opacity="0.32">' +
+            '<line x1="40" y1="365" x2="200" y2="365" stroke="#FFFFFF" stroke-width="0.8"/>' +
+            '<line x1="40" y1="295" x2="200" y2="295" stroke="#FFFFFF" stroke-width="0.8"/>' +
+            '<line x1="40" y1="224" x2="200" y2="224" stroke="#FFFFFF" stroke-width="0.9"/>' +
+            '<line x1="40" y1="152" x2="200" y2="152" stroke="#FFFFFF" stroke-width="0.8"/>' +
+          '</g>' +
+          '<path d="' + bodyPath + '" fill="none" stroke="' + fillStroke + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '</g>' +
+
+        /* 3. LUMINOUS LIQUID MENISCUS WAVE AT CURRENT FILL HEIGHT */
+        (pct > 0 && pct < 100
+          ? '<g clip-path="url(#' + uidBase + '-body-clip)">' +
+              '<g class="v360-wave-anchor" transform="translate(0 ' + initTopY.toFixed(1) + ')" data-target-ty="' + targetTopY.toFixed(1) + '">' +
+                '<path class="v360-wave-path" d="M20 0 Q45 -4 70 0 T120 0 T170 0 T220 0" fill="none" stroke="' + waveStroke + '" stroke-width="2.4" opacity="0.92"/>' +
+                '<path class="v360-wave-path-soft" d="M20 2 Q50 5 80 2 T140 2 T220 2" fill="none" stroke="' + waveStroke + '" stroke-width="4.5" opacity="0.22"/>' +
+              '</g>' +
+            '</g>'
+          : '') +
+
+        /* Live level indicator pill on left margin (altimeter style — zero collision with right joint callouts or strata) */
+        '<g class="v360-level-tag" transform="translate(0 ' + clampedInitTagY.toFixed(1) + ')" data-target-ty="' + clampedTargetTagY.toFixed(1) + '">' +
+          '<rect x="-28" y="-12" width="54" height="24" rx="12" fill="' + tagBg + '" stroke="' + tagBorder + '" stroke-width="1.3"/>' +
+          '<text x="-1" y="4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="' + tagText + '">' + pct + '%</text>' +
+          '<line x1="26" y1="0" x2="72" y2="0" stroke="' + tagBorder + '" stroke-width="1.2" stroke-dasharray="2 2"/>' +
+        '</g>' +
+
+        /* 4. GOAL AURA + CLICKABLE JOINT PAIN HOTSPOTS */
+        goalAuraSvg +
+        hotspotsSvg +
+      '</svg>'
+    );
+  }
+
+  function renderDailyCaloriesChart(dailyHistory, todayTotals, targetKcal) {
+    var p = themePalette();
+    var hist = (dailyHistory || []).slice(-6);
+    var todayKcal = Math.round((todayTotals && todayTotals.kcal) || 0);
+    var todayProt = Math.round((todayTotals && todayTotals.protein) || 0);
+    var target = Math.max(1200, Number(targetKcal) || 2150);
+    var days = hist.map(function (d) {
+      return { label: d.day, subDate: d.date, kcal: Math.round(d.kcal), protein: Math.round(d.protein || 150), isToday: false };
+    }).concat([{ label: "Hoje", subDate: "Ao vivo", kcal: todayKcal, protein: todayProt, isToday: true }]);
+
+    var width = 620, height = 216, padL = 48, padR = 20, padT = 30, padB = 34;
+    var innerW = width - padL - padR, innerH = height - padT - padB;
+    var maxVal = Math.max(target * 1.18, Math.max.apply(null, days.map(function (d) { return d.kcal; })) * 1.12);
+    maxVal = Math.ceil(maxVal / 250) * 250;
+    function yFor(v) { return padT + (1 - v / maxVal) * innerH; }
+
+    var gid = nextId("calbar");
+    var gridSvg = "";
+    for (var g = 0; g <= 3; g++) {
+      var gv = Math.round((maxVal * g) / 3), gy = yFor(gv);
+      gridSvg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (width - padR) + '" y2="' + gy.toFixed(1) + '" stroke="' + p.grid + '" stroke-dasharray="3 4"/>' +
+        '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" fill="' + p.axisText + '">' + gv + '</text>';
+    }
+
+    var yTarget = yFor(target);
+    var targetLine =
+      '<line x1="' + padL + '" y1="' + yTarget.toFixed(1) + '" x2="' + (width - padR) + '" y2="' + yTarget.toFixed(1) + '" stroke="' + p.gold + '" stroke-width="1.6" stroke-dasharray="6 4"/>' +
+      '<rect x="' + (width - padR - 122) + '" y="4" width="122" height="18" rx="9" fill="' + (p.isLight ? "#FAF3E0" : "rgba(230,196,120,0.18)") + '" stroke="' + p.gold + '" stroke-width="1"/>' +
+      '<text x="' + (width - padR - 61) + '" y="16" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="' + p.gold + '">Meta: ' + target.toLocaleString("pt-BR") + ' kcal</text>';
+
+    var slotW = innerW / days.length;
+    var barW = Math.min(44, slotW * 0.52);
+    var barsSvg = days.map(function (d, i) {
+      var cx = padL + slotW * i + slotW / 2;
+      var x = cx - barW / 2;
+      var y = yFor(d.kcal);
+      var h = Math.max(4, (padT + innerH) - y);
+      var ratio = d.kcal / target;
+      var fill = d.isToday
+        ? "url(#" + gid + ")"
+        : (ratio > 1.06 ? p.warn : (ratio >= 0.85 ? p.ok : p.info));
+      var diff = d.kcal - target;
+      var diffTxt = (diff > 0 ? "+" : "") + diff + " kcal vs. meta";
+      return (
+        '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="7" fill="' + fill + '" ' + (d.isToday ? 'stroke="' + p.goldLight + '" stroke-width="1.4"' : 'opacity="0.88"') + ' class="svg-hit" data-tip-title="' + esc(d.label + " · " + d.subDate) + '" data-tip-value="' + d.kcal.toLocaleString("pt-BR") + ' kcal" data-tip-sub="' + esc(diffTxt + " · " + d.protein + "g proteína") + '"/>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="' + (d.isToday ? "800" : "700") + '" fill="' + (d.isToday ? p.gold : p.valueText) + '">' + d.kcal + '</text>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (height - 10) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="' + (d.isToday ? "800" : "600") + '" fill="' + (d.isToday ? p.gold : p.axisText) + '">' + esc(d.label) + '</text>'
+      );
+    }).join("");
+
+    return (
+      '<svg viewBox="0 0 ' + width + ' ' + height + '" width="100%" style="display:block;height:auto;" role="img" aria-label="Gráfico de consumo diário de calorias nos últimos 7 dias">' +
+        '<defs><linearGradient id="' + gid + '" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#3F7EA6"/><stop offset="58%" stop-color="#D7AF5A"/><stop offset="100%" stop-color="#FAF0CF"/></linearGradient></defs>' +
+        gridSvg + barsSvg + targetLine +
+      '</svg>'
+    );
+  }
+
+  function renderFastingMetabolicPulse(phase, elapsedH, isLight) {
+    var ph = phase || { insulinPct: 45, fatBurnPct: 35, autophagyPct: 15, ketosisPct: 10, badge: "0h – 12h" };
+    var bars = [
+      { label: "Insulina basal", val: ph.insulinPct, cls: ph.insulinPct > 50 ? "is-warn" : "is-info" },
+      { label: "Queima de gordura", val: ph.fatBurnPct, cls: "is-ok" },
+      { label: "Autofagia celular", val: ph.autophagyPct, cls: "" },
+      { label: "Corpos cetônicos", val: ph.ketosisPct, cls: "is-info" }
+    ];
+    return (
+      '<div class="fasting-metabolic-bars">' +
+        bars.map(function (b) {
+          return (
+            '<div class="fasting-meta-row">' +
+              '<div class="fasting-meta-head"><span>' + esc(b.label) + '</span><strong class="tabular">' + b.val + '%</strong></div>' +
+              '<div class="progress-track" style="height:6px;"><div class="progress-fill ' + b.cls + '" style="width:' + b.val + '%;"></div></div>' +
+            '</div>'
+          );
+        }).join("") +
+      '</div>'
+    );
+  }
+
+  function renderPhysioExerciseDemoSvg(demoType, isLight) {
+    var accent = isLight ? "#9E7322" : "#E6C478";
+    var ok = isLight ? "#0D7E5F" : "#3AD195";
+    var stroke = isLight ? "#1B2E42" : "#DCE6F2";
+    var labelMap = {
+      shoulder_rot: "Rotação Externa · Arco 0° → 75°",
+      wall_slide: "Wall Slide Escapular · Subida Controlada",
+      glute_bridge: "Ponte Unilateral · Estabilidade Pélvica",
+      wall_sit: "Isometria 45° · Proteção Patelar"
+    };
+    var caption = labelMap[demoType] || "Execução Guiada · Cadência 2-2-3";
+    return (
+      '<div class="physio-demo-svg-wrap">' +
+        '<svg viewBox="0 0 320 176" width="100%" style="display:block;max-width:340px;margin:0 auto;" role="img" aria-label="Demonstração animada de fisioterapia">' +
+          '<defs><linearGradient id="pDemoGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="' + accent + '" stop-opacity="0.18"/><stop offset="100%" stop-color="' + ok + '" stop-opacity="0.24"/></linearGradient></defs>' +
+          '<rect x="12" y="12" width="296" height="152" rx="16" fill="url(#pDemoGrad)" stroke="' + accent + '" stroke-opacity="0.34"/>' +
+          '<line x1="36" y1="138" x2="284" y2="138" stroke="' + stroke + '" stroke-opacity="0.25" stroke-width="1.5"/>' +
+          '<path d="M126 92 A46 46 0 0 1 198 62" fill="none" stroke="' + ok + '" stroke-width="2" stroke-dasharray="4 4"/>' +
+          '<circle cx="132" cy="54" r="11" fill="none" stroke="' + stroke + '" stroke-width="2.4"/>' +
+          '<line x1="132" y1="66" x2="132" y2="112" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round"/>' +
+          '<line x1="132" y1="112" x2="116" y2="138" stroke="' + stroke + '" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<line x1="132" y1="112" x2="148" y2="138" stroke="' + stroke + '" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<g class="physio-demo-arm">' +
+            '<line x1="132" y1="76" x2="178" y2="76" stroke="' + accent + '" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<line x1="178" y1="76" x2="212" y2="54" stroke="' + ok + '" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<circle cx="178" cy="76" r="4.5" fill="' + accent + '"/>' +
+            '<circle cx="212" cy="54" r="5" fill="' + ok + '"/>' +
+          '</g>' +
+          '<text x="160" y="155" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="' + stroke + '">' + esc(caption) + '</text>' +
+        '</svg>' +
+        '<div class="physio-cadence-bar"><span>Inspira 2s</span><span>·</span><strong>Segura 2s</strong><span>·</span><span>Retorna 3s</span></div>' +
+      '</div>'
+    );
+  }
+
   window.EncorpeiCharts = {
     renderReadinessRing: renderReadinessRing,
     renderEcgStrip: renderEcgStrip,
@@ -552,6 +870,10 @@
     renderHrZonesBar: renderHrZonesBar,
     renderSleepBar: renderSleepBar,
     renderMuscleVolumeBars: renderMuscleVolumeBars,
-    renderFallbackMealSvg: renderFallbackMealSvg
+    renderFallbackMealSvg: renderFallbackMealSvg,
+    renderHumanBody360: renderHumanBody360,
+    renderDailyCaloriesChart: renderDailyCaloriesChart,
+    renderFastingMetabolicPulse: renderFastingMetabolicPulse,
+    renderPhysioExerciseDemoSvg: renderPhysioExerciseDemoSvg
   };
 })();

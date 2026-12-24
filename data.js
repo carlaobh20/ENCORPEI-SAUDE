@@ -1,6 +1,267 @@
 (function () {
   var STORAGE_KEY = "encorpei_saude_v7_1_state";
 
+  var FASTING_PROTOCOLS = [
+    { hours: 16, code: "16h", label: "16h · Metabólico", risk: "baixo", requiresDoctor: false, badge: "Diário", summary: "Queda da insulina basal, maior foco e flexibilidade metabólica na rotina diária." },
+    { hours: 24, code: "24h", label: "24h · Autofagia", risk: "moderado", requiresDoctor: false, badge: "Intermediário", summary: "Depleção de glicogênio hepático, cetose leve e ativação inicial de autofagia celular." },
+    { hours: 36, code: "36h", label: "36h · Reset Insulínico", risk: "alto", requiresDoctor: true, badge: "Supervisão Endócrino", summary: "Redução marcante da resistência insulínica (HOMA-IR) e autofagia sustentada. Recomendado acompanhamento médico." },
+    { hours: 48, code: "48h", label: "48h · Prolongado", risk: "medico", requiresDoctor: true, badge: "Acompanhamento Obrigatório", summary: "Renovação metabólica profunda e cetose avançada. Requer supervisão de endocrinologista, eletrólitos e protocolo de realimentação." }
+  ];
+
+  var FASTING_PHASES = [
+    {
+      id: "digestao", minH: 0, maxH: 4, badge: "0h – 4h",
+      title: "0–4h · Digestão & Absorção", shortTitle: "Digestão",
+      desc: "Glicose sendo absorvida da última refeição; insulina em pico armazenando glicogênio muscular e hepático.",
+      bodyHappening: "Seu sistema digestivo está processando os nutrientes recentes. A insulina sobe para direcionar glicose aos músculos e ao fígado, repondo energia imediata.",
+      imgDark: "assets/meal-salmon-dark.jpg", imgLight: "assets/meal-salmon.jpg",
+      insulinPct: 85, fatBurnPct: 10, autophagyPct: 5, ketosisPct: 0
+    },
+    {
+      id: "glicogenio", minH: 4, maxH: 12, badge: "4h – 12h",
+      title: "4–12h · Queda da Glicemia & Glicogênio", shortTitle: "Glicogênio",
+      desc: "Glicose sanguínea normaliza; fígado libera glicogênio armazenado e a insulina cai de forma constante.",
+      bodyHappening: "A insulina começa a cair com consistência. O corpo passa a usar o glicogênio guardado no fígado, preparando o terreno para destravar a queima de gordura.",
+      imgDark: "assets/app-hydration-dark.jpg", imgLight: "assets/app-hydration-light.jpg",
+      insulinPct: 45, fatBurnPct: 35, autophagyPct: 15, ketosisPct: 10
+    },
+    {
+      id: "lipolise", minH: 12, maxH: 18, badge: "12h – 18h",
+      title: "12–18h · Queima de Gordura (Lipólise)", shortTitle: "Lipólise",
+      desc: "Insulina baixa libera ácidos graxos; corpo inicia transição para flexibilidade metabólica e elevação de GH.",
+      bodyHappening: "Com a insulina em nível baixo, o tecido adiposo libera ácidos graxos como combustível limpo. O hormônio do crescimento (GH) ajuda a preservar sua massa muscular.",
+      imgDark: "assets/app-fasting-dark.jpg", imgLight: "assets/app-fasting-light.jpg",
+      insulinPct: 20, fatBurnPct: 72, autophagyPct: 35, ketosisPct: 35
+    },
+    {
+      id: "cetose", minH: 18, maxH: 24, badge: "18h – 24h",
+      title: "18–24h · Cetose Leve & Autofagia Inicial", shortTitle: "Cetose & Autofagia",
+      desc: "Glicogênio hepático reduzido, corpos cetônicos alimentam o cérebro e reciclagem celular se inicia.",
+      bodyHappening: "O fígado acelera a produção de corpos cetônicos (clareza mental e foco estável) enquanto suas células iniciam a autofagia, reciclando proteínas desgastadas.",
+      imgDark: "assets/hero-runner-diagonal.jpg", imgLight: "assets/hero-runner-diagonal-light.jpg",
+      insulinPct: 12, fatBurnPct: 88, autophagyPct: 62, ketosisPct: 65
+    },
+    {
+      id: "autofagia", minH: 24, maxH: 36, badge: "24h – 36h",
+      title: "24–36h · Autofagia Profunda & Reset Insulínico", shortTitle: "Reset Insulínico",
+      desc: "Reciclagem celular acelerada, queda expressiva de inflamação (PCR-us) e melhora do HOMA-IR. Eletrólitos obrigatórios.",
+      bodyHappening: "A autofagia entra em ritmo intenso, reduzindo marcadores inflamatórios e melhorando a sensibilidade à insulina. Reposição de água, sódio e magnésio é essencial.",
+      imgDark: "assets/app-hero-horizon-dark.jpg", imgLight: "assets/app-hero-horizon-light.jpg",
+      insulinPct: 8, fatBurnPct: 95, autophagyPct: 86, ketosisPct: 85
+    },
+    {
+      id: "prolongado", minH: 36, maxH: 48, badge: "36h – 48h",
+      title: "36–48h · Renovação Celular (Supervisão Médica)", shortTitle: "Renovação 48h",
+      desc: "Estado cetogênico profundo e renovação imunometabólica. Obrigatório acompanhamento endocrinológico e quebra segura.",
+      bodyHappening: "Cetose avançada com renovação imunometabólica profunda. Protocolo exclusivo para acompanhamento com Endocrinologista, checagem de sintomas e realimentação gradual.",
+      imgDark: "assets/doctor-fullbleed-dark.jpg", imgLight: "assets/doctor-fullbleed-light.jpg",
+      insulinPct: 5, fatBurnPct: 98, autophagyPct: 98, ketosisPct: 96
+    }
+  ];
+
+  var FASTING_SCIENCE = {
+    benefits: [
+      "Melhora da sensibilidade à insulina e redução do HOMA-IR e glicemia de jejum.",
+      "Ativação de autofagia celular e redução de marcadores inflamatórios (PCR-us).",
+      "Mobilização de gordura visceral mantendo massa magra quando combinado à proteína adequada na janela alimentar.",
+      "Dados estruturados (duração, sintomas, glicemia e eletrólitos) entregues direto ao Endocrinologista."
+    ],
+    risks: [
+      "Risco de hipoglicemia se você usa insulina, sulfonilureias ou análogos de GLP-1 sem ajuste médico prévio.",
+      "Queda de pressão, câimbras e dor de cabeça por falta de água e eletrólitos (sódio, magnésio e potássio).",
+      "Contraindicado sem liberação em gestantes, lactantes, menores de 18 anos, baixo peso ou histórico de transtorno alimentar.",
+      "Sinais de interrupção imediata: tontura forte, tremor, sudorese fria, confusão mental ou palpitação — quebre o jejum e acione seu médico."
+    ],
+    refeeding: [
+      "1º passo (0–20 min): Água com eletrólitos ou caldo leve de legumes/ossos para despertar o trato gastrointestinal.",
+      "2º passo (20–45 min): Proteína magra de fácil digestão (ovos, peixe ou iogurte proteico) + fibras suaves.",
+      "3º passo: Evite picos de açúcar simples ou refeições muito gordurosas na primeira hora após 24h, 36h ou 48h."
+    ]
+  };
+
+  function buildDefaultFasting() {
+    return {
+      active: true,
+      paused: false,
+      protocolHours: 24,
+      startedAtMs: Date.now() - Math.round(14.4 * 3600 * 1000),
+      accumulatedMs: 0,
+      medicalSupportStatus: "disponivel",
+      medicalDoctor: "Dra. Camila Duarte (Endocrinologista)",
+      medicalNote: "Em uso de Semaglutida 0,5 mg: para protocolos de 36h ou 48h, solicite acompanhamento endocrinológico na plataforma.",
+      electrolytes: [
+        { id: "el1", label: "Água pura (>= 2,5 L)", done: true },
+        { id: "el2", label: "Sódio / Sal marinho (pitada em água)", done: true },
+        { id: "el3", label: "Magnésio (300 mg)", done: false },
+        { id: "el4", label: "Café ou chá sem calorias", done: true }
+      ],
+      history: [
+        { date: "05/12", protocol: "24h", completedHours: 24.2, feeling: "Excelente · clareza mental", supervised: true },
+        { date: "01/12", protocol: "16h", completedHours: 16.5, feeling: "Estável · treino mantido", supervised: false },
+        { date: "26/11", protocol: "36h", completedHours: 36.0, feeling: "Supervisionado Dra. Camila · glicemia 78 mg/dL", supervised: true }
+      ]
+    };
+  }
+
+  function buildDefaultPhysioHome() {
+    return {
+      treatmentPlan: {
+        title: "Reabilitação de Ombro Direito + Prevenção Patelar",
+        diagnosis: "Tendinopatia leve do supraespinal (Ombro D) e fortalecimento de estabilização do Joelho E",
+        phase: "Fase 2 · Mobilidade e Fortalecimento Progressivo",
+        modality: "Híbrido (Clínica + Exercícios em Casa)",
+        sessionsDone: 6,
+        sessionsTotal: 12,
+        nextSession: "Sex, 16:00 · Rafael Lima (CREFITO-3)",
+        techniques: ["Terapia manual", "Fortalecimento excêntrico", "Mobilidade escapular", "Controle motor"],
+        patientNote: "Menos desconforto ao levantar o braço acima de 90° após 2 semanas de protocolo."
+      },
+      remoteMonitoring: {
+        active: true,
+        doctorName: "Rafael Lima (Fisio) & Dr. Ricardo Mendes",
+        weeklyDays: [
+          { day: "Seg", done: true }, { day: "Ter", done: true }, { day: "Qua", done: true },
+          { day: "Qui", done: true }, { day: "Sex", done: false }, { day: "Sáb", done: false }, { day: "Dom", done: false }
+        ],
+        lastDoctorCheck: "Ontem às 18:40 · Evolução aprovada à distância"
+      },
+      homeExercises: [
+        {
+          id: "phys-1", name: "Rotação externa de ombro com elástico", joint: "ombro", jointLabel: "Ombro",
+          category: "Fortalecimento", location: "Clínica + Casa", sets: "3x 15 reps", duration: "6 min",
+          frequency: "Diário", prescribedBy: "Rafael Lima (Fisio)", videoDuration: "0:45", videoUrl: "", demoType: "shoulder_rot",
+          cue: "Cotovelo colado ao tronco em 90°, abrir devagar sem elevar o ombro.",
+          howToSteps: [
+            "Prenda o elástico na altura do cotovelo e mantenha o braço dobrado a 90° colado à costela.",
+            "Inspire e gire o antebraço para fora em 2 segundos, sem encolher os ombros.",
+            "Segure 2 segundos no ponto final e retorne lentamente em 3 segundos."
+          ],
+          doneToday: true, doneAt: "Hoje às 08:12", painReported: false
+        },
+        {
+          id: "phys-2", name: "Wall Slides (mobilidade escapular na parede)", joint: "ombro", jointLabel: "Ombro",
+          category: "Mobilidade", location: "Em casa", sets: "3x 12 reps", duration: "5 min",
+          frequency: "Diário", prescribedBy: "Rafael Lima (Fisio)", videoDuration: "0:50", videoUrl: "", demoType: "wall_slide",
+          cue: "Costas e lombar apoiadas na parede; subir braços mantendo controle sem dor.",
+          howToSteps: [
+            "Apoie quadril, costas e antebraços na parede em formato de W com pés a 15 cm da parede.",
+            "Deslize os braços para cima sem descolar a lombar nem sentir fisgada no ombro.",
+            "Retorne devagar encaixando as escápulas para baixo e para trás."
+          ],
+          doneToday: false, doneAt: "", painReported: false
+        },
+        {
+          id: "phys-3", name: "Ponte de glúteo unilateral (estabilidade pélvica)", joint: "quadril", jointLabel: "Quadril",
+          category: "Estabilização", location: "Clínica + Casa", sets: "3x 12/lado", duration: "7 min",
+          frequency: "4x/semana", prescribedBy: "Rafael Lima (Fisio)", videoDuration: "0:55", videoUrl: "", demoType: "glute_bridge",
+          cue: "Pelve nivelada sem cair para o lado; segurar 2 segundos no topo.",
+          howToSteps: [
+            "Deite-se de barriga para cima com um joelho flexionado e a outra perna estendida alinhada.",
+            "Ative o abdômen e eleve o quadril empurrando o calcanhar apoiado contra o solo.",
+            "Mantenha a pelve reta por 2 segundos no topo e desça em 3 segundos."
+          ],
+          doneToday: true, doneAt: "Hoje às 08:20", painReported: false
+        },
+        {
+          id: "phys-4", name: "Isometria de quadríceps na parede (Wall Sit 45°)", joint: "joelho", jointLabel: "Joelho",
+          category: "Fortalecimento", location: "Em casa", sets: "3x 35 seg", duration: "5 min",
+          frequency: "5x/semana", prescribedBy: "Rafael Lima (Fisio)", videoDuration: "0:40", videoUrl: "", demoType: "wall_sit",
+          cue: "Joelhos alinhados aos pés sem ultrapassar a ponta; interromper se EVA >= 4.",
+          howToSteps: [
+            "Apoie as costas na parede e deslize até cerca de 45° de flexão dos joelhos.",
+            "Distribua o peso igualmente nos dois calcanhares mantendo o tronco firme.",
+            "Sustente a posição respirando de forma calma; interrompa imediatamente se dor >= 4/10."
+          ],
+          doneToday: false, doneAt: "", painReported: false
+        }
+      ]
+    };
+  }
+
+  var VISION360_GOALS = [
+    { id: "perder_peso", label: "Perder peso", short: "Perder peso", desc: "Déficit calórico seguro preservando massa magra e energia.", badge: "Redução de peso", targetDelta: -4.4, proteinPerKg: 1.9 },
+    { id: "ganhar_massa", label: "Ganhar massa magra", short: "Massa magra", desc: "Hipertrofia estruturada, proteína alta e progressão de cargas.", badge: "Hipertrofia limpa", targetDelta: 2.5, proteinPerKg: 2.1 },
+    { id: "secar", label: "Secar / Definição", short: "Secar", desc: "Redução de gordura visceral e subcutânea mantendo tônus.", badge: "Definição corporal", targetDelta: -4.4, proteinPerKg: 2.0 },
+    { id: "ganhar_peso", label: "Ganhar peso", short: "Ganhar peso", desc: "Ganho estruturado de peso saudável e densidade muscular.", badge: "Superávit guiado", targetDelta: 4.0, proteinPerKg: 2.0 },
+    { id: "fisioterapia", label: "Fisioterapia", short: "Fisioterapia", desc: "Reabilitação articular progressiva, mobilidade e proteção de carga.", badge: "Reabilitação ativa", targetDelta: 0, proteinPerKg: 1.8 }
+  ];
+
+  var VISION360_PAIN_ZONES = [
+    { id: "ombro", label: "Dor no ombro", short: "Ombro", x: 164, y: 112, guidance: "Proteção de ombro ativa: evitar abdução > 90° com carga máxima; priorizar Face Pull e rotação externa." },
+    { id: "quadril", label: "Dor no quadril", short: "Quadril", x: 147, y: 222, guidance: "Proteção de quadril ativa: incluir mobilidade pélvica, ativação de glúteo médio e controle de profundidade no agachamento." },
+    { id: "joelho", label: "Dor no joelho", short: "Joelho", x: 145, y: 316, guidance: "Proteção de joelho ativa: reduzir impacto pliométrico e priorizar fortalecimento controlado de quadríceps e posteriores." }
+  ];
+
+  function buildDefaultVision360() {
+    return {
+      bodyModel: "masculino",
+      primaryGoal: "secar",
+      painZones: ["ombro"],
+      painEva: 2,
+      cards: {
+        meta: true,
+        composicao: true,
+        nutricao: true,
+        hidratacao: true,
+        treino: true,
+        fisioterapia: false,
+        jejum: false,
+        exames: false,
+        remedios: false,
+        biometria: false
+      }
+    };
+  }
+
+  function buildDefaultDailyCalories() {
+    return [
+      { day: "Seg", date: "01/12", kcal: 2080, protein: 164 },
+      { day: "Ter", date: "02/12", kcal: 1940, protein: 158 },
+      { day: "Qua", date: "03/12", kcal: 2290, protein: 152 },
+      { day: "Qui", date: "04/12", kcal: 2110, protein: 166 },
+      { day: "Sex", date: "05/12", kcal: 1780, protein: 148 },
+      { day: "Sáb", date: "06/12", kcal: 2340, protein: 144 }
+    ];
+  }
+
+  function buildDefaultMuscleMap() {
+    return {
+      trunkKg: 17.6,
+      legsKg: 12.8,
+      armsKg: 4.9,
+      symmetryPct: 98,
+      leanTotalKg: 67.2,
+      muscleGoalKg: 40.0
+    };
+  }
+
+  function buildDefaultUploadedLabs() {
+    return [
+      {
+        id: "lab-f1",
+        name: "Painel_Cardiometabolico_Fleury_Dez2026.pdf",
+        date: "05/12/2026",
+        lab: "Fleury Diagnósticos",
+        markersCount: 12,
+        status: "Lido pela IA",
+        summary: "Melhora expressiva em Glicemia (84 mg/dL), HbA1c (5,3%), HOMA-IR (1,49) e PCR-us (0,8 mg/L). LDL (92) e ApoB (78) caíram mais de 25%, mas seguem acima da meta rigorosa (< 70).",
+        fileType: "application/pdf",
+        dataUrl: null
+      },
+      {
+        id: "lab-f2",
+        name: "Checkup_Hormonal_Vitaminas_Jun2026.pdf",
+        date: "14/06/2026",
+        lab: "Einstein Medicina Diagnóstica",
+        markersCount: 8,
+        status: "Lido pela IA",
+        summary: "Vitamina D (26) e Testosterona (390) estavam baixas na coleta anterior e ambas entraram no alvo ideal após ajuste de suplementação e treino.",
+        fileType: "application/pdf",
+        dataUrl: null
+      }
+    ];
+  }
+
   var ALARM_SIGNS = [
     { id: "dor_peito", question: "Dor, aperto ou peso no peito agora", help: "Pode irradiar para o braço, pescoço, queixo ou costas." },
     { id: "falta_ar", question: "Falta de ar súbita ou que não passa em repouso", help: "" },
@@ -564,6 +825,9 @@
         weightGoalKg: 78.0,
         weightCurrentKg: 82.4,
         weightStartKg: 89.2,
+        usesMedications: true,
+        fasting: buildDefaultFasting(),
+        vision360: buildDefaultVision360(),
         cardiology: {
           rhythmStatus: "Ritmo Sinusal Normal",
           afibEpisodes30d: 0,
@@ -580,7 +844,7 @@
           glp1Week: 10,
           proteinMinPerKg: 1.8
         },
-        physiotherapy: {
+        physiotherapy: Object.assign({
           clearanceStatus: "Liberado com proteção de ombro direito",
           loadRestriction: "Evitar desenvolvimento atrás da nuca e abdução > 90° em carga máxima; manter Face Pull e Rotação Externa.",
           romMetrics: [
@@ -594,7 +858,7 @@
             { name: "Caminhada de 6 minutos", value: "640 m", status: "Excelente" },
             { name: "Assimetria Quadríceps D/E", value: "4%", status: "Seguro (< 10%)" }
           ]
-        },
+        }, buildDefaultPhysioHome()),
         performance: {
           acwr: 1.08,
           acwrZone: "Zona Ótima (0,8 a 1,3)",
@@ -703,24 +967,23 @@
         ],
         nutrition: {
           targets: { kcal: 2150, protein: 160, carbs: 210, fat: 65, fiber: 30, sodium: 2000 },
+          dailyCalorieHistory: buildDefaultDailyCalories(),
           mealsToday: [
-            { id: "meal-1", time: "07:45", title: "Café: ovos mexidos, pão integral e mamão", kcal: 460, protein: 34, carbs: 44, fat: 15, fiber: 6, sodium: 420, source: "Foto IA + TACO", photo: null, fallbackType: "omelete" },
-            { id: "meal-2", time: "10:40", title: "Lanche: iogurte proteico com aveia e morango", kcal: 280, protein: 24, carbs: 32, fat: 6, fiber: 5, sodium: 130, source: "Registro rápido", photo: null, fallbackType: "omelete" },
-            { id: "meal-3", time: "13:10", title: "Almoço: frango grelhado, arroz integral, feijão e brócolis", kcal: 615, protein: 56, carbs: 58, fat: 16, fiber: 10, sodium: 540, source: "Foto IA + TACO", photo: "assets/meal-chicken.jpg", fallbackType: "chicken" }
+            { id: "meal-1", slot: "cafe", time: "07:45", title: "Ovos mexidos, pão integral e mamão", kcal: 460, protein: 34, carbs: 44, fat: 15, fiber: 6, sodium: 420, source: "Foto IA + TACO", photo: "assets/meal-breakfast.jpg", fallbackType: "omelete" },
+            { id: "meal-2", slot: "lanche", time: "10:40", title: "Iogurte proteico com frutas e aveia", kcal: 280, protein: 24, carbs: 32, fat: 6, fiber: 5, sodium: 130, source: "Foto IA + TACO", photo: "assets/meal-bowl.jpg", fallbackType: "omelete" },
+            { id: "meal-3", slot: "almoco", time: "13:10", title: "Frango grelhado, arroz integral, feijão e brócolis", kcal: 615, protein: 56, carbs: 58, fat: 16, fiber: 10, sodium: 540, source: "Foto IA + TACO", photo: "assets/meal-chicken.jpg", fallbackType: "chicken" }
           ],
           presets: {
-            salmon: {
-              id: "salmon", label: "Salmão", title: "Jantar: salmão grelhado, batata-doce e aspargos", image: "assets/meal-salmon.jpg", fallbackType: "salmon",
+            breakfast: {
+              id: "breakfast", defaultSlot: "cafe", label: "Café", title: "Ovos cremosos, abacate e pão integral", image: "assets/meal-breakfast.jpg", fallbackType: "omelete",
               items: [
-                { name: "Filé de salmão grelhado", grams: 150, kcalPer100: 208, pPer100: 22.1, cPer100: 0, fPer100: 13.0, fibPer100: 0, sodPer100: 60 },
-                { name: "Batata-doce assada", grams: 150, kcalPer100: 86, pPer100: 1.6, cPer100: 20.1, fPer100: 0.1, fibPer100: 3.0, sodPer100: 36 },
-                { name: "Aspargos grelhados", grams: 80, kcalPer100: 22, pPer100: 2.4, cPer100: 4.1, fPer100: 0.2, fibPer100: 2.0, sodPer100: 14 },
-                { name: "Salada verde e tomate", grams: 90, kcalPer100: 18, pPer100: 1.1, cPer100: 3.4, fPer100: 0.2, fibPer100: 1.5, sodPer100: 12 },
-                { name: "Azeite extra virgem", grams: 8, kcalPer100: 884, pPer100: 0, cPer100: 0, fPer100: 100, fibPer100: 0, sodPer100: 0 }
+                { name: "Ovos mexidos (3 un.)", grams: 150, kcalPer100: 143, pPer100: 13.0, cPer100: 1.1, fPer100: 9.5, fibPer100: 0, sodPer100: 140 },
+                { name: "Abacate fresco", grams: 60, kcalPer100: 160, pPer100: 2.0, cPer100: 8.5, fPer100: 14.7, fibPer100: 6.7, sodPer100: 7 },
+                { name: "Pão integral artesanal", grams: 60, kcalPer100: 253, pPer100: 9.4, cPer100: 49.0, fPer100: 3.2, fibPer100: 6.9, sodPer100: 410 }
               ]
             },
             chicken: {
-              id: "chicken", label: "Frango", title: "Almoço: frango grelhado, arroz integral, feijão e brócolis", image: "assets/meal-chicken.jpg", fallbackType: "chicken",
+              id: "chicken", defaultSlot: "almoco", label: "Almoço Frango", title: "Frango grelhado, arroz integral, feijão e brócolis", image: "assets/meal-chicken.jpg", fallbackType: "chicken",
               items: [
                 { name: "Peito de frango grelhado", grams: 160, kcalPer100: 159, pPer100: 32.0, cPer100: 0, fPer100: 2.5, fibPer100: 0, sodPer100: 74 },
                 { name: "Arroz integral cozido", grams: 130, kcalPer100: 124, pPer100: 2.6, cPer100: 25.8, fPer100: 1.0, fibPer100: 2.7, sodPer100: 4 },
@@ -729,13 +992,22 @@
                 { name: "Azeite extra virgem", grams: 10, kcalPer100: 884, pPer100: 0, cPer100: 0, fPer100: 100, fibPer100: 0, sodPer100: 0 }
               ]
             },
-            omelete: {
-              id: "omelete", label: "Omelete", title: "Pós-treino: omelete proteico, aveia e banana", image: null, fallbackType: "omelete",
+            bowl: {
+              id: "bowl", defaultSlot: "lanche", label: "Lanche Bowl", title: "Iogurte grego com mirtilos, chia e castanhas", image: "assets/meal-bowl.jpg", fallbackType: "omelete",
               items: [
-                { name: "Ovos inteiros (3 un.)", grams: 150, kcalPer100: 143, pPer100: 13.0, cPer100: 1.1, fPer100: 9.5, fibPer100: 0, sodPer100: 140 },
-                { name: "Clara de ovo pasteurizada", grams: 100, kcalPer100: 52, pPer100: 11.0, cPer100: 0.7, fPer100: 0.2, fibPer100: 0, sodPer100: 166 },
-                { name: "Aveia em flocos", grams: 40, kcalPer100: 394, pPer100: 13.9, cPer100: 66.6, fPer100: 8.5, fibPer100: 9.1, sodPer100: 5 },
-                { name: "Banana prata", grams: 80, kcalPer100: 98, pPer100: 1.3, cPer100: 26.0, fPer100: 0.1, fibPer100: 2.0, sodPer100: 1 }
+                { name: "Iogurte grego natural proteico", grams: 180, kcalPer100: 72, pPer100: 10.5, cPer100: 4.0, fPer100: 1.5, fibPer100: 0, sodPer100: 45 },
+                { name: "Mirtilos e banana", grams: 90, kcalPer100: 75, pPer100: 1.0, cPer100: 18.0, fPer100: 0.3, fibPer100: 2.6, sodPer100: 2 },
+                { name: "Aveia e castanhas", grams: 35, kcalPer100: 480, pPer100: 15.0, cPer100: 42.0, fPer100: 26.0, fibPer100: 8.0, sodPer100: 8 }
+              ]
+            },
+            salmon: {
+              id: "salmon", defaultSlot: "jantar", label: "Jantar Salmão", title: "Salmão grelhado, batata-doce e aspargos", image: "assets/meal-salmon.jpg", fallbackType: "salmon",
+              items: [
+                { name: "Filé de salmão grelhado", grams: 150, kcalPer100: 208, pPer100: 22.1, cPer100: 0, fPer100: 13.0, fibPer100: 0, sodPer100: 60 },
+                { name: "Batata-doce assada", grams: 150, kcalPer100: 86, pPer100: 1.6, cPer100: 20.1, fPer100: 0.1, fibPer100: 3.0, sodPer100: 36 },
+                { name: "Aspargos grelhados", grams: 80, kcalPer100: 22, pPer100: 2.4, cPer100: 4.1, fPer100: 0.2, fibPer100: 2.0, sodPer100: 14 },
+                { name: "Salada verde e tomate", grams: 90, kcalPer100: 18, pPer100: 1.1, cPer100: 3.4, fPer100: 0.2, fibPer100: 1.5, sodPer100: 12 },
+                { name: "Azeite extra virgem", grams: 8, kcalPer100: 884, pPer100: 0, cPer100: 0, fPer100: 100, fibPer100: 0, sodPer100: 0 }
               ]
             }
           }
@@ -759,6 +1031,7 @@
             cavalinho: { name: "Remada Cavalinho (Barra T)", unit: "kg", period: "8 sem.", history: [{ label: "S1", value: 45, vol: 1350 }, { label: "S3", value: 48, vol: 1440 }, { label: "S5", value: 52, vol: 1560 }, { label: "S7", value: 55, vol: 1650 }, { label: "S8", value: 57.5, vol: 1725 }] }
           }
         },
+        muscleMap: buildDefaultMuscleMap(),
         bodyAssessments: [
           { date: "15/08/2026", evaluator: "Marina Costa (Nutri)", method: "InBody 770", weight: 89.2, bodyFatPct: 24.8, fatMassKg: 22.1, leanMassTotalKg: 67.1, skeletalMuscleKg: 36.1, almIndex: 8.1, visceralFat: 11, vatCm2: 112, agRatio: 1.12, bmdTotal: 1.21, tScoreLumbar: 0.6, bmrKcal: 1860, waistCm: 96.0, abdomenCm: 99.0, hipCm: 103.5, chestCm: 105.0, armCm: 35.5, thighCm: 57.0, calfCm: 38.0 },
           { date: "15/10/2026", evaluator: "Marina Costa (Nutri)", method: "InBody 770", weight: 85.6, bodyFatPct: 21.2, fatMassKg: 18.1, leanMassTotalKg: 67.5, skeletalMuscleKg: 37.0, almIndex: 8.4, visceralFat: 9, vatCm2: 88, agRatio: 1.01, bmdTotal: 1.22, tScoreLumbar: 0.7, bmrKcal: 1895, waistCm: 92.0, abdomenCm: 94.0, hipCm: 101.0, chestCm: 104.5, armCm: 36.2, thighCm: 57.8, calfCm: 38.2 },
@@ -766,6 +1039,7 @@
         ],
         labs: {
           hasSimulatedNewExam: false,
+          uploadedFiles: buildDefaultUploadedLabs(),
           biomarkers: [
             { id: "glicemia", name: "Glicemia de Jejum", unit: "mg/dL", betterDirection: "lower", labMin: 70, labMax: 99, doctorMin: 75, doctorMax: 88, doctorOwner: "Dra. Camila (Endo)", history: [{ date: "Dez/25", value: 104 }, { date: "Mar/26", value: 101 }, { date: "Jun/26", value: 98 }, { date: "Dez/26", value: 84 }] },
             { id: "hba1c", name: "Hemoglobina Glicada (HbA1c)", unit: "%", betterDirection: "lower", labMin: 4.0, labMax: 5.6, doctorMin: 4.5, doctorMax: 5.4, doctorOwner: "Dra. Camila (Endo)", history: [{ date: "Dez/25", value: 6.2 }, { date: "Mar/26", value: 6.0 }, { date: "Jun/26", value: 5.9 }, { date: "Dez/26", value: 5.3 }] },
@@ -863,6 +1137,50 @@
       if (!raw) return buildInitialState();
       var parsed = JSON.parse(raw);
       if (!parsed || !parsed.auth || !parsed.ui || !parsed.ui.route || !parsed.patient || !parsed.patient.workouts || !parsed.patient.workouts.days) return buildInitialState();
+      if (!parsed.patient.vision360 || !parsed.patient.vision360.cards || !Object.prototype.hasOwnProperty.call(parsed.patient.vision360.cards, "hidratacao")) {
+        var oldV = parsed.patient.vision360 || {};
+        var defV = buildDefaultVision360();
+        defV.bodyModel = oldV.bodyModel || defV.bodyModel;
+        defV.primaryGoal = oldV.primaryGoal || defV.primaryGoal;
+        defV.painZones = Array.isArray(oldV.painZones) ? oldV.painZones : defV.painZones;
+        defV.painEva = typeof oldV.painEva === "number" ? oldV.painEva : defV.painEva;
+        parsed.patient.vision360 = defV;
+      }
+      if (!parsed.patient.fasting) parsed.patient.fasting = buildDefaultFasting();
+      if (typeof parsed.patient.fasting.paused !== "boolean") parsed.patient.fasting.paused = false;
+      if (typeof parsed.patient.fasting.accumulatedMs !== "number") parsed.patient.fasting.accumulatedMs = 0;
+      if (typeof parsed.patient.usesMedications !== "boolean") parsed.patient.usesMedications = true;
+      var phDef = buildDefaultPhysioHome();
+      if (!parsed.patient.physiotherapy.homeExercises) {
+        parsed.patient.physiotherapy.homeExercises = phDef.homeExercises;
+        parsed.patient.physiotherapy.remoteMonitoring = phDef.remoteMonitoring;
+      } else {
+        parsed.patient.physiotherapy.homeExercises.forEach(function (ex, idx) {
+          var fallbackEx = phDef.homeExercises[idx] || phDef.homeExercises[0];
+          if (!ex.category) ex.category = fallbackEx.category;
+          if (!ex.location) ex.location = fallbackEx.location;
+          if (!ex.demoType) ex.demoType = fallbackEx.demoType;
+          if (!ex.videoDuration) ex.videoDuration = fallbackEx.videoDuration;
+          if (!Array.isArray(ex.howToSteps)) ex.howToSteps = fallbackEx.howToSteps;
+        });
+      }
+      if (!parsed.patient.physiotherapy.treatmentPlan) parsed.patient.physiotherapy.treatmentPlan = phDef.treatmentPlan;
+      if (!parsed.patient.nutrition.dailyCalorieHistory) parsed.patient.nutrition.dailyCalorieHistory = buildDefaultDailyCalories();
+      if (!parsed.patient.nutrition.presets.breakfast || !parsed.patient.nutrition.presets.bowl) {
+        var freshNutri = buildInitialState().patient.nutrition;
+        parsed.patient.nutrition.presets = freshNutri.presets;
+      }
+      (parsed.patient.nutrition.mealsToday || []).forEach(function (m) {
+        if (!m.slot) {
+          var tl = String(m.title || "").toLowerCase();
+          if (tl.indexOf("café") !== -1 || tl.indexOf("ovo") !== -1) m.slot = "cafe";
+          else if (tl.indexOf("lanche") !== -1 || tl.indexOf("iogurte") !== -1) m.slot = "lanche";
+          else if (tl.indexOf("jantar") !== -1 || tl.indexOf("salmão") !== -1) m.slot = "jantar";
+          else m.slot = "almoco";
+        }
+      });
+      if (!parsed.patient.muscleMap) parsed.patient.muscleMap = buildDefaultMuscleMap();
+      if (!parsed.patient.labs.uploadedFiles) parsed.patient.labs.uploadedFiles = buildDefaultUploadedLabs();
       return parsed;
     } catch (e) { return buildInitialState(); }
   }
@@ -1011,9 +1329,82 @@
     };
   }
 
+  function computeVision360Stats(state) {
+    var p = state.patient;
+    if (!p.vision360 || !p.vision360.cards || !Object.prototype.hasOwnProperty.call(p.vision360.cards, "hidratacao")) {
+      p.vision360 = buildDefaultVision360();
+    }
+    var v = p.vision360;
+    var order = ["meta", "composicao", "nutricao", "hidratacao", "treino", "fisioterapia", "jejum", "exames", "remedios", "biometria"];
+    var completed = 0;
+    var nextPending = null;
+    for (var i = 0; i < order.length; i++) {
+      var k = order[i];
+      if (v.cards[k]) completed += 1;
+      else if (!nextPending) nextPending = k;
+    }
+    var total = order.length;
+    var pct = Math.round((completed / total) * 100);
+    var goalObj = VISION360_GOALS.find(function (g) { return g.id === v.primaryGoal; }) || VISION360_GOALS[0];
+    var activePains = VISION360_PAIN_ZONES.filter(function (z) { return (v.painZones || []).indexOf(z.id) !== -1; });
+    return {
+      completed: completed,
+      total: total,
+      pct: pct,
+      nextPending: nextPending,
+      goal: goalObj,
+      activePains: activePains,
+      order: order
+    };
+  }
+
+  function computeFastingLive(fasting) {
+    var f = fasting || buildDefaultFasting();
+    var targetH = Number(f.protocolHours) || 24;
+    var runningDelta = (f.active && !f.paused && f.startedAtMs) ? Math.max(0, Date.now() - f.startedAtMs) : 0;
+    var elapsedMs = Math.max(0, (f.accumulatedMs || 0) + runningDelta);
+    var elapsedH = elapsedMs / 3600000;
+    var pct = Math.min(100, Math.round((elapsedH / targetH) * 100));
+    var remMs = Math.max(0, targetH * 3600000 - elapsedMs);
+    var eH = Math.floor(elapsedMs / 3600000);
+    var eM = Math.floor((elapsedMs % 3600000) / 60000);
+    var eS = Math.floor((elapsedMs % 60000) / 1000);
+    var rH = Math.floor(remMs / 3600000);
+    var rM = Math.floor((remMs % 3600000) / 60000);
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var currentPhase = FASTING_PHASES[0];
+    var currentIdx = 0;
+    for (var i = 0; i < FASTING_PHASES.length; i++) {
+      if (elapsedH >= FASTING_PHASES[i].minH) { currentPhase = FASTING_PHASES[i]; currentIdx = i; }
+    }
+    var nextPhase = FASTING_PHASES[currentIdx + 1] || null;
+    var hoursToNextPhase = nextPhase ? Math.max(0, nextPhase.minH - elapsedH) : 0;
+    var proto = FASTING_PROTOCOLS.find(function (pr) { return pr.hours === targetH; }) || FASTING_PROTOCOLS[1];
+    return {
+      active: !!f.active,
+      paused: !!f.paused,
+      targetH: targetH,
+      elapsedMs: elapsedMs,
+      elapsedH: elapsedH,
+      pct: pct,
+      elapsedText: pad(eH) + "h " + pad(eM) + "m " + pad(eS) + "s",
+      elapsedShort: eH + "h " + pad(eM) + "m",
+      remainingText: remMs > 0 ? rH + "h " + pad(rM) + "m restantes" : "Meta atingida!",
+      phase: currentPhase,
+      nextPhase: nextPhase,
+      hoursToNextPhase: hoursToNextPhase,
+      protocol: proto
+    };
+  }
+
   window.EncorpeiData = {
     state: loadState(),
     ALARM_SIGNS: ALARM_SIGNS,
+    FASTING_PROTOCOLS: FASTING_PROTOCOLS,
+    FASTING_PHASES: FASTING_PHASES,
+    FASTING_SCIENCE: FASTING_SCIENCE,
+    VISION360_GOALS: VISION360_GOALS,
+    VISION360_PAIN_ZONES: VISION360_PAIN_ZONES,
     DEMO_ACCOUNTS: DEMO_ACCOUNTS,
     PHYSIO_SIM_MODES: PHYSIO_SIM_MODES,
     EXERCISE_LIBRARY: EXERCISE_LIBRARY,
@@ -1030,6 +1421,8 @@
     computeWeeklyMuscleVolume: computeWeeklyMuscleVolume,
     computeWeightGoalProjection: computeWeightGoalProjection,
     computeClinicalIndices: computeClinicalIndices,
+    computeVision360Stats: computeVision360Stats,
+    computeFastingLive: computeFastingLive,
     formatRange: formatRange
   };
 })();

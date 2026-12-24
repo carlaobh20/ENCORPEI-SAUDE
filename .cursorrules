@@ -1,0 +1,19 @@
+# Encorpei Saúde · Cursor / AI Layout & Architecture Rules
+
+You are working on **Encorpei Saúde** (`encorpei-saude-v2`), a premium Brazilian preventive health, longevity, fitness, nutrition, and real-time medical monitoring platform.
+
+## Core Architecture (Preserve Zero-Build Compatibility)
+- Current repo is static **Vanilla HTML + CSS + JS** (no `package.json`, no React bundler). Preserve this zero-build architecture unless explicitly asked to migrate to Next.js/Vite.
+- Keep `index.html`, `styles.css`, `portal.css`, `app.js`, `portal.js`, `data.js`, `charts.js`, `wearable-h59.js`, and `supabase-client.js` clean, syntax-valid (`node --check`), and cache-busted (`?v=X.Y`).
+- If building a separate React/Next.js module or migrating in the future: use **Tailwind CSS + shadcn/ui + Magic UI / Aceternity UI + Motion** (and **Remotion** in a dedicated video workspace).
+
+## Premium Visual & Layout Rules
+- **Palette:** Dark Midnight Navy (`#0B121B` canvas, `#132030` surface, `#E6C478` champagne gold, `#A7C7DC` ice blue); Light Porcelain (`#EFF3F7` canvas, `#FFFFFF` surface, `#AD822D` brushed gold, `#2F6489` clinical blue, `#0E1824` ink).
+- **Light Mode Strict Rule:** Never drop harsh dark/black cards into Light Mode and never cover subjects with milky white fog scrims. Use crisp light surfaces and directional scrims fading to `0%` over people/monitors.
+- **Layout:** Full-bleed edge-to-edge photography on landing sections; calm asymmetric **Bento Grid** inside the app (1 hero metric, max 3 daily action cards per row, generous spacing, zero visual clutter or badges over faces).
+- **Borders & Elevation:** Subtle `1px` borders (`var(--border)`, `var(--border-gold)` on hero/hover/active), soft diffused shadows, zero neon/cyberpunk glare.
+- **Typography:** Strictly `Plus Jakarta Sans` (display/metrics) + `Inter` (body). Always apply `font-variant-numeric: tabular-nums` (`.tabular`) to metrics, BPM, HRV, weights, and calories. Language: natural Brazilian Portuguese (`pt-BR`), avoid em-dashes (`—`).
+- **Icons:** Lucide-style inline SVGs (`24x24`, `stroke-width="1.9"`, `stroke-linecap="round"`, `stroke-linejoin="round"`). Never use emojis as UI icons.
+- **Hover, Focus & Motion:** Explicit CSS `transition` properties only (never `transition: all`), tactile hover lift/border highlight, accessible `:focus-visible`, and mandatory `@media (prefers-reduced-motion: reduce)` fallbacks.
+- **Responsiveness:** Zero horizontal overflow (`scrollWidth <= innerWidth`) across Desktop (`1440px`), Mobile (`390px`), `.phone-chassis`, and `.phone-chassis-scope`.
+- **Clinical & Security Guardrails:** Preserve LGPD specialty RBAC, keep 1-tap Medical Support + immediate SAMU 192 red-flag triage, and never commit secrets or alter MCP/credentials without explicit user approval.
