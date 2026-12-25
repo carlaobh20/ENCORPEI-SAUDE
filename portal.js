@@ -25,11 +25,9 @@
       heroHeadlineHtml: 'Seu consultório de Cardiologia conectado 24h ao <span style="color:#3AD195;">coração.</span>',
       heroPathLead: 'Escolha como você quer começar na Cardiologia:',
       slides: [
-        { imgDark: "assets/doctor-fullbleed-dark.jpg", imgLight: "assets/doctor-fullbleed-light.jpg", label: "Consultório ao vivo", short: "Consultório", metricText: "ECG Sinusal · 62 bpm", alt: "Cardiologista acompanhando em tempo real exames e ritmo cardíaco" },
-        { imgDark: "assets/pulseira-fullbleed-dark.jpg", imgLight: "assets/pulseira-fullbleed-light.jpg", label: "Pulseira H59 no pulso", short: "Pulseira", metricText: "HRV 64 ms · SpO₂ 98%", alt: "Pulseira biométrica sem tela Encorpei Saúde para cardiologia" },
-        { imgDark: "assets/hero-runner-diagonal.jpg", imgLight: "assets/hero-runner-diagonal-light.jpg", label: "Corrida & Zonas de FC", short: "Corrida", metricText: "Zona 2 · 142 bpm", alt: "Atleta correndo na orla com monitoramento de frequência cardíaca" },
-        { imgDark: "assets/hero-beach.jpg", imgLight: "assets/hero-beach-light.jpg", label: "Caminhada & Prevenção", short: "Prevenção", metricText: "MRPA 122x78 mmHg", alt: "Casal fazendo caminhada ativa na praia" },
-        { imgDark: "assets/hero-tennis.jpg", imgLight: "assets/hero-tennis-light.jpg", label: "Esporte com segurança", short: "Esporte", metricText: "Teto seguro 158 bpm", alt: "Atleta jogando tênis em quadra ensolarada" }
+        { imgDark: "assets/spec-cardio-hero-1.jpg", imgLight: "assets/spec-cardio-hero-1.jpg", label: "Consultório ao vivo", short: "Consultório", metricText: "ECG Sinusal · 62 bpm", alt: "Cardiologista acompanhando em tempo real exames e ritmo cardíaco" },
+        { imgDark: "assets/spec-cardio-hero-2.jpg", imgLight: "assets/spec-cardio-hero-2.jpg", label: "Ciclismo & Zonas de FC", short: "Ciclismo", metricText: "HRV 64 ms · SpO₂ 98%", alt: "Ciclista monitorando frequência cardíaca com pulseira discreta ao amanhecer" },
+        { imgDark: "assets/spec-cardio-hero-3.jpg", imgLight: "assets/spec-cardio-hero-3.jpg", label: "Longevidade ativa 60+", short: "Prevenção", metricText: "MRPA 122x78 mmHg", alt: "Casal ativo correndo leve em parque iluminado pela manhã" }
       ],
       marqueeItems: [
         '<strong>Cardiologia Preventiva</strong> · ECG Derivação I e arritmias',
@@ -42,11 +40,15 @@
       mosaicTitle: "Do atleta à longevidade cardíaca 60+.",
       mosaicSub: "Acompanhe esforço, sono, pressão arterial e exames preventivos em todas as idades.",
       mosaicTiles: [
-        { img: "assets/hero-runner-diagonal.jpg", title: "Ritmo seguro no esporte.", sub: "Prescreva o teto de FC e acompanhe zonas Z1–Z5." },
-        { img: "assets/scene-wide-seniors-gym.jpg", title: "Proteção 60+ todo dia.", sub: "Adesão medicamentosa, pressão validada e modo cuidador." },
-        { img: "assets/scene-wide-nutrition.jpg", title: "Lipídeos e alimentação.", sub: "Impacto da rotina real sobre LDL, ApoB e triglicérides." },
-        { img: "assets/scene-wide-doctor.jpg", title: "Decisão clínica rápida.", sub: "Triagem por exceção em menos de 5 minutos por dia." }
+        { img: "assets/spec-cardio-m1.jpg", title: "MRPA em casa, validada.", sub: "Medidas com manguito separadas da estimativa óptica." },
+        { img: "assets/spec-cardio-m2.jpg", title: "Resistência cardiovascular.", sub: "Prescreva zonas seguras e acompanhe recuperação." },
+        { img: "assets/spec-cardio-m3.jpg", title: "Proteção 60+ todo dia.", sub: "Adesão medicamentosa, vitalidade e modo cuidador." },
+        { img: "assets/spec-cardio-m4.jpg", title: "Decisão clínica rápida.", sub: "Triagem por exceção em menos de 5 minutos por dia." }
       ],
+      secondaryImgDark: "assets/landing-band-macro.jpg",
+      secondaryImgLight: "assets/landing-band-macro-light.jpg",
+      doctorImgDark: "assets/landing-doctor-panel.jpg",
+      doctorImgLight: "assets/landing-doctor-panel-light.jpg",
       phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#3AD195;">Só de coração.</span>',
       phoneLead: 'Sem academia, jejum ou ruído. Apenas as 5 telas que importam para o acompanhamento cardiológico.',
       phoneScreens: [
@@ -65,10 +67,8 @@
       heroPathLead: 'Escolha como você quer começar na Endocrinologia:',
       slides: [
         { imgDark: "assets/app-fasting-dark.jpg", imgLight: "assets/app-fasting-light.jpg", label: "Jejum & Fases 0→48h", short: "Jejum", metricText: "Autofagia · 16h–48h", alt: "Ambiente minimalista de saúde metabólica e jejum guiado" },
-        { imgDark: "assets/scene-wide-doctor.jpg", imgLight: "assets/scene-wide-doctor.jpg", label: "Acompanhamento GLP-1", short: "GLP-1", metricText: "HOMA-IR 1,2 · Ótimo", alt: "Médico endocrinologista acompanhando evolução metabólica com paciente" },
-        { imgDark: "assets/scene-wide-nutrition.jpg", imgLight: "assets/scene-wide-nutrition.jpg", label: "Proteção muscular", short: "Proteína", metricText: "160g P · Meta diária", alt: "Paciente registrando refeição saudável rica em proteínas" },
-        { imgDark: "assets/hero-beach.jpg", imgLight: "assets/hero-beach-light.jpg", label: "Saúde metabólica real", short: "Rotina", metricText: "-6,8 kg · +1,7 kg músculo", alt: "Casal em caminhada ativa ao ar livre" },
-        { imgDark: "assets/app-hero-horizon-dark.jpg", imgLight: "assets/app-hero-horizon-light.jpg", label: "100% no celular", short: "Sem pulseira", metricText: "Zero hardware extra", alt: "Horizonte calmo representando longevidade e metabolismo equilibrado" }
+        { imgDark: "assets/spec-endo-hero-2.jpg", imgLight: "assets/spec-endo-hero-2.jpg", label: "Acompanhamento GLP-1", short: "GLP-1", metricText: "HOMA-IR 1,2 · Ótimo", alt: "Médica endocrinologista analisando evolução metabólica na clínica" },
+        { imgDark: "assets/spec-endo-hero-3.jpg", imgLight: "assets/spec-endo-hero-3.jpg", label: "Energia & Equilíbrio", short: "Rotina", metricText: "-6,8 kg · +1,7 kg músculo", alt: "Mulher saudável em alongamento matinal sob sol suave" }
       ],
       marqueeItems: [
         '<strong>Protocolo GLP-1</strong> · Dose, semana e proteção muscular',
@@ -81,11 +81,19 @@
       mosaicTitle: "Emagrecimento real com saúde e massa magra.",
       mosaicSub: "Una acompanhamento médico, jejum educativo, proteína diária e composição corporal no mesmo fluxo.",
       mosaicTiles: [
-        { img: "assets/app-fasting-dark.jpg", title: "Jejum sem achismo.", sub: "Cronômetro Start/Pausa/Zerar mostrando cada fase metabólica." },
-        { img: "assets/scene-wide-nutrition.jpg", title: "Proteína no alvo.", sub: "Evite perda muscular durante protocolos com GLP-1." },
-        { img: "assets/scene-wide-young-gym.jpg", title: "Composição e força.", sub: "Peso, gordura visceral e DEXA conectados ao treino." },
-        { img: "assets/scene-wide-doctor.jpg", title: "Conduta baseada em dados.", sub: "HOMA-IR, glicemia e adesão em tempo real no consultório." }
+        { img: "assets/app-supplements-dark.jpg", title: "Protocolo & suplementos.", sub: "Acompanhamento semanal de dose, tolerância e rotina." },
+        { img: "assets/spec-endo-m2.jpg", title: "Proteína de verdade.", sub: "Evite perda muscular durante protocolos com GLP-1." },
+        { img: "assets/spec-endo-m3.jpg", title: "Composição DEXA.", sub: "Peso, gordura visceral e massa magra em destaque." },
+        { img: "assets/spec-endo-m4.jpg", title: "Biomarcadores limpos.", sub: "HOMA-IR, glicemia e HbA1c lidos por IA." }
       ],
+      fastingPhaseImages: [
+        { dark: "assets/app-hydration-dark.jpg", light: "assets/app-hydration-light.jpg" },
+        { dark: "assets/app-hero-horizon-dark.jpg", light: "assets/app-hero-horizon-light.jpg" },
+        { dark: "assets/spec-endo-p3.jpg", light: "assets/spec-endo-p3.jpg" },
+        { dark: "assets/spec-endo-p4.jpg", light: "assets/spec-endo-p4.jpg" }
+      ],
+      doctorImgDark: "assets/spec-endo-doc.jpg",
+      doctorImgLight: "assets/spec-endo-doc.jpg",
       phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#5BA4E6;">Foco metabólico.</span>',
       phoneLead: 'Funciona 100% no celular do paciente, sem pulseira, com as telas exatas para Endocrinologia.',
       phoneScreens: [
@@ -103,11 +111,9 @@
       heroHeadlineHtml: 'Cardápio real, foto do prato por IA e adesão <span style="color:#E6C478;">diária.</span>',
       heroPathLead: 'Escolha como você quer começar na Nutrição:',
       slides: [
-        { imgDark: "assets/meal-salmon-dark.jpg", imgLight: "assets/meal-salmon.jpg", label: "Foto do Prato IA", short: "Almoço", metricText: "48g P · 590 kcal", alt: "Prato gourmet de salmão grelhado lido por inteligência artificial" },
-        { imgDark: "assets/scene-wide-nutrition.jpg", imgLight: "assets/scene-wide-nutrition.jpg", label: "Sem planilhas chatas", short: "Rotina", metricText: "Scan em 2 segundos", alt: "Mulher fotografando prato saudável em casa" },
-        { imgDark: "assets/meal-breakfast.jpg", imgLight: "assets/meal-breakfast-light.jpg", label: "Café da manhã", short: "Café", metricText: "28g P · 420 kcal", alt: "Café da manhã equilibrado com ovos, abacate e frutas" },
-        { imgDark: "assets/meal-bowl.jpg", imgLight: "assets/meal-bowl-light.jpg", label: "Lanche pós-treino", short: "Lanche", metricText: "26g P · 310 kcal", alt: "Bowl de iogurte grego com mirtilos e castanhas" },
-        { imgDark: "assets/app-hydration-dark.jpg", imgLight: "assets/app-hydration-light.jpg", label: "Água calibrada", short: "Água", metricText: "2.400 / 2.800 ml", alt: "Hidratação diária em vidro minimalista" }
+        { imgDark: "assets/spec-nutri-hero-1.jpg", imgLight: "assets/spec-nutri-hero-1.jpg", label: "Consultório vivo", short: "Consultório", metricText: "Cardápio personalizado", alt: "Nutricionista clínica organizando alimentos frescos em estúdio luminoso" },
+        { imgDark: "assets/spec-nutri-hero-2.jpg", imgLight: "assets/spec-nutri-hero-2.jpg", label: "Gastronomia & Saúde", short: "Prato Real", metricText: "48g P · 590 kcal", alt: "Robalo grelhado com purê de abóbora e abacate em cerâmica artesanal" },
+        { imgDark: "assets/spec-nutri-hero-3.jpg", imgLight: "assets/spec-nutri-hero-3.jpg", label: "Foto do Prato IA", short: "Scan IA", metricText: "Scan em 2 segundos", alt: "Mulher fotografando bowl colorido saudável em cozinha clara" }
       ],
       marqueeItems: [
         '<strong>Foto do Prato com IA</strong> · Café, Almoço, Lanche e Jantar',
@@ -120,11 +126,19 @@
       mosaicTitle: "Comida de verdade que o paciente realmente registra.",
       mosaicSub: "Substitua cadernos e PDFs esquecidos por um diário visual elegante com leitura automática de macros.",
       mosaicTiles: [
-        { img: "assets/scene-wide-nutrition.jpg", title: "Fotografou, somou.", sub: "A IA reconhece os alimentos e estima proteína e calorias." },
-        { img: "assets/meal-salmon-dark.jpg", title: "4 refeições visuais.", sub: "Café, almoço, lanche e jantar organizados no dia." },
-        { img: "assets/scene-wide-young-gym.jpg", title: "Foco em resultado.", sub: "Peso, medidas e composição ligados à adesão alimentar." },
-        { img: "assets/scene-wide-doctor.jpg", title: "Retorno muito mais rico.", sub: "Chegue à consulta sabendo a semana real do paciente." }
+        { img: "assets/spec-nutri-m1.jpg", title: "Ingredientes reais.", sub: "Foco em densidade nutricional e prazer ao comer." },
+        { img: "assets/spec-nutri-m2.jpg", title: "Rotina possível em casa.", sub: "Sugestões práticas para o dia a dia da família." },
+        { img: "assets/spec-nutri-m3.jpg", title: "Retorno muito mais rico.", sub: "Chegue à consulta sabendo a semana real do paciente." },
+        { img: "assets/spec-nutri-m4.jpg", title: "Hidratação & micronutrientes.", sub: "Água calibrada ao peso, fibras e rotina sem culpa." }
       ],
+      dishes: [
+        { img: "assets/spec-nutri-d1.jpg", title: "Café da manhã", macros: "28g P · 410 kcal" },
+        { img: "assets/spec-nutri-d2.jpg", title: "Almoço proteico", macros: "46g P · 560 kcal" },
+        { img: "assets/spec-nutri-d3.jpg", title: "Lanche pós-treino", macros: "25g P · 320 kcal" },
+        { img: "assets/spec-nutri-d4.jpg", title: "Jantar leve", macros: "40g P · 430 kcal" }
+      ],
+      doctorImgDark: "assets/spec-nutri-doc.jpg",
+      doctorImgLight: "assets/spec-nutri-doc.jpg",
       phoneTitleHtml: 'O app do seu paciente.<br/><span class="saude-grad">Visual e simples.</span>',
       phoneLead: 'Sem pulseira, sem complicação. As 5 telas exatas para aumentar a adesão ao seu plano alimentar.',
       phoneScreens: [
@@ -143,10 +157,8 @@
       heroPathLead: 'Escolha como você quer começar na Fisioterapia:',
       slides: [
         { imgDark: "assets/app-physio-dark.jpg", imgLight: "assets/app-physio-light.jpg", label: "Clínica + Casa", short: "Tratamento", metricText: "6 / 12 sessões · Fase 2", alt: "Estúdio moderno de fisioterapia e mobilidade" },
-        { imgDark: "assets/scene-wide-seniors-gym.jpg", imgLight: "assets/scene-wide-seniors-gym.jpg", label: "Autonomia & Mobilidade", short: "Mobilidade", metricText: "ADM 168° / 180°", alt: "Pacientes ativos praticando exercícios de mobilidade" },
-        { imgDark: "assets/hero-beach.jpg", imgLight: "assets/hero-beach-light.jpg", label: "Retorno sem dor", short: "Recuperação", metricText: "Dor EVA 2 / 10", alt: "Casal caminhando sem dor na praia" },
-        { imgDark: "assets/hero-gym.jpg", imgLight: "assets/hero-gym-light.jpg", label: "Transição segura", short: "Fortalecimento", metricText: "Assimetria 4% ✓", alt: "Atleta realizando fortalecimento controlado" },
-        { imgDark: "assets/scene-wide-doctor.jpg", imgLight: "assets/scene-wide-doctor.jpg", label: "Acompanhamento remoto", short: "Remoto", metricText: "100% no celular", alt: "Fisioterapeuta acompanhando evolução do paciente" }
+        { imgDark: "assets/spec-fisio-hero-2.jpg", imgLight: "assets/spec-fisio-hero-2.jpg", label: "Mobilidade guiada", short: "Ombro", metricText: "ADM 168° / 180°", alt: "Fisioterapeuta orientando exercício de mobilidade com elástico" },
+        { imgDark: "assets/spec-fisio-hero-3.jpg", imgLight: "assets/spec-fisio-hero-3.jpg", label: "Coluna & Controle", short: "Reformer", metricText: "Dor EVA 2 / 10", alt: "Mulher ativa praticando controle motor em Pilates Reformer" }
       ],
       marqueeItems: [
         '<strong>Plano de tratamento completo</strong> · Diagnóstico, fase e sessões',
@@ -159,11 +171,13 @@
       mosaicTitle: "O paciente continua o tratamento em casa — do jeito certo.",
       mosaicSub: "Chega de exercícios passados no papel ou no WhatsApp. Entregue um portal clínico visual com a marca da sua clínica.",
       mosaicTiles: [
-        { img: "assets/app-physio-dark.jpg", title: "Clínica e casa juntas.", sub: "Você e o paciente acompanham fase, sessões e técnicas." },
-        { img: "assets/scene-wide-seniors-gym.jpg", title: "Fácil para todas as idades.", sub: "Apenas 4 abas limpas, letras grandes e vídeo em 1 toque." },
-        { img: "assets/hero-gym.jpg", title: "Retorno seguro ao treino.", sub: "Publique restrições biomecânicas direto para o personal." },
-        { img: "assets/scene-wide-doctor.jpg", title: "Evolução comprovada.", sub: "Mostre o ganho de ADM e queda da dor EVA sessão a sessão." }
+        { img: "assets/spec-fisio-m1.jpg", title: "Terapia manual e protocolo.", sub: "Você e o paciente acompanham fase, sessões e técnicas." },
+        { img: "assets/spec-fisio-m2.jpg", title: "Vídeos fáceis em casa.", sub: "Apenas 4 abas limpas, letras grandes e execução guiada." },
+        { img: "assets/spec-fisio-m3.jpg", title: "Retorno sem dor.", sub: "Acompanhe a evolução da reabilitação até voltar à rua." },
+        { img: "assets/spec-fisio-m4.jpg", title: "Amplitude comprovada.", sub: "Mostre o ganho de ADM e queda da dor EVA sessão a sessão." }
       ],
+      doctorImgDark: "assets/spec-fisio-doc.jpg",
+      doctorImgLight: "assets/spec-fisio-doc.jpg",
       phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#D98A63;">4 abas, zero ruído.</span>',
       phoneLead: 'Sem dieta, sem jejum, sem pulseira. Apenas tratamento, vídeos guiados, evolução de dor e contato com você.',
       phoneScreens: [
@@ -180,11 +194,9 @@
       heroHeadlineHtml: 'Treinos de alto nível, cargas reais e <span style="color:#8DA4FF;">resultado.</span>',
       heroPathLead: 'Escolha como você quer começar no Personal Trainer:',
       slides: [
-        { imgDark: "assets/hero-gym.jpg", imgLight: "assets/hero-gym-light.jpg", label: "Treino na academia", short: "Academia", metricText: "70 aparelhos reais", alt: "Atleta realizando treino de força em academia moderna" },
-        { imgDark: "assets/hero-basketball.jpg", imgLight: "assets/hero-basketball-light.jpg", label: "Performance & Potência", short: "Basquete", metricText: "ACWR 1,08 · Ótimo", alt: "Jovem jogando basquete com alta performance" },
-        { imgDark: "assets/hero-runner-diagonal.jpg", imgLight: "assets/hero-runner-diagonal-light.jpg", label: "Resistência & Cardio", short: "Corrida", metricText: "Progressão +14%", alt: "Corredor em ritmo forte na orla" },
-        { imgDark: "assets/hero-tennis.jpg", imgLight: "assets/hero-tennis-light.jpg", label: "Agilidade & Mobilidade", short: "Tênis", metricText: "PRs monitorados", alt: "Atleta jogando tênis em quadra" },
-        { imgDark: "assets/scene-wide-young-gym.jpg", imgLight: "assets/scene-wide-young-gym.jpg", label: "Alunos engajados", short: "Comunidade", metricText: "100% no celular", alt: "Jovens treinando juntos em academia clara" }
+        { imgDark: "assets/spec-pers-hero-1.jpg", imgLight: "assets/spec-pers-hero-1.jpg", label: "Força & Orientação", short: "Estúdio", metricText: "70 aparelhos reais", alt: "Personal trainer orientando aluno em academia boutique escura" },
+        { imgDark: "assets/spec-pers-hero-2.jpg", imgLight: "assets/spec-pers-hero-2.jpg", label: "Potência & Técnica", short: "Agachamento", metricText: "ACWR 1,08 · Ótimo", alt: "Atleta realizando agachamento livre controlado em estúdio de força" },
+        { imgDark: "assets/spec-pers-hero-3.jpg", imgLight: "assets/spec-pers-hero-3.jpg", label: "Velocidade & Performance", short: "Pista", metricText: "Progressão +14%", alt: "Velocista arrancando em pista arquitetônica ao entardecer" }
       ],
       marqueeItems: [
         '<strong>70 aparelhos de academia</strong> · Ficha semanal em segundos',
@@ -197,11 +209,15 @@
       mosaicTitle: "Sua consultoria com visual de app internacional.",
       mosaicSub: "Entregue fichas, gráficos de progressão e acompanhamento profissional com a sua própria marca.",
       mosaicTiles: [
-        { img: "assets/scene-wide-young-gym.jpg", title: "Feito para a academia.", sub: "Séries, drop-sets, descanso e cargas registrados em 1 toque." },
-        { img: "assets/hero-basketball.jpg", title: "Performance mensurável.", sub: "ACWR e volume semanal para evoluir sem overtraining." },
-        { img: "assets/scene-wide-seniors-gym.jpg", title: "Do iniciante ao 60+.", sub: "Segurança biomecânica integrada à fisioterapia." },
-        { img: "assets/scene-wide-nutrition.jpg", title: "Apoio nutricional simples.", sub: "Meta proteica visível sem invadir exames médicos privados." }
+        { img: "assets/spec-pers-m1.jpg", title: "Feito para a academia.", sub: "Séries, drop-sets, descanso e cargas registrados em 1 toque." },
+        { img: "assets/spec-pers-m2.jpg", title: "Alunos mais engajados.", sub: "Comemore recordes pessoais direto no celular do aluno." },
+        { img: "assets/spec-pers-m3.jpg", title: "Performance mensurável.", sub: "ACWR e volume semanal para evoluir sem overtraining." },
+        { img: "assets/spec-pers-m4.jpg", title: "Do iniciante ao 55+.", sub: "Segurança biomecânica integrada à fisioterapia." }
       ],
+      secondaryImgDark: "assets/landing-person-phone.jpg",
+      secondaryImgLight: "assets/landing-person-phone-light.jpg",
+      doctorImgDark: "assets/spec-pers-doc.jpg",
+      doctorImgLight: "assets/spec-pers-doc.jpg",
       phoneTitleHtml: 'O app do seu aluno.<br/><span style="color:#8DA4FF;">Pura performance.</span>',
       phoneLead: 'Sem pulseira obrigatória, sem exames sigilosos. As 5 telas exatas para fidelizar seus alunos todos os meses.',
       phoneScreens: [
@@ -808,7 +824,9 @@
     var physioKey = s.ui.landingPhysioMode || "treino";
     var physio = Data.PHYSIO_SIM_MODES[physioKey] || Data.PHYSIO_SIM_MODES.treino;
     var specAccent = isLight && pack.accent === "#E6C478" ? "#9E7322" : pack.accent;
-    var secondaryImg = isLight ? pack.heroSecondaryLight : pack.heroSecondaryDark;
+    var secondaryImg = content.secondaryImgDark
+      ? (isLight ? (content.secondaryImgLight || content.secondaryImgDark) : content.secondaryImgDark)
+      : (isLight ? pack.heroSecondaryLight : pack.heroSecondaryDark);
     var otherKeys = Object.keys(Data.SPECIALTY_PATIENT_PACKS).filter(function (k) { return k !== specKey; });
 
     /* NAV WITH ALL-6 VERTICAL SWITCHER */
@@ -1005,20 +1023,16 @@
               '<p class="strip-header-sub">O paciente acompanha insulina, queima de gordura, autofagia e cetose em tempo real, integrado ao protocolo GLP-1.</p>' +
             '</div>' +
             '<div class="spec-endo-grid">' +
-              fastPhases.map(function (ph) {
-                return '<article class="spec-endo-card reveal-on-scroll"><div class="spec-endo-photo"><img src="' + (isLight ? ph.imgLight : ph.imgDark) + '" alt="' + esc(ph.title) + '"><span class="spec-endo-badge">' + esc(ph.badge) + '</span></div><div class="spec-endo-body"><h3>' + esc(ph.title) + '</h3><p>' + esc(ph.summary || ph.bodyHappening) + '</p>' + Charts.renderFastingMetabolicPulse(ph, ph.minH, isLight) + '</div></article>';
+              fastPhases.map(function (ph, phIdx) {
+                var phPair = (content.fastingPhaseImages && content.fastingPhaseImages[phIdx]) || { dark: ph.imgDark, light: ph.imgLight };
+                return '<article class="spec-endo-card reveal-on-scroll"><div class="spec-endo-photo"><img src="' + (isLight ? phPair.light : phPair.dark) + '" alt="' + esc(ph.title) + '"><span class="spec-endo-badge">' + esc(ph.badge) + '</span></div><div class="spec-endo-body"><h3>' + esc(ph.title) + '</h3><p>' + esc(ph.summary || ph.bodyHappening) + '</p>' + Charts.renderFastingMetabolicPulse(ph, ph.minH, isLight) + '</div></article>';
               }).join("") +
             '</div>' +
           '</div>' +
         '</section>';
     } else if (specKey === "nutricionista") {
       var nutriTotals = Data.computeNutritionTotals(s);
-      var dishes = [
-        { img: isLight ? "assets/meal-breakfast-light.jpg" : "assets/meal-breakfast.jpg", title: "Café da manhã", macros: "28g P · 420 kcal" },
-        { img: isLight ? "assets/meal-salmon.jpg" : "assets/meal-salmon-dark.jpg", title: "Almoço executivo", macros: "48g P · 590 kcal" },
-        { img: isLight ? "assets/meal-bowl-light.jpg" : "assets/meal-bowl.jpg", title: "Lanche pós-treino", macros: "26g P · 310 kcal" },
-        { img: isLight ? "assets/meal-chicken.jpg" : "assets/meal-chicken-dark.jpg", title: "Jantar leve", macros: "42g P · 460 kcal" }
-      ];
+      var dishes = content.dishes || [];
       signatureHtml =
         '<section class="culinary-editorial-band" id="destaque">' +
           '<div class="culinary-editorial-inner">' +
@@ -1077,7 +1091,7 @@
     }
 
     /* ACT 6: FULL-BLEED CINEMATIC DOCTOR-AT-DESKTOP STAGE + LGPD RBAC BAND */
-    var doctorDesktopImg = isLight ? "assets/doctor-fullbleed-light.jpg" : "assets/doctor-fullbleed-dark.jpg";
+    var doctorDesktopImg = isLight ? (content.doctorImgLight || content.doctorImgDark) : content.doctorImgDark;
     var doctorHtml =
       '<section class="doctor-cinema-section" id="profissionais">' +
         '<div class="cinema-full-band doctor-cinema-band">' +
