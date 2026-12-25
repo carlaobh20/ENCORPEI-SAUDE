@@ -156,9 +156,28 @@
     );
   }
 
+  function getPatientExp() {
+    return Data.getPatientExperienceConfig ? Data.getPatientExperienceConfig(Data.state) : {
+      origin: "b2c", scope: "completo", isFocused: false, specialty: "cardiologista",
+      pack: null, allowedPages: PATIENT_NAV.map(function (n) { return n.id; }),
+      hasWearable: true, scopeLabel: "Encorpei Saúde · B2C Completo (360º)"
+    };
+  }
+
+  function syncVerticalUrl(verticalKey) {
+    try {
+      var isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      var pack = verticalKey !== "b2c" && Data.SPECIALTY_PATIENT_PACKS ? Data.SPECIALTY_PATIENT_PACKS[verticalKey] : null;
+      var target = isLocal
+        ? (pack ? "/index.html?para=" + encodeURIComponent(pack.slug) : "/index.html")
+        : (pack ? pack.path : "/");
+      window.history.pushState({ vertical: verticalKey }, "", target);
+    } catch (err) {}
+  }
+
   function openMobileSheet() {
-    var s = Data.state, root = getSheetRoot();
-    var extraItems = [
+    var s = Data.state, root = getSheetRoot(), exp = getPatientExp();
+    var allExtra = [
       { id: "fisioterapia", label: "Fisioterapia & Tratamento", sub: "Plano clínico, vídeos de execução e acompanhamento remoto", icon: "physio" },
       { id: "treinos", label: "Treinos e Aparelhos", sub: "Ficha semanal, cargas, descanso e PRs", icon: "dumbbell" },
       { id: "corpo", label: "Corpo, Peso & Músculos", sub: "Peso, gordura %, mapa muscular, meta e DEXA IA", icon: "body" },
@@ -167,6 +186,7 @@
       { id: "pulseira", label: "Pulseira H59, ECG e Vitais", sub: "FC, ECG, Zonas Z1-Z5, HRV, SpO2 e Sono", icon: "watch" },
       { id: "bemestar", label: "Médico, Equipe e Privacidade (LGPD)", sub: "Suporte 3 níveis, cuidador e permissões", icon: "heart" }
     ];
+    var extraItems = allExtra.filter(function (it) { return exp.allowedPages.indexOf(it.id) !== -1; });
     root.innerHTML =
       '<div class="mobile-sheet" role="dialog" aria-modal="true"><div class="sheet-handle"></div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 class="section-title">Todos os módulos</h2><button type="button" class="btn btn-subtle btn-sm" data-action="close-sheet">Fechar</button></div>' +
@@ -183,8 +203,9 @@
   function openProMobileSheet() {
     var s = Data.state, root = getSheetRoot();
     var extraItems = [
+      { id: "alertas", label: "Alertas e Regras", sub: "Triagem clínica e operacional", icon: "bell" },
       { id: "protocolos", label: "Protocolos e Padrões", sub: "Alvos clínicos pré-configurados", icon: "sliders" },
-      { id: "clinica", label: "Clínica e White-Label", sub: "Co-branding e estoque H59", icon: "building" }
+      { id: "clinica", label: "Clínica e White-Label", sub: "Marca própria, logo e estoque H59", icon: "building" }
     ];
     root.innerHTML =
       '<div class="mobile-sheet" role="dialog" aria-modal="true"><div class="sheet-handle"></div>' +
@@ -208,28 +229,97 @@
     });
   }
 
+  function syncWlDraftFromForm() {
+    var s = Data.state;
+    var nEl = document.getElementById("wl-name-input");
+    var tgEl = document.getElementById("wl-tagline-input");
+    var slEl = document.getElementById("wl-slug-input");
+    var ivEl = document.getElementById("wl-invite-input");
+    if (nEl && nEl.value.trim()) {
+      s.clinic.customBrandName = nEl.value.trim();
+      if (s.clinic.whiteLabelEnabled) s.clinic.name = s.clinic.customBrandName;
+    }
+    if (tgEl) s.clinic.customTagline = tgEl.value.trim();
+    if (slEl && slEl.value.trim()) {
+      s.clinic.customSlug = Data.sanitizeBrandSlug(slEl.value.trim());
+      s.clinic.customDomain = "app." + s.clinic.customSlug + ".com.br";
+    }
+    if (ivEl && ivEl.value.trim()) s.clinic.inviteCode = ivEl.value.trim().toUpperCase();
+  }
+
+  function renderBrandMarkHtml(brand, size) {
+    var s = size || 28;
+    if (!brand || !brand.isWhiteLabel) {
+      return '<img src="assets/logos/logo-09.jpg" alt="Encorpei Saúde" />';
+    }
+    if (brand.logoDataUrl) {
+      return '<img src="' + esc(brand.logoDataUrl) + '" alt="' + esc(brand.name) + '" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />';
+    }
+    var fs = Math.max(9, Math.round(s * 0.38));
+    return '<span class="wl-mono-inline" style="background:' + esc(brand.accent) + ';font-size:' + fs + 'px;">' + esc(brand.initials || "MC") + '</span>';
+  }
+
+  function renderWlPatientStripHtml() {
+    var s = Data.state, brand = Data.getActiveBrand(s), exp = getPatientExp();
+    if (!brand.isWhiteLabel && !s.ui.wlPreviewReturnPro && exp.origin !== "b2b") return "";
+    var mark = brand.isWhiteLabel
+      ? (brand.logoDataUrl
+          ? '<span class="wl-logo-medallion" style="width:26px;height:26px;border-color:' + esc(brand.accent) + ';"><img src="' + esc(brand.logoDataUrl) + '" alt="" /></span>'
+          : '<span class="wl-mono-medallion" style="width:26px;height:26px;background:' + esc(brand.accent) + ';font-size:10px;">' + esc(brand.initials) + '</span>')
+      : '<span class="wl-logo-medallion" style="width:26px;height:26px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>';
+    var subParts = [];
+    if (brand.isWhiteLabel && brand.showPoweredBy) subParts.push("Tecnologia Encorpei Saúde");
+    if (exp.origin === "b2b") subParts.push(exp.hasWearable ? "Pulseira H59 habilitada" : "100% no celular (sem pulseira)");
+    var scopeToggleHtml = exp.origin === "b2b"
+      ? '<div class="segmented" role="group" aria-label="Alternar escopo do paciente"><button type="button" class="segmented-btn ' + (exp.isFocused ? "is-active" : "") + '" data-action="set-clinic-scope" data-value="focado">Focado</button><button type="button" class="segmented-btn ' + (!exp.isFocused ? "is-active" : "") + '" data-action="set-clinic-scope" data-value="completo">360º</button></div>'
+      : '';
+    return (
+      '<div class="wl-patient-strip">' +
+        '<div class="wl-patient-strip-left">' +
+          mark +
+          '<div>' +
+            '<div class="wl-patient-strip-title">' + (exp.origin === "b2b" ? ('Visão do Paciente · <strong>' + esc(exp.pack.label) + '</strong>' + (brand.isWhiteLabel ? ' · ' + esc(brand.name) : '')) : (brand.isWhiteLabel ? 'Acompanhamento exclusivo · <strong>' + esc(brand.name) + '</strong>' : 'Prévia Encorpei Saúde (B2C · Não White-Label)')) + '</div>' +
+            (subParts.length ? '<div class="wl-patient-strip-sub">' + esc(subParts.join(" · ")) + '</div>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          scopeToggleHtml +
+          (s.ui.wlPreviewReturnPro ? '<button type="button" class="btn btn-subtle btn-sm" data-action="return-wl-studio">← Voltar ao Painel</button>' : '') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function applyThemeFromClinic() {
-    var s = Data.state, c = s.clinic;
+    var s = Data.state, brand = Data.getActiveBrand(s);
     var isLight = s.ui.theme === "light";
     if (isLight) document.documentElement.setAttribute("data-theme", "light");
     else document.documentElement.removeAttribute("data-theme");
 
-    // Apply custom clinic accent only if user chose a non-default brand color
-    var isDefaultGold = c.accent === "#D4AF6A" || c.accent === "#D9B46B" || c.accent === "#E8CF96";
-    if (isDefaultGold) {
+    // Apply custom clinic accent only when White-Label is active with a non-default brand color
+    var isDefaultGold = brand.accent === "#D4AF6A" || brand.accent === "#D9B46B" || brand.accent === "#E8CF96";
+    if (!brand.isWhiteLabel || isDefaultGold) {
       document.documentElement.style.removeProperty("--accent");
       document.documentElement.style.removeProperty("--accent-hover");
       document.documentElement.style.removeProperty("--accent-soft");
     } else {
-      document.documentElement.style.setProperty("--accent", c.accent);
-      document.documentElement.style.setProperty("--accent-hover", c.accentHover);
-      document.documentElement.style.setProperty("--accent-soft", c.accentSoft);
+      document.documentElement.style.setProperty("--accent", brand.accent);
+      document.documentElement.style.setProperty("--accent-hover", brand.accentHover);
+      document.documentElement.style.setProperty("--accent-soft", brand.accentSoft);
+    }
+    var markSlot = document.getElementById("brand-mark-slot");
+    if (markSlot) {
+      markSlot.classList.toggle("is-wl", brand.isWhiteLabel);
+      markSlot.innerHTML = renderBrandMarkHtml(brand, 28);
     }
     var brandEl = document.getElementById("brand-name");
     if (brandEl) {
-      if (c.name === "Encorpei Saúde") brandEl.innerHTML = 'Encorpei <span class="saude-grad">Saúde</span>';
-      else brandEl.textContent = c.name;
+      if (!brand.isWhiteLabel) brandEl.innerHTML = 'Encorpei <span class="saude-grad">Saúde</span>';
+      else brandEl.textContent = brand.name;
     }
+    document.title = brand.isWhiteLabel
+      ? brand.name + " · Saúde 360º"
+      : "Encorpei Saúde · Seja o CEO da sua própria saúde";
   }
 
   function syncPortfolioLivePatient() {
@@ -283,6 +373,17 @@
 
   function renderPatientTabBarHtml() {
     var cur = Data.state.ui.patientPage;
+    var exp = getPatientExp();
+    if (exp.isFocused && exp.pack) {
+      var tabs = exp.pack.dockTabs || ["hoje", "bemestar"];
+      var needsMore = exp.allowedPages.some(function (pg) { return tabs.indexOf(pg) === -1; });
+      var moreActive = needsMore && tabs.indexOf(cur) === -1;
+      var iconByPage = { hoje: "grid", pulseira: "watch", exames: "lab", remedios: "pill", bemestar: "heart", jejum: "clock", nutricao: "meal", corpo: "body", fisioterapia: "physio", treinos: "dumbbell" };
+      return tabs.map(function (pg) {
+        var lbl = (exp.pack.patientTabLabels && exp.pack.patientTabLabels[pg]) || pg;
+        return '<button type="button" class="mnav-btn ' + (cur === pg ? "is-active" : "") + '" data-patient-page="' + pg + '">' + (ICONS[iconByPage[pg]] || ICONS.grid) + '<span>' + esc(lbl) + '</span></button>';
+      }).join("") + (needsMore ? '<button type="button" class="mnav-btn ' + (moreActive ? "is-active" : "") + '" data-action="open-mobile-sheet">' + ICONS.more + '<span>Mais</span></button>' : '');
+    }
     var v360 = Data.computeVision360Stats(Data.state);
     var isMoreActive = ["fisioterapia", "treinos", "corpo", "exames", "remedios", "pulseira", "bemestar"].indexOf(cur) !== -1;
     var r = 20, circ = 2 * Math.PI * r, dashOff = circ * (1 - v360.pct / 100);
@@ -304,8 +405,13 @@
   }
 
   function renderProTabBarHtml() {
-    var cur = Data.state.ui.proPage, isMoreActive = ["protocolos", "clinica"].indexOf(cur) !== -1;
-    var tabs = [{ id: "mesa", label: "Mesa", icon: "home" }, { id: "pacientes", label: "Pacientes", icon: "users" }, { id: "prontuario", label: "Prontuário", icon: "record" }, { id: "alertas", label: "Alertas", icon: "bell" }];
+    var cur = Data.state.ui.proPage, isMoreActive = ["alertas", "protocolos"].indexOf(cur) !== -1;
+    var tabs = [
+      { id: "mesa", label: "Mesa", icon: "home" },
+      { id: "pacientes", label: "Pacientes", icon: "users" },
+      { id: "prontuario", label: "Prontuário", icon: "record" },
+      { id: "clinica", label: "White-Label", icon: "building" }
+    ];
     return tabs.map(function (t) { return '<button type="button" class="mnav-btn ' + (cur === t.id ? "is-active" : "") + '" data-pro-page="' + t.id + '">' + ICONS[t.icon] + '<span>' + t.label + '</span></button>'; }).join("") +
       '<button type="button" class="mnav-btn ' + (isMoreActive ? "is-active" : "") + '" data-action="open-pro-mobile-sheet">' + ICONS.more + '<span>Mais</span></button>';
   }
@@ -316,15 +422,19 @@
     shell.classList.toggle("mobile-sim", (s.ui.route === "patient" || s.ui.route === "pro") && s.ui.mobileSim);
 
     if (s.ui.route === "patient") {
-      var p = s.patient, outCount = p.labs.biomarkers.filter(function (b) { return !Data.evaluateBiomarker(b).inDoctorRange; }).length;
+      var p = s.patient, exp = getPatientExp(), outCount = p.labs.biomarkers.filter(function (b) { return !Data.evaluateBiomarker(b).inDoctorRange; }).length;
       var careMode = s.ui.patientCareMode || "team";
       var v360Side = Data.computeVision360Stats(s);
       var fLiveSide = Data.computeFastingLive(p.fasting);
       var physListSide = (p.physiotherapy && p.physiotherapy.homeExercises) || [];
       var physDoneSide = physListSide.filter(function (ex) { return ex.doneToday; }).length;
+      var visibleNav = PATIENT_NAV.filter(function (it) { return exp.allowedPages.indexOf(it.id) !== -1; });
+      var profileSub = exp.hasWearable
+        ? ("Pulseira H59 · " + p.wearable.battery + "%")
+        : (exp.isFocused ? (exp.pack.label + " · Focado") : "100% no celular");
       sidebar.innerHTML =
-        '<div class="sidebar-profile"><span class="avatar-circle">' + esc(p.initials) + '</span><div><div class="sidebar-profile-name">' + esc(p.name.split(" ").slice(0, 2).join(" ")) + '</div><div class="sidebar-profile-sub">Pulseira H59 · ' + p.wearable.battery + '%</div></div></div>' +
-        '<nav class="nav-list">' + PATIENT_NAV.map(function (item) {
+        '<div class="sidebar-profile"><span class="avatar-circle">' + esc(p.initials) + '</span><div><div class="sidebar-profile-name">' + esc(p.name.split(" ").slice(0, 2).join(" ")) + '</div><div class="sidebar-profile-sub">' + esc(profileSub) + '</div></div></div>' +
+        '<nav class="nav-list">' + visibleNav.map(function (item) {
           var badge = item.id === "visao360"
             ? '<span class="nav-pct-badge tabular">' + v360Side.pct + '%</span>'
             : (item.id === "jejum" && fLiveSide.active
@@ -336,20 +446,27 @@
         }).join("") + '</nav>' +
         '<div class="sidebar-support-box">' +
           '<button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-action="open-medical-support">Suporte Médico · 1 toque</button>' +
-          '<div class="sidebar-footer" style="padding:8px 2px 0;border-top:none;"><div>' + (careMode === "team" ? 'Equipe ativa: ' + p.careTeam.length + ' especialistas' : 'Modo Autônomo (B2C)') + '</div><div>LGPD · Consentimento ativo</div></div>' +
+          '<div class="sidebar-footer" style="padding:8px 2px 0;border-top:none;"><div>' + esc(exp.isFocused ? exp.scopeLabel : (careMode === "team" ? "Equipe ativa: " + p.careTeam.length + " especialistas" : "Modo Autônomo (B2C)")) + '</div><div>LGPD · Consentimento ativo</div></div>' +
         '</div>';
       mnav.innerHTML = renderPatientTabBarHtml();
+      mnav.classList.toggle("is-4-cols", exp.isFocused && exp.allowedPages.length === 4);
       return;
     }
 
     var sp = s.specialties[s.ui.proSpecialty], pendingAlerts = s.alerts.filter(function (a) { return !a.reviewed; }).length;
+    var activeBrand = Data.getActiveBrand(s);
     sidebar.innerHTML =
       '<div class="sidebar-profile"><span class="avatar-circle">' + esc(sp.doctorName.replace("Dr. ", "").replace("Dra. ", "").split(" ").map(function (w) { return w[0]; }).slice(0, 2).join("")) + '</span><div><div class="sidebar-profile-name">' + esc(sp.doctorName) + '</div><div class="sidebar-profile-sub">' + esc(sp.label) + ' · RBAC</div></div></div>' +
       '<nav class="nav-list">' + PRO_NAV.map(function (item) {
-        var badge = item.id === "alertas" && pendingAlerts > 0 ? '<span class="nav-count">' + pendingAlerts + '</span>' : "";
+        var badge = item.id === "alertas" && pendingAlerts > 0
+          ? '<span class="nav-count">' + pendingAlerts + '</span>'
+          : (item.id === "clinica"
+              ? '<span class="nav-pct-badge" style="' + (activeBrand.isWhiteLabel ? 'color:var(--ok);border-color:rgba(58,209,149,0.35);background:rgba(58,209,149,0.12);' : '') + '">' + (activeBrand.isWhiteLabel ? "Ativo" : "B2C") + '</span>'
+              : "");
         return '<button type="button" class="nav-item ' + (s.ui.proPage === item.id ? "is-active" : "") + '" data-pro-page="' + item.id + '"><span class="nav-item-left">' + ICONS[item.icon] + '<span>' + esc(item.label) + '</span></span>' + badge + '</button>';
       }).join("") + '</nav>' +
-      '<div class="sidebar-footer"><div>' + esc(s.clinic.clinicDisplayName) + '</div><div>MFA AAL2 · CFM 2.454/2026</div></div>';
+      '<div class="sidebar-footer"><div>' + esc(activeBrand.isWhiteLabel ? "White-Label · " + activeBrand.name : "Encorpei Saúde · B2C") + '</div><div>MFA AAL2 · CFM 2.454/2026</div></div>';
+    mnav.classList.remove("is-4-cols");
     mnav.innerHTML = renderProTabBarHtml();
   }
 
@@ -536,8 +653,91 @@
     openModal("Tela do Cuidador / Familiar", html);
   }
 
+  function renderFocusedPatientHoje(exp) {
+    var s = Data.state, p = s.patient, pk = exp.pack, totals = Data.computeNutritionTotals(s);
+    var idx = Data.computeClinicalIndices(p), lastA = p.bodyAssessments[p.bodyAssessments.length - 1] || { bodyFatPct: 18.4, skeletalMuscleKg: 37.8 };
+    var fLive = Data.computeFastingLive(p.fasting);
+    var tp = (p.physiotherapy && p.physiotherapy.treatmentPlan) || { title: "Reabilitação articular", sessionsDone: 6, sessionsTotal: 12 };
+    var homeEx = (p.physiotherapy && p.physiotherapy.homeExercises) || [];
+    var homeDone = homeEx.filter(function (ex) { return ex.doneToday; }).length;
+    var mrpa = computeValidatedMrpaStats(p.wearable.bpReadings);
+    var outLabs = p.labs.biomarkers.filter(function (b) { return !Data.evaluateBiomarker(b).inDoctorRange; });
+    var todayWorkout = p.workouts.days[p.workouts.selectedDayKey] || p.workouts.days.seg;
+    var dStats = Data.computeDayStats(todayWorkout);
+    var isLight = effectiveAppTheme() === "light";
+    var heroMeta = "", cardsHtml = "", extraHtml = "";
+
+    if (exp.specialty === "cardiologista") {
+      heroMeta = 'FC repouso ' + p.wearable.restingHr + ' bpm · HRV ' + p.wearable.hrvMs + ' ms · Sono ' + p.wearable.sleepHours + ' · MRPA ' + mrpa.pct + '% no alvo';
+      extraHtml = '<div class="ep-hero-ecg-bar">' + Charts.renderEcgStrip(p.wearable.restingHr, { hrv: p.wearable.hrvMs }) + '</div>';
+      cardsHtml =
+        '<div class="ep-bento-grid">' +
+          '<button type="button" class="ep-bento-card" data-patient-page="pulseira"><img class="ep-bento-bg" src="' + themedImg("assets/pulseira-fullbleed-dark.jpg", "assets/pulseira-fullbleed-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Pulseira H59 & ECG</span><strong class="ep-bento-val tabular">' + p.wearable.restingHr + ' bpm</strong><span class="ep-bento-sub">' + esc(p.cardiology.rhythmStatus) + '</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="exames"><img class="ep-bento-bg" src="' + themedImg("assets/doctor-fullbleed-dark.jpg", "assets/doctor-fullbleed-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Exames Cardio</span><strong class="ep-bento-val tabular">' + (outLabs.length ? outLabs.length + ' fora do alvo' : 'No alvo ✓') + '</strong><span class="ep-bento-sub">LDL, ApoB, PCR-us</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="remedios"><img class="ep-bento-bg" src="' + themedImg("assets/app-supplements-dark.jpg", "assets/app-supplements-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Medicações</span><strong class="ep-bento-val tabular">' + p.medsAndSupps.filter(function (m) { return m.taken; }).length + '/' + p.medsAndSupps.length + '</strong><span class="ep-bento-sub">Adesão diária</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="bemestar"><img class="ep-bento-bg" src="' + themedImg("assets/app-hero-horizon-dark.jpg", "assets/app-hero-horizon-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Meu Cardiologista</span><strong class="ep-bento-val">MRPA ' + mrpa.avgSys + 'x' + mrpa.avgDia + '</strong><span class="ep-bento-sub">Orientação & 192</span></div></button>' +
+        '</div>';
+    } else if (exp.specialty === "endocrinologista") {
+      heroMeta = 'GLP-1: ' + p.endocrinology.glp1Drug + ' ' + p.endocrinology.glp1Dose + ' · HOMA-IR ' + idx.homaIr + ' · Peso ' + p.weightCurrentKg.toFixed(1) + ' kg';
+      cardsHtml =
+        '<div class="ep-bento-grid">' +
+          '<button type="button" class="ep-bento-card" data-patient-page="jejum"><img class="ep-bento-bg" src="' + themedImg("assets/app-fasting-dark.jpg", "assets/app-fasting-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Jejum ao vivo</span><strong class="ep-bento-val tabular">' + fLive.elapsedShort + '</strong><span class="ep-bento-sub">' + esc(fLive.phase.shortTitle) + '</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="nutricao"><img class="ep-bento-bg" src="' + themedImg("assets/meal-salmon-dark.jpg", "assets/meal-salmon.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Proteína & Calorias</span><strong class="ep-bento-val tabular">' + Math.round(totals.protein) + ' / ' + p.nutrition.targets.protein + 'g</strong><span class="ep-bento-sub">Proteção muscular</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="corpo"><img class="ep-bento-bg" src="' + themedImg("assets/hero-runner-diagonal.jpg", "assets/hero-runner-diagonal-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Peso & DEXA</span><strong class="ep-bento-val tabular">' + p.weightCurrentKg.toFixed(1) + ' kg</strong><span class="ep-bento-sub">' + lastA.skeletalMuscleKg.toFixed(1) + ' kg músculo</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="exames"><img class="ep-bento-bg" src="' + themedImg("assets/doctor-fullbleed-dark.jpg", "assets/doctor-fullbleed-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Exames Metabólicos</span><strong class="ep-bento-val tabular">HOMA ' + idx.homaIr + '</strong><span class="ep-bento-sub">HbA1c 5,3% · IA</span></div></button>' +
+        '</div>';
+    } else if (exp.specialty === "nutricionista") {
+      heroMeta = 'Consumo hoje: ' + Math.round(totals.kcal) + ' / ' + p.nutrition.targets.kcal + ' kcal · Proteína ' + Math.round(totals.protein) + 'g · Água ' + p.hydration.currentMl + ' ml';
+      cardsHtml =
+        '<div class="ep-bento-grid">' +
+          '<button type="button" class="ep-bento-card" data-patient-page="nutricao"><img class="ep-bento-bg" src="' + themedImg("assets/meal-salmon-dark.jpg", "assets/meal-salmon.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Fotografar Prato IA</span><strong class="ep-bento-val tabular">' + Math.round(totals.kcal) + ' kcal</strong><span class="ep-bento-sub">Café, Almoço, Lanche, Jantar</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-action="add-water" data-ml="250"><img class="ep-bento-bg" src="' + themedImg("assets/app-hydration-dark.jpg", "assets/app-hydration-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Hidratação (+250ml)</span><strong class="ep-bento-val tabular">' + p.hydration.currentMl.toLocaleString("pt-BR") + ' ml</strong><span class="ep-bento-sub">Meta ' + p.hydration.goalMl.toLocaleString("pt-BR") + ' ml</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="corpo"><img class="ep-bento-bg" src="' + themedImg("assets/hero-runner-diagonal.jpg", "assets/hero-runner-diagonal-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Composição Corporal</span><strong class="ep-bento-val tabular">' + lastA.bodyFatPct.toFixed(1) + '% gord.</strong><span class="ep-bento-sub">' + p.weightCurrentKg.toFixed(1) + ' kg atual</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="exames"><img class="ep-bento-bg" src="' + themedImg("assets/app-supplements-dark.jpg", "assets/app-supplements-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Exames & Suplem.</span><strong class="ep-bento-val tabular">' + (p.labs.uploadedFiles || []).length + ' laudos</strong><span class="ep-bento-sub">Leitura nutricional IA</span></div></button>' +
+        '</div>';
+    } else if (exp.specialty === "fisioterapeuta") {
+      heroMeta = tp.title + ' · Sessões ' + tp.sessionsDone + '/' + tp.sessionsTotal + ' · Dor EVA ' + p.workouts.painEva + '/10';
+      cardsHtml =
+        '<div class="ep-bento-grid">' +
+          '<button type="button" class="ep-bento-card" data-patient-page="fisioterapia"><img class="ep-bento-bg" src="' + themedImg("assets/app-physio-dark.jpg", "assets/app-physio-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Tratamento & Vídeos</span><strong class="ep-bento-val tabular">' + homeDone + '/' + homeEx.length + ' feitos</strong><span class="ep-bento-sub">' + esc(tp.phase || "Fase 2") + '</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="corpo"><img class="ep-bento-bg" src="' + themedImg("assets/hero-beach.jpg", "assets/hero-beach-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Dor (EVA) & Músculos</span><strong class="ep-bento-val tabular">' + p.workouts.painEva + ' / 10</strong><span class="ep-bento-sub">Evolução funcional</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="bemestar"><img class="ep-bento-bg" src="' + themedImg("assets/doctor-fullbleed-dark.jpg", "assets/doctor-fullbleed-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Meu Fisioterapeuta</span><strong class="ep-bento-val">Próxima</strong><span class="ep-bento-sub">' + esc(tp.nextSession || "A combinar") + '</span></div></button>' +
+        '</div>';
+    } else {
+      heroMeta = 'Treino do dia: ' + (todayWorkout.splitCode || "Treino A") + ' · ' + dStats.doneSets + '/' + dStats.totalSets + ' séries · ACWR ' + p.performance.acwr;
+      cardsHtml =
+        '<div class="ep-bento-grid">' +
+          '<button type="button" class="ep-bento-card" data-patient-page="treinos"><img class="ep-bento-bg" src="' + themedImg("assets/hero-gym.jpg", "assets/hero-gym-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Treino de Hoje</span><strong class="ep-bento-val tabular">' + dStats.doneSets + '/' + dStats.totalSets + ' séries</strong><span class="ep-bento-sub">70 aparelhos & descanso</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="corpo"><img class="ep-bento-bg" src="' + themedImg("assets/hero-basketball.jpg", "assets/hero-basketball-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Mapa Muscular</span><strong class="ep-bento-val tabular">' + lastA.skeletalMuscleKg.toFixed(1) + ' kg</strong><span class="ep-bento-sub">Massa magra & simetria</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="nutricao"><img class="ep-bento-bg" src="' + themedImg("assets/meal-salmon-dark.jpg", "assets/meal-salmon.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Proteína & Dieta</span><strong class="ep-bento-val tabular">' + Math.round(totals.protein) + 'g</strong><span class="ep-bento-sub">Apoio ao treino</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="bemestar"><img class="ep-bento-bg" src="' + themedImg("assets/app-hero-horizon-dark.jpg", "assets/app-hero-horizon-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Meu Personal</span><strong class="ep-bento-val">Teto ' + p.trainingHrMax + '</strong><span class="ep-bento-sub">Feedback & segurança</span></div></button>' +
+        '</div>';
+    }
+
+    return (
+      renderWlPatientStripHtml() +
+      renderModulePhotoHero({
+        imgDark: pk.heroImgDark,
+        imgLight: pk.heroImgLight,
+        kicker: pk.homeKicker,
+        title: pk.homeHeadline,
+        subtitle: pk.homeSubtitle,
+        actionsHtml: '<button type="button" class="btn btn-primary btn-sm" data-action="open-medical-support">Falar com ' + esc(pk.proTitle) + '</button>'
+      }) +
+      '<div class="surface surface-tight" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+        '<span class="section-meta" style="font-size:0.88rem;color:var(--text-primary);">' + esc(heroMeta) + '</span>' +
+        (!exp.hasWearable ? '<span class="status-cell status-info">100% no celular · sem pulseira</span>' : '<span class="status-cell status-ok">Pulseira H59 ativa</span>') +
+      '</div>' +
+      extraHtml +
+      cardsHtml +
+      (isLight && false ? '' : '')
+    );
+  }
+
   function renderPatientHoje() {
-    var s = Data.state, p = s.patient, readiness = Data.computeReadinessScore(s), totals = Data.computeNutritionTotals(s);
+    var s = Data.state, exp = getPatientExp();
+    if (exp.isFocused) return renderFocusedPatientHoje(exp);
+    var p = s.patient, readiness = Data.computeReadinessScore(s), totals = Data.computeNutritionTotals(s);
     var hydroPct = Math.min(100, Math.round((p.hydration.currentMl / p.hydration.goalMl) * 100));
     var kcalPct = Math.min(100, Math.round((totals.kcal / Math.max(1, p.nutrition.targets.kcal)) * 100));
     var kcalLeft = Math.max(0, Math.round(p.nutrition.targets.kcal - totals.kcal));
@@ -584,6 +784,7 @@
       : "Sem dores · Remoto ativo";
 
     return (
+      renderWlPatientStripHtml() +
       renderQuickMobilePillStrip() +
 
       /* 1. EDITORIAL GREETING + 5 CIRCULAR FROSTED ICON ACTIONS */
@@ -624,7 +825,7 @@
           '</div>' +
           '<p class="ep-hero-foot tabular">Prontidão ' + readiness + '/100 · Proteína ' + Math.round(totals.protein) + '/' + p.nutrition.targets.protein + 'g · FC ' + p.wearable.restingHr + ' bpm · Sono ' + p.wearable.sleepHours + '</p>' +
         '</div>' +
-        '<div class="ep-hero-ecg-bar">' + Charts.renderEcgStrip(p.wearable.restingHr, { hrv: p.wearable.hrvMs }) + '</div>' +
+        (exp.hasWearable ? '<div class="ep-hero-ecg-bar">' + Charts.renderEcgStrip(p.wearable.restingHr, { hrv: p.wearable.hrvMs }) + '</div>' : '') +
       '</section>' +
 
       /* 3. 6-CARD PHOTOGRAPHIC BENTO GRID (3x2 DESKTOP / 2x3 MOBILE & PHONE — DARK & LIGHT PHOTOS) */
@@ -930,6 +1131,7 @@
       : '<p class="v360-hint-muted">Nenhuma dor articular ativa. Toque em um foco acima ou direto no ombro, quadril ou joelho do corpo ao lado se quiser proteção fisioterapêutica.</p>';
 
     return (
+      renderWlPatientStripHtml() +
       /* HEADER */
       '<div class="v360-head">' +
         '<div>' +
@@ -2132,11 +2334,22 @@
 
   function renderProMesa() {
     var s = Data.state, spec = s.ui.proSpecialty, sp = s.specialties[spec], rbac = Data.SPECIALTY_RBAC[spec];
+    var activeBrand = Data.getActiveBrand(s);
     var prioritized = s.portfolio.slice().sort(function (a, b) { return portfolioStatusMeta(a.status).rank - portfolioStatusMeta(b.status).rank; });
     return (
       '<div class="page-header">' +
         '<div><h1 class="page-title">Mesa de Controle · ' + esc(sp.label) + '</h1><p class="page-subtitle">' + esc(sp.doctorName) + ' · ' + esc(rbac.focusSummary) + '</p></div>' +
         '<div class="header-controls"><button type="button" class="btn btn-secondary btn-sm" data-action="open-specialty-cta">' + esc(rbac.ctaLabel) + '</button><button type="button" class="btn btn-primary btn-sm" data-action="open-invite-patient">Convidar paciente</button></div>' +
+      '</div>' +
+      '<div class="wl-mesa-bar">' +
+        '<div class="wl-mesa-bar-left">' +
+          '<span class="wl-mode-pill ' + (activeBrand.isWhiteLabel ? "is-wl" : "is-b2c") + '">' + (activeBrand.isWhiteLabel ? "White-Label ativo" : "Encorpei Saúde · B2C") + '</span>' +
+          '<span class="wl-mesa-bar-txt">' + (activeBrand.isWhiteLabel ? 'Seus pacientes veem <strong>' + esc(activeBrand.name) + '</strong> no login e no app.' : 'Operando com a marca Encorpei Saúde. Ative White-Label para exibir sua clínica.') + '</span>' +
+        '</div>' +
+        '<div class="wl-mesa-bar-actions">' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-pro-page="clinica">Configurar White-Label</button>' +
+          '<button type="button" class="btn btn-subtle btn-sm" data-action="preview-wl-patient">Ver App (' + esc((Data.SPECIALTY_PATIENT_PACKS[spec] || {}).shortLabel || "Paciente") + ')</button>' +
+        '</div>' +
       '</div>' +
       '<div class="scope-shield"><span><strong>Escopo ' + esc(sp.label) + ' (LGPD):</strong> Dados restritos neste perfil: ' + esc(rbac.hiddenByLgpd.join(" · ")) + '</span><span class="text-gold">RBAC Ativo</span></div>' +
       '<div class="grid-4">' + sp.kpis.map(function (k) { return '<div class="surface surface-tight"><div class="metric-label">' + esc(k.label) + '</div><div class="metric-value tabular text-gold">' + esc(k.value) + '</div><div class="section-meta">' + esc(k.foot) + '</div></div>'; }).join("") + '</div>' +
@@ -2374,14 +2587,201 @@
   }
 
   function renderProClinica() {
-    var c = Data.state.clinic;
+    var s = Data.state, c = s.clinic, brand = Data.getActiveBrand(s);
+    var isWl = brand.isWhiteLabel;
     var palette = [
       { label: "Ouro Champagne", accent: "#E8CF96", hover: "#F5E2B4", soft: "rgba(232, 207, 150, 0.14)" },
-      { label: "Platina Prata", accent: "#94A3B8", hover: "#CBD5E1", soft: "rgba(148, 163, 184, 0.16)" },
       { label: "Esmeralda Real", accent: "#22A978", hover: "#3AD195", soft: "rgba(58, 209, 149, 0.15)" },
-      { label: "Cobre Executivo", accent: "#C97A55", hover: "#DE9572", soft: "rgba(201, 122, 85, 0.15)" }
+      { label: "Azul Safira", accent: "#4A90D9", hover: "#70ADEB", soft: "rgba(74, 144, 217, 0.16)" },
+      { label: "Platina Prata", accent: "#94A3B8", hover: "#CBD5E1", soft: "rgba(148, 163, 184, 0.16)" },
+      { label: "Cobre Executivo", accent: "#C97A55", hover: "#DE9572", soft: "rgba(201, 122, 85, 0.15)" },
+      { label: "Borgonha Longevidade", accent: "#C06478", hover: "#DB8295", soft: "rgba(192, 100, 120, 0.16)" }
     ];
-    return '<div class="page-header"><div><h1 class="page-title">Clínica, White-Label e Pulseiras H59</h1></div></div><div class="grid-4"><div class="surface surface-tight"><div class="metric-label">Plano</div><div class="metric-value text-gold">White-Label</div><div class="section-meta">R$ 1.290/mês</div></div><div class="surface surface-tight"><div class="metric-label">Pacientes</div><div class="metric-value tabular">' + c.seatsUsed + '/' + c.seatsLimit + '</div><div class="section-meta">27% capacidade</div></div><div class="surface surface-tight"><div class="metric-label">Pulseiras H59</div><div class="metric-value tabular">' + c.h59Allocated + ' ativas</div><div class="section-meta">' + c.h59Stock + ' estoque</div></div><div class="surface surface-tight"><div class="metric-label">Receita programas</div><div class="metric-value tabular delta-up">R$ ' + c.monthlyProgramRevenue.toLocaleString("pt-BR") + '</div><div class="section-meta">ROI 37x</div></div></div><section class="surface"><div class="section-head"><h2 class="section-title">Co-branding Claro e Escuro</h2></div><div class="grid-2"><div class="field-group"><label class="field-label">Nome no topo</label><div style="display:flex;gap:8px;"><input type="text" id="wl-name-input" class="input" style="flex:1;" value="' + esc(c.name) + '"><button type="button" class="btn btn-primary btn-sm" data-action="save-wl-name">Aplicar</button></div></div><div class="field-group"><span class="field-label">Acento metálico</span><div class="swatch-row">' + palette.map(function (sw) { return '<button type="button" class="swatch-btn ' + (c.accent === sw.accent ? "is-active" : "") + '" style="background:' + sw.accent + ';" title="' + sw.label + '" data-action="set-wl-color" data-accent="' + sw.accent + '" data-hover="' + sw.hover + '" data-soft="' + sw.soft + '"></button>'; }).join("") + '</div></div></div></section>';
+    var shareUrl = (window.location.origin && window.location.origin !== "null" ? window.location.origin : "https://encorpei-saude.vercel.app") + "/?clinic=" + encodeURIComponent(c.customSlug || "cardiovida");
+    var miniBrandMark = brand.isWhiteLabel
+      ? (brand.logoDataUrl
+          ? '<span class="wl-logo-medallion" style="width:42px;height:42px;border-color:' + esc(brand.accent) + ';"><img src="' + esc(brand.logoDataUrl) + '" alt="" /></span>'
+          : '<span class="wl-mono-medallion" style="width:42px;height:42px;background:' + esc(brand.accent) + ';font-size:15px;">' + esc(brand.initials) + '</span>')
+      : '<span class="wl-logo-medallion" style="width:42px;height:42px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>';
+    var miniSmallMark = brand.isWhiteLabel
+      ? (brand.logoDataUrl
+          ? '<span class="wl-logo-medallion" style="width:24px;height:24px;border-color:' + esc(brand.accent) + ';"><img src="' + esc(brand.logoDataUrl) + '" alt="" /></span>'
+          : '<span class="wl-mono-medallion" style="width:24px;height:24px;background:' + esc(brand.accent) + ';font-size:10px;">' + esc(brand.initials) + '</span>')
+      : '<span class="wl-logo-medallion" style="width:24px;height:24px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>';
+
+    return (
+      renderModulePhotoHero({
+        imgDark: "assets/doctor-fullbleed-dark.jpg",
+        imgLight: "assets/doctor-fullbleed-light.jpg",
+        kicker: "B2C ENCORPEI SAÚDE · WHITE-LABEL PARA CLÍNICAS",
+        title: "Estúdio White-Label & Marca da Clínica",
+        subtitle: "Escolha entre operar como Encorpei Saúde (B2C) ou vestir todo o app e login com o nome, logo e cores da sua clínica.",
+        actionsHtml:
+          '<button type="button" class="btn btn-primary btn-sm" data-action="set-wl-enabled" data-value="' + (isWl ? "0" : "1") + '">' + (isWl ? "Voltar para Encorpei Saúde B2C" : "Ativar White-Label agora") + '</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-action="preview-wl-patient">Ver App do Paciente</button>' +
+          '<button type="button" class="btn btn-subtle btn-sm" data-action="go-login" data-role="patient">Ver Login</button>'
+      }) +
+
+      /* 1. DUAL MODEL SELECTOR */
+      '<div class="wl-compare-grid">' +
+        '<button type="button" class="wl-mode-card ' + (!isWl ? "is-active" : "") + '" data-action="set-wl-enabled" data-value="0">' +
+          '<div class="wl-mode-card-top">' +
+            '<span class="wl-mode-pill is-b2c">B2C · Não White-Label</span>' +
+            (!isWl ? '<span class="status-cell status-ok">Ativo</span>' : '<span class="section-meta">Usar este</span>') +
+          '</div>' +
+          '<h2 class="wl-mode-card-title">Encorpei Saúde (Marca Própria)</h2>' +
+          '<p class="wl-mode-card-desc">Venda direta ao consumidor com a identidade oficial Coroa Vital 360, Ouro Champagne e acesso livre ao app CEO 360º.</p>' +
+        '</button>' +
+        '<button type="button" class="wl-mode-card ' + (isWl ? "is-active" : "") + '" data-action="set-wl-enabled" data-value="1">' +
+          '<div class="wl-mode-card-top">' +
+            '<span class="wl-mode-pill is-wl">B2B2C · White-Label</span>' +
+            (isWl ? '<span class="status-cell status-ok">Ativo</span>' : '<span class="section-meta">Ativar</span>') +
+          '</div>' +
+          '<h2 class="wl-mode-card-title">Clínica do Médico (' + esc(c.customBrandName || "Minha Clínica") + ')</h2>' +
+          '<p class="wl-mode-card-desc">Personalize nome, logo, slogan, link de convite e cor metálica. Seus pacientes entram no app da sua clínica.</p>' +
+        '</button>' +
+      '</div>' +
+
+      /* 1B. SPECIALTY PACK & PATIENT SCOPE CONTROL (B2B) */
+      '<section class="surface surface-tight">' +
+        '<div class="section-head" style="margin-bottom:8px;">' +
+          '<div><h2 class="section-title">Especialidade da clínica & escopo do paciente</h2><span class="section-meta">Defina o que o paciente vê ao entrar com o seu login (Pulseira H59 ativa apenas em Cardiologia e B2C)</span></div>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-action="go-vertical" data-vertical="' + esc(c.primarySpecialty || s.ui.proSpecialty) + '">Abrir Landing desta Especialidade</button>' +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<div class="field-group">' +
+            '<span class="field-label">Especialidade principal</span>' +
+            '<div class="v360-pill-grid">' +
+              Object.keys(Data.SPECIALTY_PATIENT_PACKS || {}).map(function (sk) {
+                var pk = Data.SPECIALTY_PATIENT_PACKS[sk];
+                return '<button type="button" class="v360-choice-pill ' + ((c.primarySpecialty || "cardiologista") === sk ? "is-active" : "") + '" data-action="set-clinic-specialty" data-value="' + sk + '">' + esc(pk.shortLabel) + (pk.hasWearable ? " · Pulseira" : "") + '</button>';
+              }).join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<span class="field-label">O que o paciente enxerga no app</span>' +
+            '<div class="segmented" role="group" aria-label="Escopo do app do paciente">' +
+              '<button type="button" class="segmented-btn ' + (c.patientAppScope !== "completo" ? "is-active" : "") + '" data-action="set-clinic-scope" data-value="focado">Só minha especialidade (Focado)</button>' +
+              '<button type="button" class="segmented-btn ' + (c.patientAppScope === "completo" ? "is-active" : "") + '" data-action="set-clinic-scope" data-value="completo">App Completo (CEO 360º)</button>' +
+            '</div>' +
+            '<span class="section-meta">' + ((c.primarySpecialty || "cardiologista") === "cardiologista" ? "Cardiologia: Pulseira H59 habilitada no app do paciente e nos convites." : "Esta especialidade roda 100% no celular, sem exibir módulo de pulseira.") + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
+      /* 2. 1-CLICK PRESETS */
+      '<section class="surface surface-tight">' +
+        '<div class="section-head" style="margin-bottom:8px;">' +
+          '<div><h2 class="section-title">Presets rápidos em 1 toque</h2><span class="section-meta">Teste instantaneamente como fica o app em diferentes clínicas</span></div>' +
+        '</div>' +
+        '<div class="wl-preset-row">' +
+          Data.WHITE_LABEL_PRESETS.map(function (pr) {
+            var activePreset = (pr.mode === "b2c" && !isWl) || (pr.mode === "wl" && isWl && c.customSlug === pr.slug && c.customBrandName === pr.brandName);
+            return (
+              '<button type="button" class="wl-preset-chip ' + (activePreset ? "is-active" : "") + '" data-action="apply-wl-preset" data-id="' + pr.id + '">' +
+                '<span class="wl-preset-dot" style="background:' + pr.accent + ';"></span>' +
+                '<span><strong>' + esc(pr.label) + '</strong><small>' + esc(pr.desc) + '</small></span>' +
+              '</button>'
+            );
+          }).join("") +
+        '</div>' +
+      '</section>' +
+
+      /* 3. BRAND EDITOR + LIVE DUAL PREVIEW */
+      '<div class="wl-studio-grid">' +
+        '<section class="surface">' +
+          '<div class="section-head">' +
+            '<div><h2 class="section-title">Configurar identidade da clínica</h2><span class="section-meta">As mudanças refletem na hora no Login, Topbar e App do Paciente</span></div>' +
+          '</div>' +
+          '<form id="wl-brand-form" class="wl-form">' +
+            '<div class="grid-2">' +
+              '<div class="field-group"><label class="field-label" for="wl-name-input">Nome da clínica ou marca</label><input type="text" id="wl-name-input" name="brandName" class="input" placeholder="Ex: Instituto CardioVida" value="' + esc(c.customBrandName) + '" required></div>' +
+              '<div class="field-group"><label class="field-label" for="wl-invite-input">Código de convite dos pacientes</label><input type="text" id="wl-invite-input" name="inviteCode" class="input tabular" placeholder="CLINICA-2026" value="' + esc(c.inviteCode) + '" required></div>' +
+            '</div>' +
+            '<div class="field-group"><label class="field-label" for="wl-tagline-input">Slogan ou subtítulo clínico</label><input type="text" id="wl-tagline-input" name="tagline" class="input" placeholder="Ex: Cardiologia Preventiva & Longevidade 360º" value="' + esc(c.customTagline) + '"></div>' +
+            '<div class="wl-logo-upload-row">' +
+              '<div class="wl-logo-preview-box">' + (c.customLogoDataUrl ? '<img src="' + esc(c.customLogoDataUrl) + '" alt="Logo da clínica">' : '<span class="wl-mono-medallion" style="width:44px;height:44px;background:' + esc(c.wlAccent) + ';font-size:16px;">' + esc(Data.buildBrandInitials(c.customBrandName)) + '</span>') + '</div>' +
+              '<div style="flex:1;min-width:180px;">' +
+                '<div style="font-size:0.86rem;font-weight:700;">Logo própria da clínica</div>' +
+                '<div class="section-meta">PNG, JPG ou WebP · redimensionada automaticamente no aparelho.</div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
+                  '<label class="btn btn-secondary btn-sm" style="cursor:pointer;">↑ Subir logo<input type="file" id="wl-logo-upload" accept="image/*" style="display:none;"></label>' +
+                  (c.customLogoDataUrl ? '<button type="button" class="btn btn-subtle btn-sm" data-action="clear-wl-logo">Usar monograma automático</button>' : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="field-group">' +
+              '<span class="field-label">Cor metálica / acento da marca</span>' +
+              '<div class="swatch-row">' +
+                palette.map(function (sw) {
+                  return '<button type="button" class="swatch-btn ' + (c.wlAccent === sw.accent ? "is-active" : "") + '" style="background:' + sw.accent + ';" title="' + sw.label + '" aria-label="' + sw.label + '" data-action="set-wl-color" data-accent="' + sw.accent + '" data-hover="' + sw.hover + '" data-soft="' + sw.soft + '"></button>';
+                }).join("") +
+              '</div>' +
+            '</div>' +
+            '<div class="field-group">' +
+              '<label class="field-label" for="wl-slug-input">Slug do link exclusivo</label>' +
+              '<div class="wl-slug-row">' +
+                '<input type="text" id="wl-slug-input" name="slug" class="input" value="' + esc(c.customSlug) + '" placeholder="cardiovida">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="copy-wl-link">Copiar link White-Label</button>' +
+              '</div>' +
+              '<span class="section-meta" style="word-break:break-all;">' + esc(shareUrl) + '</span>' +
+            '</div>' +
+            '<div class="field-group">' +
+              '<span class="field-label">Selo de rodapé</span>' +
+              '<div class="segmented" role="group" aria-label="Selo de rodapé White-Label">' +
+                '<button type="button" class="segmented-btn ' + (!c.showPoweredBy ? "is-active" : "") + '" data-action="set-wl-powered" data-value="0">White-Label 100% Puro</button>' +
+                '<button type="button" class="segmented-btn ' + (c.showPoweredBy ? "is-active" : "") + '" data-action="set-wl-powered" data-value="1">Co-branded (Tecnologia Encorpei)</button>' +
+              '</div>' +
+            '</div>' +
+            '<button type="submit" class="btn btn-primary" style="width:100%;">Salvar e aplicar identidade</button>' +
+          '</form>' +
+        '</section>' +
+
+        /* LIVE DUAL PREVIEW */
+        '<section class="surface wl-preview-panel">' +
+          '<div class="section-head">' +
+            '<div><h2 class="section-title">Preview ao vivo</h2><span class="section-meta">Como seus pacientes enxergam hoje</span></div>' +
+            '<span class="wl-mode-pill ' + (brand.isWhiteLabel ? "is-wl" : "is-b2c") + '">' + (brand.isWhiteLabel ? "White-Label" : "B2C Encorpei") + '</span>' +
+          '</div>' +
+          '<div class="wl-preview-stage">' +
+            '<div class="wl-mini-device">' +
+              '<div class="wl-mini-label">1. Login da clínica</div>' +
+              '<div class="wl-mini-login-card" style="border-color:' + esc(brand.accent) + '44;">' +
+                miniBrandMark +
+                '<strong class="wl-mini-brand">' + esc(brand.name) + '</strong>' +
+                '<span class="wl-mini-tag">' + esc(brand.tagline) + '</span>' +
+                '<div class="wl-mini-input">paciente@email.com</div>' +
+                '<div class="wl-mini-cta" style="background:' + esc(brand.accent) + ';">Entrar no App</div>' +
+                '<span class="wl-mini-foot">' + (brand.isWhiteLabel ? (brand.showPoweredBy ? "Tecnologia Encorpei Saúde" : "Exclusivo " + esc(brand.name)) : "Encorpei Saúde · B2C") + '</span>' +
+              '</div>' +
+              '<button type="button" class="btn btn-subtle btn-sm" style="width:100%;" data-action="go-login" data-role="patient">Abrir Login</button>' +
+            '</div>' +
+            '<div class="wl-mini-device">' +
+              '<div class="wl-mini-label">2. App do Paciente (CEO 360º)</div>' +
+              '<div class="wl-mini-app-card" style="border-color:' + esc(brand.accent) + '44;">' +
+                '<div class="wl-mini-topbar">' + miniSmallMark + '<span>' + esc(brand.name) + '</span></div>' +
+                '<div class="wl-mini-hero-pill" style="background:' + esc(brand.accentSoft) + ';color:' + esc(brand.accent) + ';">CEO 360º · 80%</div>' +
+                '<div class="wl-mini-kpi-row">' +
+                  '<div><small>Calorias</small><strong>2.150</strong></div>' +
+                  '<div><small>Água</small><strong>2.4L</strong></div>' +
+                '</div>' +
+                '<div class="wl-mini-bar"><span style="width:80%;background:' + esc(brand.accent) + ';"></span></div>' +
+                '<span class="wl-mini-foot">Convite: <strong>' + esc(brand.inviteCode) + '</strong></span>' +
+              '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-action="preview-wl-patient">Abrir App do Paciente</button>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+      '</div>' +
+
+      /* 4. CLINIC CAPACITY & H59 KPIs */
+      '<div class="grid-4">' +
+        '<div class="surface surface-tight"><div class="metric-label">Plano</div><div class="metric-value text-gold">' + (isWl ? "White-Label" : "B2C + Pro") + '</div><div class="section-meta">R$ 1.290/mês</div></div>' +
+        '<div class="surface surface-tight"><div class="metric-label">Pacientes</div><div class="metric-value tabular">' + c.seatsUsed + '/' + c.seatsLimit + '</div><div class="section-meta">27% capacidade</div></div>' +
+        '<div class="surface surface-tight"><div class="metric-label">Pulseiras H59</div><div class="metric-value tabular">' + c.h59Allocated + ' ativas</div><div class="section-meta">' + c.h59Stock + ' estoque</div></div>' +
+        '<div class="surface surface-tight"><div class="metric-label">Receita programas</div><div class="metric-value tabular delta-up">R$ ' + c.monthlyProgramRevenue.toLocaleString("pt-BR") + '</div><div class="section-meta">ROI 37x</div></div>' +
+      '</div>'
+    );
   }
 
   function renderPlanoPage() {
@@ -2479,12 +2879,18 @@
     s.ui.workspace = route;
 
     var identityEl = document.getElementById("platform-identity");
+    var activeBrandTop = Data.getActiveBrand(s);
+    var modePillHtml = activeBrandTop.isWhiteLabel
+      ? ' <span class="wl-mode-pill is-wl" style="margin-left:6px;">White-Label · ' + esc(activeBrandTop.name) + '</span>'
+      : (route === "patient" && Data.state.ui.patientOrigin === "b2b"
+          ? ' <span class="wl-mode-pill is-wl" style="margin-left:6px;">' + esc((Data.SPECIALTY_PATIENT_PACKS[Data.state.ui.patientSpecialty] || {}).label || "B2B") + '</span>'
+          : ' <span class="wl-mode-pill is-b2c" style="margin-left:6px;">B2C</span>');
     if (identityEl) {
       if (route === "patient") {
-        identityEl.innerHTML = '<strong>Área do Paciente</strong> · ' + esc(s.auth.displayName || s.patient.name);
+        identityEl.innerHTML = '<strong>Área do Paciente</strong> · ' + esc(s.auth.displayName || s.patient.name) + modePillHtml;
       } else {
         var spAuth = s.specialties[s.ui.proSpecialty];
-        identityEl.innerHTML = '<strong>Painel Saúde</strong> · ' + esc(spAuth.doctorName) + ' · ' + esc(spAuth.doctorReg);
+        identityEl.innerHTML = '<strong>Painel do Médico</strong> · ' + esc(spAuth.doctorName) + ' · ' + esc(spAuth.doctorReg) + modePillHtml;
       }
     }
 
@@ -2492,13 +2898,21 @@
     renderSidebarAndMobileNav();
 
     var main = document.getElementById("main-content"), html = "";
+    var phoneBrandMini = activeBrandTop.isWhiteLabel
+      ? (activeBrandTop.logoDataUrl
+          ? '<span class="wl-logo-medallion" style="width:20px;height:20px;border-color:' + esc(activeBrandTop.accent) + ';"><img src="' + esc(activeBrandTop.logoDataUrl) + '" alt="" /></span>'
+          : '<span class="wl-mono-medallion" style="width:20px;height:20px;background:' + esc(activeBrandTop.accent) + ';font-size:8.5px;">' + esc(activeBrandTop.initials) + '</span>')
+      : '<span class="wl-logo-medallion" style="width:20px;height:20px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>';
     if (route === "patient") {
+      var expRoute = getPatientExp();
+      if (expRoute.allowedPages.indexOf(s.ui.patientPage) === -1) s.ui.patientPage = "hoje";
       var mapP = { hoje: renderPatientHoje, visao360: renderPatientVisao360, jejum: renderPatientJejum, fisioterapia: renderPatientFisioterapia, pulseira: renderPatientPulseira, nutricao: renderPatientNutricao, treinos: renderPatientTreinos, corpo: renderPatientCorpo, exames: renderPatientExames, remedios: renderPatientRemedios, bemestar: renderPatientBemEstar };
       var innerHtml = (mapP[s.ui.patientPage] || renderPatientHoje)();
       if (s.ui.mobileSim) {
         var curNav = PATIENT_NAV.find(function (n) { return n.id === s.ui.patientPage; }) || PATIENT_NAV[0];
-        html = '<div class="phone-chassis"><div class="phone-statusbar"><span>09:41</span><div class="phone-island"></div><span>5G · ' + s.patient.wearable.battery + '%</span></div><div class="phone-app-header"><div style="font-family:var(--font-display);font-weight:800;font-size:14px;color:var(--accent);">' + esc(s.clinic.name) + '</div><div style="display:flex;align-items:center;gap:8px;"><span class="section-meta">' + esc(curNav.shortLabel) + '</span><span class="avatar-circle" style="width:26px;height:26px;font-size:11px;">' + esc(s.patient.initials) + '</span></div></div><div class="phone-scroll-body" id="phone-scroll-body">' + innerHtml + '</div><div class="phone-tabbar">' + renderPatientTabBarHtml() + '</div><div class="mobile-sheet-root" id="phone-sheet-root" aria-hidden="true"></div></div>' +
-          '<aside class="phone-companion"><div class="surface surface-tight"><h2 class="section-title">App do Paciente · Mobile</h2><p class="section-meta" style="margin-top:4px;">Navegue pelas 8 telas do paciente no celular ou alterne o tema no topo:</p><div class="nav-list" style="margin-top:8px;">' + PATIENT_NAV.map(function (n) { return '<button type="button" class="nav-item ' + (s.ui.patientPage === n.id ? "is-active" : "") + '" data-patient-page="' + n.id + '" style="padding:6px 9px;"><span class="nav-item-left">' + ICONS[n.icon] + '<span>' + esc(n.label) + '</span></span></button>'; }).join("") + '</div><div class="divider"></div><button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-action="logout">Trocar conta / Sair</button></div></aside>';
+        var simNavList = PATIENT_NAV.filter(function (n) { return expRoute.allowedPages.indexOf(n.id) !== -1; });
+        html = '<div class="phone-chassis"><div class="phone-statusbar"><span>09:41</span><div class="phone-island"></div><span>5G' + (expRoute.hasWearable ? ' · ' + s.patient.wearable.battery + '%' : '') + '</span></div><div class="phone-app-header"><div style="display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:800;font-size:13.5px;color:var(--accent);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + phoneBrandMini + '<span>' + esc(activeBrandTop.name) + '</span></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;"><span class="section-meta">' + esc(curNav.shortLabel) + '</span><span class="avatar-circle" style="width:26px;height:26px;font-size:11px;">' + esc(s.patient.initials) + '</span></div></div><div class="phone-scroll-body" id="phone-scroll-body">' + innerHtml + '</div><div class="phone-tabbar">' + renderPatientTabBarHtml() + '</div><div class="mobile-sheet-root" id="phone-sheet-root" aria-hidden="true"></div></div>' +
+          '<aside class="phone-companion"><div class="surface surface-tight"><h2 class="section-title">App do Paciente · Mobile</h2><p class="section-meta" style="margin-top:4px;">' + esc(expRoute.scopeLabel) + '</p><div class="nav-list" style="margin-top:8px;">' + simNavList.map(function (n) { return '<button type="button" class="nav-item ' + (s.ui.patientPage === n.id ? "is-active" : "") + '" data-patient-page="' + n.id + '" style="padding:6px 9px;"><span class="nav-item-left">' + ICONS[n.icon] + '<span>' + esc(n.label) + '</span></span></button>'; }).join("") + '</div><div class="divider"></div><button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-action="logout">Trocar conta / Sair</button></div></aside>';
       } else { html = innerHtml; }
     } else {
       var mapPro = { mesa: renderProMesa, pacientes: renderProPacientes, prontuario: renderProProntuario, alertas: renderProAlertas, protocolos: renderProProtocolos, clinica: renderProClinica };
@@ -2507,8 +2921,8 @@
         var spCur = s.specialties[s.ui.proSpecialty];
         var curProNav = PRO_NAV.find(function (n) { return n.id === s.ui.proPage; }) || PRO_NAV[0];
         var proInit = spCur.doctorName.replace("Dr. ", "").replace("Dra. ", "").split(" ").map(function (w) { return w[0]; }).slice(0, 2).join("");
-        html = '<div class="phone-chassis"><div class="phone-statusbar"><span>09:41</span><div class="phone-island"></div><span>5G · MFA</span></div><div class="phone-app-header"><div style="font-family:var(--font-display);font-weight:800;font-size:14px;color:var(--accent);">Painel Saúde</div><div style="display:flex;align-items:center;gap:8px;"><span class="section-meta">' + esc(curProNav.shortLabel) + '</span><span class="avatar-circle" style="width:26px;height:26px;font-size:11px;">' + esc(proInit) + '</span></div></div><div class="phone-scroll-body" id="phone-scroll-body">' + innerPro + '</div><div class="phone-tabbar">' + renderProTabBarHtml() + '</div><div class="mobile-sheet-root" id="phone-sheet-root" aria-hidden="true"></div></div>' +
-          '<aside class="phone-companion"><div class="surface surface-tight"><h2 class="section-title">Painel Saúde · Mobile</h2><p class="section-meta" style="margin-top:4px;">Perfil ativo: <strong>' + esc(spCur.label) + '</strong> (' + esc(spCur.doctorReg) + ')</p><div class="nav-list" style="margin-top:8px;">' + PRO_NAV.map(function (n) { return '<button type="button" class="nav-item ' + (s.ui.proPage === n.id ? "is-active" : "") + '" data-pro-page="' + n.id + '" style="padding:6px 9px;"><span class="nav-item-left">' + ICONS[n.icon] + '<span>' + esc(n.label) + '</span></span></button>'; }).join("") + '</div><div class="divider"></div><button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-action="logout">Trocar conta / Sair</button></div></aside>';
+        html = '<div class="phone-chassis"><div class="phone-statusbar"><span>09:41</span><div class="phone-island"></div><span>5G · MFA</span></div><div class="phone-app-header"><div style="display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:800;font-size:13.5px;color:var(--accent);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + phoneBrandMini + '<span>' + esc(activeBrandTop.isWhiteLabel ? activeBrandTop.name : "Painel do Médico") + '</span></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;"><span class="section-meta">' + esc(curProNav.shortLabel) + '</span><span class="avatar-circle" style="width:26px;height:26px;font-size:11px;">' + esc(proInit) + '</span></div></div><div class="phone-scroll-body" id="phone-scroll-body">' + innerPro + '</div><div class="phone-tabbar">' + renderProTabBarHtml() + '</div><div class="mobile-sheet-root" id="phone-sheet-root" aria-hidden="true"></div></div>' +
+          '<aside class="phone-companion"><div class="surface surface-tight"><h2 class="section-title">Painel do Médico · Mobile</h2><p class="section-meta" style="margin-top:4px;">Perfil ativo: <strong>' + esc(spCur.label) + '</strong> (' + esc(spCur.doctorReg) + ')</p><div class="nav-list" style="margin-top:8px;">' + PRO_NAV.map(function (n) { return '<button type="button" class="nav-item ' + (s.ui.proPage === n.id ? "is-active" : "") + '" data-pro-page="' + n.id + '" style="padding:6px 9px;"><span class="nav-item-left">' + ICONS[n.icon] + '<span>' + esc(n.label) + '</span></span></button>'; }).join("") + '</div><div class="divider"></div><button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-action="logout">Trocar conta / Sair</button></div></aside>';
       } else { html = innerPro; }
     }
     main.innerHTML = html;
@@ -3012,11 +3426,199 @@
     else if (action === "set-record-tab") { s.ui.proRecordTab = actEl.getAttribute("data-tab"); Data.save(); renderMain(); }
     else if (action === "validate-briefing") { s.patient.aiBriefingValidatedAt = "Hoje (" + s.specialties[s.ui.proSpecialty].doctorName + ")"; Data.save(); renderMain(); showToast("Briefing validado (CFM 2.454/2026)."); }
     else if (action === "open-edit-target") { var bm = s.patient.labs.biomarkers.find(function (b) { return b.id === actEl.getAttribute("data-id"); }); if (!bm) return; openModal("Editar alvo: " + bm.name, '<form id="edit-target-form" data-id="' + bm.id + '" style="display:flex;flex-direction:column;gap:10px;"><div class="grid-2"><div class="field-group"><label class="field-label">Mínimo (' + esc(bm.unit) + ')</label><input type="number" step="0.1" name="min" class="input" value="' + bm.doctorMin + '" required></div><div class="field-group"><label class="field-label">Máximo (' + esc(bm.unit) + ')</label><input type="number" step="0.1" name="max" class="input" value="' + bm.doctorMax + '" required></div></div><div class="modal-actions"><button type="button" class="btn btn-subtle" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Salvar alvo</button></div></form>'); }
-    else if (action === "open-invite-patient") { openModal("Convidar paciente (LGPD)", '<form id="invite-patient-form" style="display:flex;flex-direction:column;gap:10px;"><div class="field-group"><label class="field-label">Nome</label><input type="text" name="name" class="input" required></div><div class="field-group"><label class="field-label">Programa</label><select name="program" class="select"><option>Cardio Preventivo</option><option>Protocolo GLP-1</option><option>Performance</option></select></div><label class="check-row"><input type="checkbox" class="check-box" name="h59" checked><span>Incluir kit Pulseira H59</span></label><div class="modal-actions"><button type="button" class="btn btn-subtle" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Gerar convite</button></div></form>'); }
+    else if (action === "open-invite-patient") {
+      var invSpec = s.ui.proSpecialty || "cardiologista";
+      var invCardio = invSpec === "cardiologista";
+      var invPack = Data.SPECIALTY_PATIENT_PACKS && Data.SPECIALTY_PATIENT_PACKS[invSpec];
+      openModal("Convidar paciente (" + (invPack ? invPack.label : "Clínica") + ")",
+        '<form id="invite-patient-form" style="display:flex;flex-direction:column;gap:10px;">' +
+          '<div class="field-group"><label class="field-label">Nome completo</label><input type="text" name="name" class="input" required></div>' +
+          '<div class="field-group"><label class="field-label">Programa</label><select name="program" class="select"><option>' + esc(invPack ? invPack.label + " Preventivo" : "Acompanhamento") + '</option><option>Protocolo GLP-1</option><option>Reabilitação & Mobilidade</option><option>Performance</option></select></div>' +
+          '<div class="field-group"><label class="field-label">Versão do App para este paciente</label><select name="appScope" class="select"><option value="focado" selected>Somente ' + esc(invPack ? invPack.label : "minha especialidade") + ' (Focado · sem poluição)</option><option value="completo">App Completo (CEO 360º)</option></select></div>' +
+          (invCardio ? '<label class="check-row"><input type="checkbox" class="check-box" name="h59" checked><span>Incluir kit Pulseira H59 (exclusivo Cardiologia)</span></label>' : '<div class="surface-tint" style="font-size:12px;">Acompanhamento 100% no celular (Pulseira H59 disponível apenas em Cardiologia e Encorpei Saúde B2C).</div>') +
+          '<div class="modal-actions"><button type="button" class="btn btn-subtle" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Gerar convite</button></div>' +
+        '</form>'
+      );
+    }
     else if (action === "review-alert") { var al = s.alerts.find(function (a) { return a.id === actEl.getAttribute("data-id"); }); if (al) al.reviewed = true; Data.save(); renderMain(); showToast("Alerta revisado."); }
     else if (action === "apply-protocol") { var pr = s.protocols.find(function (x) { return x.id === actEl.getAttribute("data-id"); }); if (!pr) return; Object.keys(pr.targets).forEach(function (k) { var mk = s.patient.labs.biomarkers.find(function (b) { return b.id === k; }); if (mk) { mk.doctorMin = pr.targets[k].min; mk.doctorMax = pr.targets[k].max; } }); Data.save(); renderMain(); showToast("Protocolo aplicado."); }
-    else if (action === "save-wl-name") { var inp = document.getElementById("wl-name-input"); if (inp && inp.value.trim()) { s.clinic.name = inp.value.trim(); Data.save(); renderMain(); showToast("Marca atualizada."); } }
-    else if (action === "set-wl-color") { s.clinic.accent = actEl.getAttribute("data-accent"); s.clinic.accentHover = actEl.getAttribute("data-hover"); s.clinic.accentSoft = actEl.getAttribute("data-soft"); Data.save(); renderMain(); showToast("Acento aplicado."); }
+    else if (action === "save-wl-name") { var inp = document.getElementById("wl-name-input"); if (inp && inp.value.trim()) { s.clinic.customBrandName = inp.value.trim(); s.clinic.name = inp.value.trim(); s.clinic.whiteLabelEnabled = true; Data.save(); renderMain(); showToast("Marca atualizada."); } }
+    else if (action === "set-wl-enabled") {
+      var enableWl = actEl.getAttribute("data-value") === "1";
+      s.clinic.whiteLabelEnabled = enableWl;
+      s.clinic.name = enableWl ? (s.clinic.customBrandName || "Minha Clínica") : "Encorpei Saúde";
+      Data.save(); renderMain();
+      showToast(enableWl ? ("Modo White-Label ativado: " + s.clinic.name) : "Modo Encorpei Saúde (B2C) ativado!");
+    }
+    else if (action === "apply-wl-preset") {
+      var pid = actEl.getAttribute("data-id");
+      var prObj = (Data.WHITE_LABEL_PRESETS || []).find(function (x) { return x.id === pid; });
+      if (prObj) {
+        s.clinic.whiteLabelEnabled = prObj.whiteLabelEnabled;
+        if (prObj.mode === "b2c") {
+          s.clinic.name = "Encorpei Saúde";
+        } else {
+          s.clinic.customBrandName = prObj.brandName;
+          s.clinic.customTagline = prObj.tagline;
+          s.clinic.customSlug = prObj.slug;
+          s.clinic.customDomain = prObj.domain;
+          s.clinic.inviteCode = prObj.inviteCode;
+          s.clinic.wlAccent = prObj.accent;
+          s.clinic.wlAccentHover = prObj.hover;
+          s.clinic.wlAccentSoft = prObj.soft;
+          s.clinic.showPoweredBy = prObj.showPoweredBy;
+          s.clinic.customLogoDataUrl = "";
+          s.clinic.name = prObj.brandName;
+        }
+        Data.save(); renderMain();
+        showToast("Preset aplicado: " + prObj.label);
+      }
+    }
+    else if (action === "set-wl-color") {
+      syncWlDraftFromForm();
+      s.clinic.wlAccent = actEl.getAttribute("data-accent");
+      s.clinic.wlAccentHover = actEl.getAttribute("data-hover");
+      s.clinic.wlAccentSoft = actEl.getAttribute("data-soft");
+      s.clinic.accent = s.clinic.wlAccent;
+      s.clinic.accentHover = s.clinic.wlAccentHover;
+      s.clinic.accentSoft = s.clinic.wlAccentSoft;
+      s.clinic.whiteLabelEnabled = true;
+      s.clinic.name = s.clinic.customBrandName || "Minha Clínica";
+      Data.save(); renderMain(); showToast("Cor da marca aplicada.");
+    }
+    else if (action === "set-wl-powered") {
+      syncWlDraftFromForm();
+      s.clinic.showPoweredBy = actEl.getAttribute("data-value") === "1";
+      Data.save(); renderMain();
+      showToast(s.clinic.showPoweredBy ? "Selo Co-branded ativado." : "White-Label 100% Puro ativado.");
+    }
+    else if (action === "clear-wl-logo") {
+      syncWlDraftFromForm();
+      s.clinic.customLogoDataUrl = "";
+      Data.save(); renderMain();
+      showToast("Logo removida · monograma automático ativo.");
+    }
+    else if (action === "copy-wl-link") {
+      var slugCopy = Data.sanitizeBrandSlug(s.clinic.customSlug || s.clinic.customBrandName || "cardiovida");
+      var originBase = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://encorpei-saude.vercel.app";
+      var fullUrl = originBase + "/?clinic=" + encodeURIComponent(slugCopy);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullUrl).then(function () { showToast("Link White-Label copiado!"); }).catch(function () { showToast("Link: " + fullUrl); });
+      } else {
+        showToast("Link: " + fullUrl);
+      }
+    }
+    else if (action === "preview-wl-patient") {
+      var prevSpec = s.ui.proSpecialty || s.clinic.primarySpecialty || "cardiologista";
+      s.ui.wlPreviewReturnPro = true;
+      s.ui.patientOrigin = "b2b";
+      s.ui.patientSpecialty = prevSpec;
+      s.auth = { isAuthenticated: true, role: "patient", displayName: s.patient.name, email: Data.DEMO_ACCOUNTS.patient.email, reg: "", mfaVerified: false };
+      s.ui.route = "patient";
+      s.ui.workspace = "patient";
+      s.ui.patientPage = "hoje";
+      Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" });
+      showToast("Visão do paciente (" + Data.SPECIALTY_PATIENT_PACKS[prevSpec].label + " · " + (s.clinic.patientAppScope === "completo" ? "360º" : "Focado") + ")");
+    }
+    else if (action === "return-wl-studio") {
+      s.ui.wlPreviewReturnPro = false;
+      var spRet = s.specialties[s.ui.proSpecialty || "cardiologista"];
+      s.auth = { isAuthenticated: true, role: "pro", displayName: spRet.doctorName, email: Data.DEMO_ACCOUNTS.pro[s.ui.proSpecialty || "cardiologista"].email, reg: spRet.doctorReg, mfaVerified: true };
+      s.ui.route = "pro";
+      s.ui.workspace = "pro";
+      s.ui.proPage = "clinica";
+      Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    else if (action === "go-vertical") {
+      closeMobileSheet(); closeModal();
+      var vKey = actEl.getAttribute("data-vertical") || "b2c";
+      s.ui.landingVertical = vKey;
+      s.ui.route = "landing";
+      if (vKey !== "b2c" && Data.SPECIALTY_PATIENT_PACKS[vKey]) {
+        s.ui.proSpecialty = vKey;
+        s.ui.loginSpecialty = vKey;
+      }
+      syncVerticalUrl(vKey);
+      Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    else if (action === "launch-specialty-patient") {
+      closeMobileSheet(); closeModal();
+      var lsKey = actEl.getAttribute("data-spec") || "cardiologista";
+      s.clinic.primarySpecialty = lsKey;
+      s.clinic.patientAppScope = "focado";
+      s.ui.patientOrigin = "b2b";
+      s.ui.patientSpecialty = lsKey;
+      s.ui.proSpecialty = lsKey;
+      s.ui.wlPreviewReturnPro = true;
+      s.auth = { isAuthenticated: true, role: "patient", displayName: s.patient.name, email: Data.DEMO_ACCOUNTS.patient.email, reg: "", mfaVerified: false };
+      s.ui.route = "patient";
+      s.ui.workspace = "patient";
+      s.ui.patientPage = "hoje";
+      Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" });
+      showToast("App do Paciente · " + Data.SPECIALTY_PATIENT_PACKS[lsKey].label + " (Modo Focado)");
+    }
+    else if (action === "launch-specialty-pro") {
+      closeMobileSheet(); closeModal();
+      var lpKey = actEl.getAttribute("data-spec") || "cardiologista";
+      var spObj = s.specialties[lpKey] || s.specialties.cardiologista;
+      s.clinic.primarySpecialty = lpKey;
+      s.ui.proSpecialty = lpKey;
+      s.ui.loginSpecialty = lpKey;
+      s.ui.proRecordTab = Data.SPECIALTY_RBAC[lpKey].allowedTabs[0].id;
+      s.auth = { isAuthenticated: true, role: "pro", displayName: spObj.doctorName, email: Data.DEMO_ACCOUNTS.pro[lpKey].email, reg: spObj.doctorReg, mfaVerified: true };
+      s.ui.route = "pro";
+      s.ui.workspace = "pro";
+      s.ui.proPage = "mesa";
+      Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" });
+      showToast("Painel " + spObj.label + " aberto · RBAC ativo");
+    }
+    else if (action === "set-clinic-specialty") {
+      var csKey = actEl.getAttribute("data-value") || "cardiologista";
+      s.clinic.primarySpecialty = csKey;
+      s.ui.proSpecialty = csKey;
+      s.ui.patientSpecialty = csKey;
+      Data.save(); renderMain();
+      showToast("Especialidade da clínica definida para " + Data.SPECIALTY_PATIENT_PACKS[csKey].label);
+    }
+    else if (action === "set-clinic-scope") {
+      var scVal = actEl.getAttribute("data-value") === "completo" ? "completo" : "focado";
+      s.clinic.patientAppScope = scVal;
+      Data.save(); renderMain();
+      showToast(scVal === "completo" ? "Paciente com acesso ao App Completo (CEO 360º)." : "Paciente focado apenas na especialidade.");
+    }
+    else if (action === "copy-vertical-link") {
+      var slugV = actEl.getAttribute("data-slug") || "cardiologia";
+      var baseV = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "https://encorpei-saude.vercel.app";
+      var urlV = baseV + "/" + slugV;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(urlV).then(function () { showToast("Link copiado: " + urlV); }).catch(function () { showToast("Link: " + urlV); });
+      } else { showToast("Link: " + urlV); }
+    }
+    else if (action === "open-wl-studio") {
+      closeMobileSheet(); closeModal();
+      var wlSpec = actEl.getAttribute("data-spec") || "cardiologista";
+      s.clinic.whiteLabelEnabled = true;
+      s.clinic.primarySpecialty = wlSpec;
+      s.clinic.name = s.clinic.customBrandName || "Instituto CardioVida";
+      s.ui.proSpecialty = wlSpec;
+      var spWl = s.specialties[wlSpec] || s.specialties.cardiologista;
+      s.auth = { isAuthenticated: true, role: "pro", displayName: spWl.doctorName, email: Data.DEMO_ACCOUNTS.pro[wlSpec].email, reg: spWl.doctorReg, mfaVerified: true };
+      s.ui.route = "pro";
+      s.ui.workspace = "pro";
+      s.ui.proPage = "clinica";
+      Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" });
+      showToast("Estúdio White-Label aberto · personalize sua clínica!");
+    }
+    else if (action === "start-b2c-login") {
+      closeMobileSheet(); closeModal();
+      s.clinic.whiteLabelEnabled = false;
+      s.clinic.name = "Encorpei Saúde";
+      s.ui.patientOrigin = "b2c";
+      s.ui.landingVertical = "b2c";
+      s.ui.loginRole = "patient";
+      s.ui.route = "login";
+      Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" });
+    }
   });
 
   document.addEventListener("change", function (e) {
@@ -3079,6 +3681,35 @@
       return;
     }
 
+    if (t.id === "wl-logo-upload" && t.files && t.files[0]) {
+      syncWlDraftFromForm();
+      var logoFile = t.files[0], logoReader = new FileReader();
+      logoReader.onload = function (ev) {
+        var imgObj = new Image();
+        imgObj.onload = function () {
+          try {
+            var maxDim = 256, iw = imgObj.width || 256, ih = imgObj.height || 256;
+            var scale = Math.min(1, maxDim / Math.max(iw, ih));
+            var cw = Math.max(1, Math.round(iw * scale)), ch = Math.max(1, Math.round(ih * scale));
+            var cv = document.createElement("canvas");
+            cv.width = cw; cv.height = ch;
+            var ctx = cv.getContext("2d");
+            ctx.drawImage(imgObj, 0, 0, cw, ch);
+            s.clinic.customLogoDataUrl = cv.toDataURL("image/png");
+          } catch (err) {
+            s.clinic.customLogoDataUrl = ev.target.result;
+          }
+          s.clinic.whiteLabelEnabled = true;
+          s.clinic.name = s.clinic.customBrandName || "Minha Clínica";
+          Data.save(); renderMain();
+          showToast("Logo da clínica aplicada ao app e login!");
+        };
+        imgObj.onerror = function () { showToast("Não foi possível carregar essa imagem."); };
+        imgObj.src = ev.target.result;
+      };
+      logoReader.readAsDataURL(logoFile);
+      return;
+    }
     if (t.id === "csv-file-input" && t.files && t.files[0]) {
       var csvReader = new FileReader();
       csvReader.onload = function (ev) { openCsvImportModal(String(ev.target.result || "")); };
@@ -3344,6 +3975,22 @@
       showToast("Solicitação recebida! Vamos conectar você a " + specChosen + " no " + cadenceChosen + ".");
       return;
     }
+    if (f.id === "wl-brand-form") {
+      var newName = (f.brandName && f.brandName.value.trim()) || "Minha Clínica";
+      var newTag = (f.tagline && f.tagline.value.trim()) || "Medicina de Longevidade";
+      var newSlug = Data.sanitizeBrandSlug((f.slug && f.slug.value.trim()) || newName);
+      var newInvite = (f.inviteCode && f.inviteCode.value.trim().toUpperCase()) || "CLINICA-2026";
+      s.clinic.whiteLabelEnabled = true;
+      s.clinic.customBrandName = newName;
+      s.clinic.customTagline = newTag;
+      s.clinic.customSlug = newSlug;
+      s.clinic.customDomain = "app." + newSlug + ".com.br";
+      s.clinic.inviteCode = newInvite;
+      s.clinic.name = newName;
+      Data.save(); renderMain();
+      showToast("Identidade \"" + newName + "\" salva e aplicada em todo o app!");
+      return;
+    }
     if (f.id === "order-band-form") {
       closeModal();
       showToast("Pedido da Pulseira H9/H59 registrado para o CEP " + f.cep.value.trim() + "! Enviaremos os detalhes para " + f.email.value.trim() + ".");
@@ -3401,7 +4048,14 @@
     else if (f.id === "edit-target-form") { var bm = s.patient.labs.biomarkers.find(function (b) { return b.id === f.getAttribute("data-id"); }); if (bm) { bm.doctorMin = Number(f.min.value); bm.doctorMax = Number(f.max.value); closeModal(); Data.save(); renderMain(); showToast("Alvo atualizado em ambos os painéis!"); } }
     else if (f.id === "hr-cap-form") { var cap = Number(document.getElementById("hr-cap-input").value); if (cap >= 100 && cap <= 200) { s.patient.trainingHrMax = cap; Data.save(); renderMain(); showToast("Limite FC salvo e enviado ao Personal!"); } }
     else if (f.id === "care-note-form") { var cn = document.getElementById("care-note-input"); if (cn && cn.value.trim()) { var sp2 = s.specialties[s.ui.proSpecialty]; s.patient.careTeamNotes.unshift({ id: "n-" + Date.now(), date: "Hoje", author: sp2.doctorName + " (" + sp2.label + ")", text: cn.value.trim() }); Data.save(); renderMain(); showToast("Nota publicada."); } }
-    else if (f.id === "invite-patient-form") { var nm = f.name.value.trim(); if (nm) { s.portfolio.push({ id: "pac-" + Date.now(), isLiveSynced: false, name: nm, age: 35, program: f.program.value, status: "ok", readiness: 80, wearableSummary: f.h59.checked ? "Pulseira H59" : "Pendente", adherencePct: 100, labFlag: "Convite enviado", lastActive: "agora", triageReason: "Convite LGPD enviado." }); s.clinic.seatsUsed += 1; closeModal(); Data.save(); renderMain(); showToast("Convite gerado!"); } }
+    else if (f.id === "invite-patient-form") { var nm = f.name.value.trim(); if (nm) { var useBand = !!(f.h59 && f.h59.checked); var pScope = (f.appScope && f.appScope.value) || "focado"; s.portfolio.push({ id: "pac-" + Date.now(), isLiveSynced: false, name: nm, age: 35, program: f.program.value, appScope: pScope, status: "ok", readiness: 80, wearableSummary: useBand ? "Pulseira H59" : "App Celular", adherencePct: 100, labFlag: "Convite enviado", lastActive: "agora", triageReason: "Convite LGPD enviado (" + (pScope === "completo" ? "360º" : "Focado") + ")." }); s.clinic.seatsUsed += 1; closeModal(); Data.save(); renderMain(); showToast("Convite gerado (" + (pScope === "completo" ? "App 360º" : "Focado") + ")!"); } }
+  });
+
+  window.addEventListener("popstate", function () {
+    var v = Data.resolveVerticalFromUrl ? Data.resolveVerticalFromUrl() : "";
+    Data.state.ui.landingVertical = v || "b2c";
+    Data.state.ui.route = "landing";
+    renderMain();
   });
 
   document.getElementById("modal-root").addEventListener("click", function (e) { if (e.target.id === "modal-root") closeModal(); });

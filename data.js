@@ -1,6 +1,382 @@
 (function () {
   var STORAGE_KEY = "encorpei_saude_v7_1_state";
 
+  var SPECIALTY_PATIENT_PACKS = {
+    cardiologista: {
+      key: "cardiologista",
+      slug: "cardiologia",
+      path: "/cardiologia",
+      label: "Cardiologia",
+      shortLabel: "Cardio",
+      proTitle: "Cardiologista",
+      hasWearable: true,
+      accent: "#3AD195",
+      hover: "#5CE3AC",
+      soft: "rgba(58, 209, 149, 0.14)",
+      badge: "COM PULSEIRA BIOMÉTRICA H59 · ECG & MRPA",
+      heroTitle: "Seu consultório de Cardiologia conectado 24h ao coração do paciente.",
+      heroSub: "Telemonitoramento com pulseira biométrica H59 opcional, ECG de derivação única, pressão MRPA validada, sono e exames lipídicos. Tudo em um app limpo só de coração.",
+      heroImgDark: "assets/doctor-fullbleed-dark.jpg",
+      heroImgLight: "assets/doctor-fullbleed-light.jpg",
+      heroSecondaryDark: "assets/pulseira-fullbleed-dark.jpg",
+      heroSecondaryLight: "assets/pulseira-fullbleed-light.jpg",
+      marquee: ["ECG Derivação I", "MRPA Validada", "HRV & Recuperação", "Pulseira H59 Opcional", "LDL & ApoB no alvo", "Alertas de arritmia", "Teto de FC no treino"],
+      focusedPages: ["hoje", "pulseira", "exames", "remedios", "bemestar"],
+      dockTabs: ["hoje", "pulseira", "exames", "remedios", "bemestar"],
+      patientTabLabels: { hoje: "Início", pulseira: "Coração", exames: "Exames", remedios: "Remédios", bemestar: "Médico" },
+      features: [
+        "Ritmo cardíaco, HRV, SpO₂ e sono via Pulseira H59 (Android) ou CSV/Apple Health",
+        "Pressão arterial (MRPA) separada da estimativa óptica conforme diretrizes",
+        "Alvos médicos de LDL, ApoB, PCR-us e limite de FC para treinos seguros",
+        "Orientação médica direta no app e triagem de sinais de alarme 192"
+      ],
+      homeKicker: "ACOMPANHAMENTO CARDIOLÓGICO · COM PULSEIRA H59",
+      homeHeadline: "Coração, Pressão & Ritmo",
+      homeSubtitle: "Painel focado do seu cardiologista: ECG, MRPA, sono, exames e medicações."
+    },
+    endocrinologista: {
+      key: "endocrinologista",
+      slug: "endocrino",
+      path: "/endocrino",
+      label: "Endocrinologia",
+      shortLabel: "Endócrino",
+      proTitle: "Endocrinologista",
+      hasWearable: false,
+      accent: "#5BA4E6",
+      hover: "#7FB9EE",
+      soft: "rgba(91, 164, 230, 0.15)",
+      badge: "100% NO CELULAR · SEM PULSEIRA · WHITE-LABEL",
+      heroTitle: "Metabolismo, GLP-1 e jejum guiado na palma da mão do seu paciente.",
+      heroSub: "Acompanhe perda de peso com proteção muscular, fases do jejum (0h a 48h), proteína diária, glicemia, HOMA-IR e evolução DEXA. Sem exigir compra de pulseira.",
+      heroImgDark: "assets/app-fasting-dark.jpg",
+      heroImgLight: "assets/app-fasting-light.jpg",
+      heroSecondaryDark: "assets/app-hero-horizon-dark.jpg",
+      heroSecondaryLight: "assets/app-hero-horizon-light.jpg",
+      marquee: ["Protocolo GLP-1", "Jejum 16h · 24h · 36h · 48h", "HOMA-IR & HbA1c", "Proteção de Massa Magra", "Meta Proteica Diária", "Sem exigir pulseira", "Exames & Leitura IA"],
+      focusedPages: ["hoje", "jejum", "nutricao", "corpo", "exames", "remedios", "bemestar"],
+      dockTabs: ["hoje", "jejum", "nutricao", "corpo"],
+      patientTabLabels: { hoje: "Início", jejum: "Jejum", nutricao: "Nutrição", corpo: "Corpo" },
+      features: [
+        "Cronômetro de jejum ao vivo com explicação fisiológica fase por fase (0h → 48h)",
+        "Acompanhamento de dose e semana do protocolo GLP-1 com alerta de proteína",
+        "Peso, gordura visceral, massa magra DEXA e exames metabólicos com leitura IA",
+        "Funciona 100% no celular do paciente, sem necessidade de hardware extra"
+      ],
+      homeKicker: "ENDOCRINOLOGIA & METABOLOGIA · 100% CELULAR",
+      homeHeadline: "Metabolismo, Jejum & GLP-1",
+      homeSubtitle: "Painel focado do seu endocrinologista: jejum, peso, proteína, exames e protocolo."
+    },
+    nutricionista: {
+      key: "nutricionista",
+      slug: "nutricao",
+      path: "/nutricao",
+      label: "Nutrição",
+      shortLabel: "Nutrição",
+      proTitle: "Nutricionista",
+      hasWearable: false,
+      accent: "#E6C478",
+      hover: "#F2D794",
+      soft: "rgba(230, 196, 120, 0.15)",
+      badge: "100% NO CELULAR · SEM PULSEIRA · WHITE-LABEL",
+      heroTitle: "Cardápio real, foto do prato por IA e adesão diária no seu consultório.",
+      heroSub: "Seu paciente fotografa Café, Almoço, Lanche e Jantar. A IA estima calorias e macros, atualiza o gráfico de 7 dias e sincroniza direto com o seu painel nutricional.",
+      heroImgDark: "assets/meal-salmon-dark.jpg",
+      heroImgLight: "assets/meal-salmon.jpg",
+      heroSecondaryDark: "assets/meal-bowl.jpg",
+      heroSecondaryLight: "assets/meal-bowl-light.jpg",
+      marquee: ["Foto do Prato com IA", "Gráfico 7 Dias de Calorias", "Metas de Proteína ao Vivo", "Hidratação Calibrada", "4 Refeições Visuais", "Sem exigir pulseira", "Exames & Composição"],
+      focusedPages: ["hoje", "nutricao", "corpo", "exames", "remedios", "bemestar"],
+      dockTabs: ["hoje", "nutricao", "corpo", "exames", "bemestar"],
+      patientTabLabels: { hoje: "Início", nutricao: "Pratos", corpo: "Corpo", exames: "Exames", bemestar: "Nutri" },
+      features: [
+        "Scanner visual de refeições (Café, Almoço, Lanche e Jantar) com macros por IA",
+        "Gráfico diário de 7 dias comparando consumo real com a meta prescrita",
+        "Editor ao vivo de calorias, proteína, carbo, gordura, fibras e água",
+        "100% no celular do paciente, sem fricção e sem depender de pulseira"
+      ],
+      homeKicker: "NUTRIÇÃO CLÍNICA & PRECISÃO · 100% CELULAR",
+      homeHeadline: "Pratos IA, Macros & Água",
+      homeSubtitle: "Painel focado da sua nutricionista: refeições, calorias 7d, água e evolução."
+    },
+    fisioterapeuta: {
+      key: "fisioterapeuta",
+      slug: "fisioterapia",
+      path: "/fisioterapia",
+      label: "Fisioterapia",
+      shortLabel: "Fisio",
+      proTitle: "Fisioterapeuta",
+      hasWearable: false,
+      accent: "#D98A63",
+      hover: "#EA9F7A",
+      soft: "rgba(217, 138, 99, 0.15)",
+      badge: "100% NO CELULAR · SEM PULSEIRA · WHITE-LABEL",
+      heroTitle: "Reabilitação clínica com vídeos guiados e acompanhamento real fora da clínica.",
+      heroSub: "Plano de tratamento editável por você e pelo paciente, exercícios com vídeo demonstrativo, cadência respiratória, escala de dor EVA e evolução de amplitude (ADM).",
+      heroImgDark: "assets/app-physio-dark.jpg",
+      heroImgLight: "assets/app-physio-light.jpg",
+      heroSecondaryDark: "assets/hero-beach.jpg",
+      heroSecondaryLight: "assets/hero-beach-light.jpg",
+      marquee: ["Plano de Tratamento 6/12", "Vídeos Demonstrativos", "Cadência Respiratória", "Escala de Dor EVA", "Amplitude Articular (ADM)", "Sem exigir pulseira", "Acompanhamento Remoto"],
+      focusedPages: ["hoje", "fisioterapia", "corpo", "bemestar"],
+      dockTabs: ["hoje", "fisioterapia", "corpo", "bemestar"],
+      patientTabLabels: { hoje: "Início", fisioterapia: "Tratam.", corpo: "Dor/Corpo", bemestar: "Fisio" },
+      features: [
+        "Plano clínico completo: diagnóstico, fase, modalidade e progresso de sessões",
+        "Exercícios em casa com link de vídeo ou animação biomecânica guiada",
+        "Check-in diário de execução e alerta imediato se o paciente relatar dor",
+        "App super limpo (4 abas) sem distrações de dieta, jejum ou academia"
+      ],
+      homeKicker: "FISIOTERAPIA & REABILITAÇÃO · 100% CELULAR",
+      homeHeadline: "Tratamento, Vídeos & Dor",
+      homeSubtitle: "Painel focado do seu fisioterapeuta: sessões, exercícios guiados, ADM e EVA."
+    },
+    personal: {
+      key: "personal",
+      slug: "personal",
+      path: "/personal",
+      label: "Personal Trainer",
+      shortLabel: "Personal",
+      proTitle: "Personal Trainer",
+      hasWearable: false,
+      accent: "#8DA4FF",
+      hover: "#A9BCFF",
+      soft: "rgba(141, 164, 255, 0.15)",
+      badge: "100% NO CELULAR · SEM PULSEIRA · WHITE-LABEL",
+      heroTitle: "Treinos de alto nível com 70 aparelhos, cargas e evolução muscular real.",
+      heroSub: "Monte fichas semanais em segundos, acompanhe séries, descanso, recordes pessoais (PRs), volume por grupo muscular e restrições da fisioterapia em um app com a sua marca.",
+      heroImgDark: "assets/hero-gym.jpg",
+      heroImgLight: "assets/hero-gym-light.jpg",
+      heroSecondaryDark: "assets/hero-basketball.jpg",
+      heroSecondaryLight: "assets/hero-basketball-light.jpg",
+      marquee: ["70 Aparelhos de Academia", "Cronômetro de Descanso", "Progressão de Cargas", "Volume Muscular Semanal", "ACWR & Recordes (PR)", "Sem exigir pulseira", "White-Label do Personal"],
+      focusedPages: ["hoje", "treinos", "corpo", "nutricao", "bemestar"],
+      dockTabs: ["hoje", "treinos", "corpo", "nutricao", "bemestar"],
+      patientTabLabels: { hoje: "Início", treinos: "Treino", corpo: "Músculos", nutricao: "Dieta", bemestar: "Coach" },
+      features: [
+        "Montador profissional com 70 aparelhos e publicação instantânea no app do aluno",
+        "Registro de séries, cargas, RPE, drop-set e cronômetro de descanso integrado",
+        "Mapa muscular segmentar e gráfico semanal de estímulo por grupo",
+        "Sigilo LGPD preservado: o personal vê treino e metas, sem exames médicos privados"
+      ],
+      homeKicker: "TREINAMENTO & PERFORMANCE · 100% CELULAR",
+      homeHeadline: "Treino, Cargas & Músculos",
+      homeSubtitle: "Painel focado do seu personal: ficha do dia, evolução de cargas e mapa muscular."
+    }
+  };
+
+  var FUTURE_PROFESSIONS = [
+    { label: "Ortopedia & Medicina do Esporte", desc: "Pós-operatório, retorno ao esporte e laudos integrados à fisioterapia." },
+    { label: "Psiquiatria & Psicologia Clínica", desc: "Check-in diário de humor, sono, estresse e adesão terapêutica." },
+    { label: "Geriatria & Longevidade 60+", desc: "Modo cuidador familiar, força funcional, quedas e medicação simples." },
+    { label: "Ginecologia & Saúde da Mulher", desc: "Ciclo, climatério, massa óssea (DEXA), composição e nutrição hormonal." }
+  ];
+
+  var ALL_PATIENT_PAGES = ["hoje", "visao360", "nutricao", "jejum", "fisioterapia", "treinos", "corpo", "exames", "remedios", "pulseira", "bemestar"];
+
+  function resolveVerticalFromUrl() {
+    try {
+      var pathname = String(window.location.pathname || "/").toLowerCase().replace(/\/+$/, "");
+      var params = new URLSearchParams(window.location.search || "");
+      var q = String(params.get("para") || params.get("especialidade") || params.get("vertical") || "").toLowerCase().trim();
+      var candidates = [q, pathname.replace(/^\/+/, "")];
+      var mapSlug = {
+        cardiologia: "cardiologista", cardiologista: "cardiologista", cardio: "cardiologista",
+        endocrino: "endocrinologista", endocrinologia: "endocrinologista", endocrinologista: "endocrinologista",
+        nutricao: "nutricionista", nutricionista: "nutricionista", nutri: "nutricionista",
+        fisioterapia: "fisioterapeuta", fisioterapeuta: "fisioterapeuta", fisio: "fisioterapeuta",
+        personal: "personal", "personal-trainer": "personal", academia: "personal", treino: "personal",
+        b2c: "b2c", encorpei: "b2c", completo: "b2c"
+      };
+      for (var i = 0; i < candidates.length; i++) {
+        if (candidates[i] && mapSlug[candidates[i]]) return mapSlug[candidates[i]];
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function getPatientExperienceConfig(state) {
+    var ui = (state && state.ui) || {};
+    var clinic = (state && state.clinic) || {};
+    var origin = ui.patientOrigin === "b2b" ? "b2b" : "b2c";
+    var spec = (ui.patientSpecialty && SPECIALTY_PATIENT_PACKS[ui.patientSpecialty])
+      ? ui.patientSpecialty
+      : (clinic.primarySpecialty && SPECIALTY_PATIENT_PACKS[clinic.primarySpecialty] ? clinic.primarySpecialty : "cardiologista");
+    var pack = SPECIALTY_PATIENT_PACKS[spec];
+    var scope = origin === "b2c" ? "completo" : (clinic.patientAppScope === "completo" ? "completo" : "focado");
+    var isFocused = origin === "b2b" && scope === "focado";
+    var hasWearable = origin === "b2c" || spec === "cardiologista";
+    var allowedPages = isFocused
+      ? pack.focusedPages.slice()
+      : ALL_PATIENT_PAGES.filter(function (pg) { return hasWearable || pg !== "pulseira"; });
+    return {
+      origin: origin,
+      scope: scope,
+      isFocused: isFocused,
+      specialty: spec,
+      pack: pack,
+      allowedPages: allowedPages,
+      hasWearable: hasWearable,
+      scopeLabel: origin === "b2c"
+        ? "Encorpei Saúde · B2C Completo (360º)"
+        : (isFocused ? pack.label + " · Modo Focado" : pack.label + " · Modo Completo (360º)")
+    };
+  }
+
+  var WHITE_LABEL_PRESETS = [
+    {
+      id: "encorpei_b2c",
+      mode: "b2c",
+      label: "Encorpei Saúde (B2C)",
+      desc: "Venda direta ao consumidor · Marca própria",
+      whiteLabelEnabled: false,
+      brandName: "Encorpei Saúde",
+      tagline: "Seja o CEO da sua própria saúde",
+      slug: "encorpei",
+      domain: "encorpei-saude.vercel.app",
+      inviteCode: "ENCORPEI-360",
+      accent: "#E8CF96",
+      hover: "#F5E2B4",
+      soft: "rgba(232, 207, 150, 0.14)",
+      showPoweredBy: false
+    },
+    {
+      id: "cardiovida",
+      mode: "wl",
+      label: "Instituto CardioVida",
+      desc: "Cardiologia · White-Label",
+      whiteLabelEnabled: true,
+      brandName: "Instituto CardioVida",
+      tagline: "Cardiologia Preventiva & Longevidade 360º",
+      slug: "cardiovida",
+      domain: "app.institutocardiovida.com.br",
+      inviteCode: "CARDIOVIDA-2026",
+      accent: "#22A978",
+      hover: "#3AD195",
+      soft: "rgba(58, 209, 149, 0.15)",
+      showPoweredBy: true
+    },
+    {
+      id: "lumina_endo",
+      mode: "wl",
+      label: "Clínica Lumina",
+      desc: "Endocrinologia & Metabologia · White-Label Puro",
+      whiteLabelEnabled: true,
+      brandName: "Clínica Lumina",
+      tagline: "Metabolismo, Jejum & Composição Corporal",
+      slug: "lumina",
+      domain: "saude.clinicalumina.com.br",
+      inviteCode: "LUMINA-2026",
+      accent: "#4A90D9",
+      hover: "#70ADEB",
+      soft: "rgba(74, 144, 217, 0.16)",
+      showPoweredBy: false
+    },
+    {
+      id: "move_fisio",
+      mode: "wl",
+      label: "Studio Move",
+      desc: "Fisioterapia & Esporte · White-Label",
+      whiteLabelEnabled: true,
+      brandName: "Studio Move",
+      tagline: "Reabilitação Clínica & Performance",
+      slug: "studiomove",
+      domain: "app.studiomove.com.br",
+      inviteCode: "MOVE-2026",
+      accent: "#C97A55",
+      hover: "#DE9572",
+      soft: "rgba(201, 122, 85, 0.15)",
+      showPoweredBy: true
+    }
+  ];
+
+  function buildBrandInitials(name) {
+    var clean = String(name || "MC")
+      .replace(/^(cl[ií]nica|instituto|centro|studio|espa[çc]o|grupo|dr\.?|dra\.?)\s+/i, "")
+      .trim();
+    var parts = (clean || String(name || "MC")).split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    var single = parts[0] || "MC";
+    var caps = single.match(/[A-ZÀ-Ú]/g);
+    if (caps && caps.length >= 2) return (caps[0] + caps[1]).toUpperCase();
+    return single.slice(0, 2).toUpperCase();
+  }
+
+  function sanitizeBrandSlug(val) {
+    return String(val || "")
+      .toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 32) || "minha-clinica";
+  }
+
+  function buildDefaultClinic() {
+    return {
+      whiteLabelEnabled: false,
+      primarySpecialty: "cardiologista",
+      patientAppScope: "focado",
+      name: "Encorpei Saúde",
+      clinicDisplayName: "Instituto Encorpei Longevidade",
+      customBrandName: "Instituto CardioVida",
+      customTagline: "Cardiologia Preventiva & Longevidade 360º",
+      customLogoDataUrl: "",
+      customSlug: "cardiovida",
+      customDomain: "app.institutocardiovida.com.br",
+      inviteCode: "CARDIOVIDA-2026",
+      showPoweredBy: true,
+      wlAccent: "#22A978",
+      wlAccentHover: "#3AD195",
+      wlAccentSoft: "rgba(58, 209, 149, 0.15)",
+      accent: "#E8CF96",
+      accentHover: "#F5E2B4",
+      accentSoft: "rgba(232, 207, 150, 0.14)",
+      planName: "Clínica Multidisciplinar White-Label",
+      seatsUsed: 68,
+      seatsLimit: 250,
+      h59Allocated: 54,
+      h59Stock: 26,
+      monthlyProgramRevenue: 48600
+    };
+  }
+
+  function getActiveBrand(state) {
+    var c = (state && state.clinic) || buildDefaultClinic();
+    if (!c.whiteLabelEnabled) {
+      return {
+        isWhiteLabel: false,
+        name: "Encorpei Saúde",
+        tagline: "Seja o CEO da sua própria saúde",
+        logoDataUrl: "",
+        initials: "ES",
+        slug: "encorpei",
+        domain: "encorpei-saude.vercel.app",
+        inviteCode: "ENCORPEI-360",
+        accent: "#E8CF96",
+        accentHover: "#F5E2B4",
+        accentSoft: "rgba(232, 207, 150, 0.14)",
+        showPoweredBy: false,
+        poweredByText: ""
+      };
+    }
+    var nm = String(c.customBrandName || "Minha Clínica").trim() || "Minha Clínica";
+    var sl = sanitizeBrandSlug(c.customSlug || nm);
+    return {
+      isWhiteLabel: true,
+      name: nm,
+      tagline: String(c.customTagline || "Medicina de Longevidade").trim(),
+      logoDataUrl: c.customLogoDataUrl || "",
+      initials: buildBrandInitials(nm),
+      slug: sl,
+      domain: c.customDomain || ("app." + sl + ".com.br"),
+      inviteCode: String(c.inviteCode || "CLINICA-2026").trim(),
+      accent: c.wlAccent || "#22A978",
+      accentHover: c.wlAccentHover || "#3AD195",
+      accentSoft: c.wlAccentSoft || "rgba(58, 209, 149, 0.15)",
+      showPoweredBy: !!c.showPoweredBy,
+      poweredByText: c.showPoweredBy ? "Tecnologia Encorpei Saúde" : ""
+    };
+  }
+
   var FASTING_PROTOCOLS = [
     { hours: 16, code: "16h", label: "16h · Metabólico", risk: "baixo", requiresDoctor: false, badge: "Diário", summary: "Queda da insulina basal, maior foco e flexibilidade metabólica na rotina diária." },
     { hours: 24, code: "24h", label: "24h · Autofagia", risk: "moderado", requiresDoctor: false, badge: "Intermediário", summary: "Depleção de glicogênio hepático, cetose leve e ativação inicial de autofagia celular." },
@@ -760,6 +1136,7 @@
       ui: {
         theme: "dark",
         route: "landing",
+        landingVertical: "b2c",
         landingPreviewRole: "patient",
         landingModuleTab: "biometria",
         landingPhysioMode: "treino",
@@ -798,21 +1175,12 @@
         proSearch: "",
         proStatusFilter: "todos",
         mrrPros: 120,
-        mrrClinics: 12
+        mrrClinics: 12,
+        wlPreviewReturnPro: false,
+        patientOrigin: "b2c",
+        patientSpecialty: "cardiologista"
       },
-      clinic: {
-        name: "Encorpei Saúde",
-        clinicDisplayName: "Instituto Encorpei Longevidade",
-        accent: "#E8CF96",
-        accentHover: "#F5E2B4",
-        accentSoft: "rgba(232, 207, 150, 0.14)",
-        planName: "Clínica Multidisciplinar White-Label",
-        seatsUsed: 68,
-        seatsLimit: 250,
-        h59Allocated: 54,
-        h59Stock: 26,
-        monthlyProgramRevenue: 48600
-      },
+      clinic: buildDefaultClinic(),
       patient: {
         id: "pac-carlos",
         name: "Carlos Eduardo Ferreira",
@@ -1131,12 +1499,88 @@
     };
   }
 
+  function hydrateClinicAndQuery(state) {
+    var defC = buildDefaultClinic();
+    if (!state.clinic) state.clinic = defC;
+    var c = state.clinic;
+    if (typeof c.whiteLabelEnabled !== "boolean") {
+      if (c.name && c.name !== "Encorpei Saúde") {
+        c.whiteLabelEnabled = true;
+        c.customBrandName = c.name;
+      } else {
+        c.whiteLabelEnabled = false;
+      }
+    }
+    if (!c.customBrandName) c.customBrandName = defC.customBrandName;
+    if (!c.customTagline) c.customTagline = defC.customTagline;
+    if (typeof c.customLogoDataUrl !== "string") c.customLogoDataUrl = "";
+    if (!c.customSlug) c.customSlug = sanitizeBrandSlug(c.customBrandName);
+    if (!c.customDomain) c.customDomain = "app." + c.customSlug + ".com.br";
+    if (!c.inviteCode) c.inviteCode = defC.inviteCode;
+    if (typeof c.showPoweredBy !== "boolean") c.showPoweredBy = true;
+    if (!c.wlAccent) c.wlAccent = defC.wlAccent;
+    if (!c.wlAccentHover) c.wlAccentHover = defC.wlAccentHover;
+    if (!c.wlAccentSoft) c.wlAccentSoft = defC.wlAccentSoft;
+    if (typeof state.ui.wlPreviewReturnPro !== "boolean") state.ui.wlPreviewReturnPro = false;
+    if (!c.primarySpecialty || !SPECIALTY_PATIENT_PACKS[c.primarySpecialty]) c.primarySpecialty = "cardiologista";
+    if (c.patientAppScope !== "focado" && c.patientAppScope !== "completo") c.patientAppScope = "focado";
+    if (state.ui.patientOrigin !== "b2c" && state.ui.patientOrigin !== "b2b") state.ui.patientOrigin = "b2c";
+    if (!state.ui.patientSpecialty || !SPECIALTY_PATIENT_PACKS[state.ui.patientSpecialty]) state.ui.patientSpecialty = c.primarySpecialty;
+    if (!state.ui.landingVertical) state.ui.landingVertical = "b2c";
+
+    var urlVertical = resolveVerticalFromUrl();
+    if (urlVertical) {
+      state.ui.landingVertical = urlVertical;
+      if (urlVertical !== "b2c" && SPECIALTY_PATIENT_PACKS[urlVertical]) {
+        state.ui.route = "landing";
+        state.ui.proSpecialty = urlVertical;
+        state.ui.loginSpecialty = urlVertical;
+      }
+    }
+
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var clinicParam = params.get("clinic") || params.get("wl") || "";
+      var modeParam = params.get("mode") || "";
+      if (modeParam.toLowerCase() === "b2c" || clinicParam.toLowerCase() === "b2c" || clinicParam.toLowerCase() === "encorpei") {
+        c.whiteLabelEnabled = false;
+        c.name = "Encorpei Saúde";
+        if (!state.auth.isAuthenticated) state.ui.route = "login";
+      } else if (clinicParam) {
+        var norm = sanitizeBrandSlug(clinicParam);
+        var preset = WHITE_LABEL_PRESETS.find(function (p) { return p.mode === "wl" && (p.slug === norm || p.id === norm); });
+        if (preset) {
+          c.whiteLabelEnabled = true;
+          c.customBrandName = preset.brandName;
+          c.customTagline = preset.tagline;
+          c.customSlug = preset.slug;
+          c.customDomain = preset.domain;
+          c.inviteCode = preset.inviteCode;
+          c.wlAccent = preset.accent;
+          c.wlAccentHover = preset.hover;
+          c.wlAccentSoft = preset.soft;
+          c.showPoweredBy = preset.showPoweredBy;
+          c.name = preset.brandName;
+        } else {
+          var nice = clinicParam.replace(/[-_]+/g, " ").replace(/\b\w/g, function (ch) { return ch.toUpperCase(); }).trim();
+          c.whiteLabelEnabled = true;
+          c.customBrandName = nice;
+          c.customSlug = norm;
+          c.customDomain = "app." + norm + ".com.br";
+          c.name = nice;
+        }
+        if (!state.auth.isAuthenticated) state.ui.route = "login";
+      }
+    } catch (err) {}
+    return state;
+  }
+
   function loadState() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return buildInitialState();
+      if (!raw) return hydrateClinicAndQuery(buildInitialState());
       var parsed = JSON.parse(raw);
-      if (!parsed || !parsed.auth || !parsed.ui || !parsed.ui.route || !parsed.patient || !parsed.patient.workouts || !parsed.patient.workouts.days) return buildInitialState();
+      if (!parsed || !parsed.auth || !parsed.ui || !parsed.ui.route || !parsed.patient || !parsed.patient.workouts || !parsed.patient.workouts.days) return hydrateClinicAndQuery(buildInitialState());
       if (!parsed.patient.vision360 || !parsed.patient.vision360.cards || !Object.prototype.hasOwnProperty.call(parsed.patient.vision360.cards, "hidratacao")) {
         var oldV = parsed.patient.vision360 || {};
         var defV = buildDefaultVision360();
@@ -1181,8 +1625,8 @@
       });
       if (!parsed.patient.muscleMap) parsed.patient.muscleMap = buildDefaultMuscleMap();
       if (!parsed.patient.labs.uploadedFiles) parsed.patient.labs.uploadedFiles = buildDefaultUploadedLabs();
-      return parsed;
-    } catch (e) { return buildInitialState(); }
+      return hydrateClinicAndQuery(parsed);
+    } catch (e) { return hydrateClinicAndQuery(buildInitialState()); }
   }
 
   function saveState(state) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -1399,6 +1843,14 @@
 
   window.EncorpeiData = {
     state: loadState(),
+    SPECIALTY_PATIENT_PACKS: SPECIALTY_PATIENT_PACKS,
+    FUTURE_PROFESSIONS: FUTURE_PROFESSIONS,
+    resolveVerticalFromUrl: resolveVerticalFromUrl,
+    getPatientExperienceConfig: getPatientExperienceConfig,
+    WHITE_LABEL_PRESETS: WHITE_LABEL_PRESETS,
+    getActiveBrand: getActiveBrand,
+    sanitizeBrandSlug: sanitizeBrandSlug,
+    buildBrandInitials: buildBrandInitials,
     ALARM_SIGNS: ALARM_SIGNS,
     FASTING_PROTOCOLS: FASTING_PROTOCOLS,
     FASTING_PHASES: FASTING_PHASES,
