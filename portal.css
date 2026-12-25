@@ -3605,6 +3605,20 @@
 .spec-nav {
   padding-bottom: 0;
 }
+.landing-hero-cinema.is-with-strip {
+  padding-top: 108px;
+}
+#vida, #telas, #destaque, #profissionais, #modelos {
+  scroll-margin-top: 112px;
+}
+[data-theme="light"] .spec-badge-pill {
+  background: #101D2C !important;
+  border-color: #101D2C !important;
+  color: #F5F8FC !important;
+}
+.phone-chassis-scope .wl-patient-strip {
+  display: none !important;
+}
 .spec-vertical-strip {
   width: 100%;
   border-top: 1px solid rgba(255, 255, 255, 0.08);

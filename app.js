@@ -2806,7 +2806,8 @@
     nav.classList.toggle("is-scrolled", window.scrollY > 24);
   }
 
-  function renderLandingPhoneScreen(pageId) {
+  function renderLandingPhoneScreen(pageId, overrideSpec) {
+    var s = Data.state;
     var mapP = {
       hoje: renderPatientHoje,
       visao360: renderPatientVisao360,
@@ -2820,7 +2821,27 @@
       remedios: renderPatientRemedios,
       bemestar: renderPatientBemEstar
     };
-    return (mapP[pageId] || renderPatientHoje)();
+    if (!overrideSpec) {
+      return (mapP[pageId] || renderPatientHoje)();
+    }
+    var prevOrigin = s.ui.patientOrigin;
+    var prevSpec = s.ui.patientSpecialty;
+    var prevScope = s.clinic.patientAppScope;
+    var prevReturn = s.ui.wlPreviewReturnPro;
+    s.ui.patientOrigin = "b2b";
+    s.ui.patientSpecialty = overrideSpec;
+    s.clinic.patientAppScope = "focado";
+    s.ui.wlPreviewReturnPro = false;
+    var html = "";
+    try {
+      html = (mapP[pageId] || renderPatientHoje)();
+    } finally {
+      s.ui.patientOrigin = prevOrigin;
+      s.ui.patientSpecialty = prevSpec;
+      s.clinic.patientAppScope = prevScope;
+      s.ui.wlPreviewReturnPro = prevReturn;
+    }
+    return html;
   }
 
   function renderMain() {
@@ -3533,6 +3554,7 @@
       closeMobileSheet(); closeModal();
       var vKey = actEl.getAttribute("data-vertical") || "b2c";
       s.ui.landingVertical = vKey;
+      s.ui.landingPhoneTab = "hoje";
       s.ui.route = "landing";
       if (vKey !== "b2c" && Data.SPECIALTY_PATIENT_PACKS[vKey]) {
         s.ui.proSpecialty = vKey;
