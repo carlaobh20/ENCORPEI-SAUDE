@@ -2,11 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/cardiologia", "destination": "/index.html" },
-    { "source": "/endocrino", "destination": "/index.html" },
-    { "source": "/nutricao", "destination": "/index.html" },
-    { "source": "/fisioterapia", "destination": "/index.html" },
-    { "source": "/personal", "destination": "/index.html" }
+    { "source": "/cardiologia", "destination": "/" },
+    { "source": "/endocrino", "destination": "/" },
+    { "source": "/nutricao", "destination": "/" },
+    { "source": "/fisioterapia", "destination": "/" },
+    { "source": "/personal", "destination": "/" }
   ],
   "headers": [
     {
