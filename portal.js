@@ -352,6 +352,47 @@
       doctorTitle: "Controle pós-op e liberação clínica com dados reais.",
       doctorSub: "Acompanhe dor EVA, ganho de ADM e adesão à fisioterapia fora da clínica, com a marca do seu instituto.",
       doctorStats: ["ADM 89%", "Dor EVA 0-10", "100% no celular"]
+    },
+    performance: {
+      heroHeadlineHtml: 'Vá além do seu limite. Busque a melhor <span style="color:#F26430;">performance</span> da sua vida.',
+      heroPathLead: 'Desafie onde você acha que termina o seu potencial. Conecte corpo, mente e especialistas em um só ecossistema:',
+      slides: [
+        { imgDark: "assets/spec-perf-hero-1.jpg", imgLight: "assets/spec-perf-hero-1.jpg", label: "Superação & Potência", short: "Superação", metricText: "Prontidão 88/100 · HRV 68", alt: "Atleta acelerando em rampa de concreto ao amanhecer com pulseira biométrica discreta" },
+        { imgDark: "assets/spec-perf-hero-2.jpg", imgLight: "assets/spec-perf-hero-2.jpg", label: "Mente & Foco", short: "Mente", metricText: "Estresse Baixo · Foco Alto", alt: "Nadador em respiração e foco mental na borda de piscina ao entardecer" },
+        { imgDark: "assets/spec-perf-hero-3.jpg", imgLight: "assets/spec-perf-hero-3.jpg", label: "Ciência & Dados", short: "Ciência", metricText: "ACWR 1,08 · VO₂ 54", alt: "Atleta e treinador analisando curvas de prontidão em laboratório de performance" }
+      ],
+      marqueeItems: [
+        '<strong>Corpo + Mente Integrados</strong> · Da biologia ao controle sob pressão',
+        '<strong>Psicólogo &amp; Psiquiatra</strong> · Foco, sono, estresse e blindagem emocional',
+        '<strong>Pulseira H59 ativa</strong> · HRV, sono profundo, VO₂ e prontidão diária',
+        '<strong>Treino &amp; ACWR</strong> · Carga aguda/crônica para crescer sem lesão',
+        '<strong>Nutrição de Combustível</strong> · Foto do prato IA ajustada ao ciclo',
+        '<strong>Médico, Fisio &amp; Personal</strong> · Todos na mesma sala de performance'
+      ],
+      mosaicTitle: "Vá além de onde você acha que é o seu limite.",
+      mosaicSub: "Alta performance de verdade une força física, recuperação biológica e equilíbrio mental sob orientação multidisciplinar.",
+      mosaicTiles: [
+        { img: "assets/spec-perf-m1.jpg", title: "Força e potência real.", sub: "Periodização precisa, cargas e recordes (PRs) semana a semana." },
+        { img: "assets/spec-perf-m2.jpg", title: "Mente blindada sob pressão.", sub: "Psicólogo e psiquiatra integrados para foco, confiança e equilíbrio." },
+        { img: "assets/spec-perf-m3.jpg", title: "Supere seus marcos.", sub: "Resistência cardiovascular e zonas de FC guiadas por dados reais." },
+        { img: "assets/spec-perf-m4.jpg", title: "Recuperação de elite 24h.", sub: "HRV, sono profundo e descanso certo para voltar mais forte amanhã." }
+      ],
+      secondaryImgDark: "assets/spec-perf-sig.jpg",
+      secondaryImgLight: "assets/spec-perf-sig.jpg",
+      doctorImgDark: "assets/spec-perf-doc.jpg",
+      doctorImgLight: "assets/spec-perf-doc.jpg",
+      phoneTitleHtml: 'Seu centro de comando.<br/><span style="color:#F26430;">Corpo e mente.</span>',
+      phoneLead: 'Prontidão da Pulseira H59, ficha de treino, combustível IA, dor/ADM e canal direto com a sua equipe esportiva e mental.',
+      phoneScreens: [
+        { id: "hoje", short: "Início", icon: "home", title: "Início Performance", desc: "Prontidão, HRV, ACWR, foco mental e equipe conectada." },
+        { id: "pulseira", short: "Prontidão", icon: "watch", title: "Pulseira H59 & HRV", desc: "Decida se hoje é dia de forçar ou regenerar." },
+        { id: "treinos", short: "Treino", icon: "dumbbell", title: "Cargas & Recordes (PR)", desc: "Periodização, séries, descanso e volume semanal." },
+        { id: "nutricao", short: "Combustível", icon: "meal", title: "Nutrição & Macros IA", desc: "Energia e proteína calibradas à intensidade do dia." },
+        { id: "bemestar", short: "Mente/Equipe", icon: "heart", title: "Mente & Staff", desc: "Psico/Psiq, equipe conectada e privacidade LGPD." }
+      ],
+      doctorTitle: "Uma sala de guerra para cada atleta ou executivo.",
+      doctorSub: "Conecte Médico do Esporte, Cardio, Nutrição, Fisioterapia, Personal, Psicólogo e Psiquiatra com White-Label para o seu centro.",
+      doctorStats: ["6 especialidades", "HRV + ACWR", "Pulseira H59"]
     }
   };
 
@@ -926,7 +967,8 @@
       { key: "personal", label: "Personal" },
       { key: "nutrologo", label: "Longevidade" },
       { key: "geriatra", label: "Geriatria 60+" },
-      { key: "ortopedista", label: "Ortopedia" }
+      { key: "ortopedista", label: "Ortopedia" },
+      { key: "performance", label: "Performance" }
     ];
     return (
       '<nav class="spec-vertical-strip" aria-label="Páginas por especialidade">' +
@@ -954,6 +996,7 @@
       else if (pack.accent === "#C99A4E") specAccent = "#9A6F26";
       else if (pack.accent === "#45B5AA") specAccent = "#1D877D";
       else if (pack.accent === "#7894B8") specAccent = "#4A6B94";
+      else if (pack.accent === "#F26430") specAccent = "#C44416";
     }
     var secondaryImg = content.secondaryImgDark
       ? (isLight ? (content.secondaryImgLight || content.secondaryImgDark) : content.secondaryImgDark)
@@ -1305,6 +1348,49 @@
                   return '<div><div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;"><span>' + esc(rm.joint) + '</span><strong class="tabular">' + rm.current + rm.unit + ' / ' + rm.target + rm.unit + '</strong></div><div class="progress-track" style="height:7px;"><div class="progress-fill is-ok" style="width:' + pct + '%;"></div></div></div>';
                 }).join("") +
                 '<div class="surface-tint" style="padding:10px 12px;font-size:0.84rem;"><strong>Handoff LGPD:</strong> Ao liberar carga articular, o fisioterapeuta e o personal recebem o status atualizado automaticamente (sem expor laudos sigilosos ao personal).</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    } else if (specKey === "performance") {
+      var perfSquad = [
+        { role: "Médico do Esporte & Cardio", desc: "Exames ótimos, VO₂ max e teto seguro de frequência cardíaca.", scope: "Biologia" },
+        { role: "Nutricionista Esportivo", desc: "Combustível, carboidratos e proteína ajustados ao ciclo de treino.", scope: "Energia" },
+        { role: "Personal & Preparador", desc: "Periodização, 70 aparelhos, cargas, PRs e controle de ACWR.", scope: "Força" },
+        { role: "Fisioterapeuta & Ortopedia", desc: "Prevenção de lesões, amplitude articular (ADM) e dor EVA.", scope: "Blindagem" },
+        { role: "Psicólogo da Performance", desc: "Foco sob pressão, visualização, confiança e gestão emocional.", scope: "Mente · Sigilo LGPD" },
+        { role: "Psiquiatra & Sono", desc: "Arquitetura do sono, burnout, estresse autonômico e equilíbrio.", scope: "Mente · Sigilo LGPD" }
+      ];
+      signatureHtml =
+        '<section class="spec-sig-card-band" id="destaque">' +
+          '<div class="spec-sig-inner">' +
+            '<div class="spec-sig-head reveal-on-scroll">' +
+              '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">SALA DE PERFORMANCE · CORPO, MENTE &amp; EQUIPE</span>' +
+              '<h2 class="landing-h2">6 especialistas conectados ao mesmo objetivo: o seu ápice.</h2>' +
+              '<p class="strip-header-sub">Ninguém alcança o topo sozinho. Integre corpo e mente com sigilo clínico absoluto (LGPD) entre cada área.</p>' +
+            '</div>' +
+            '<div class="spec-fisio-split reveal-on-scroll">' +
+              '<div class="spec-chart-showcase">' +
+                '<div class="spec-chart-head"><strong>Equipe Multidisciplinar Integrada</strong><span class="delta-up">Corpo + Mente</span></div>' +
+                '<div class="grid-2" style="gap:9px;margin-bottom:12px;">' +
+                  perfSquad.map(function (sq) {
+                    var isMind = sq.scope.indexOf("Mente") !== -1;
+                    return '<div class="surface-tint" style="padding:11px 12px;display:flex;flex-direction:column;gap:4px;">' +
+                      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><strong style="font-size:0.86rem;">' + esc(sq.role) + '</strong><span class="status-cell ' + (isMind ? "status-info" : "status-ok") + '" style="font-size:10px;">' + esc(sq.scope) + '</span></div>' +
+                      '<span class="section-meta" style="font-size:12px;line-height:1.4;">' + esc(sq.desc) + '</span>' +
+                    '</div>';
+                  }).join("") +
+                '</div>' +
+                '<div class="surface-tint" style="padding:10px 12px;font-size:0.82rem;"><strong>Sigilo Mental LGPD:</strong> Notas de psicoterapia e psiquiatria ficam restritas exclusivamente ao profissional da mente; a equipe esportiva enxerga apenas sinais autorizados de prontidão, sono e energia.</div>' +
+              '</div>' +
+              '<div class="spec-chart-showcase spec-personal-highlights">' +
+                '<img src="' + secondaryImg + '" alt="Equipe multidisciplinar analisando dados de alta performance" class="spec-personal-img">' +
+                '<div class="spec-personal-copy">' +
+                  '<strong>Prontidão diária guiada pela Pulseira H59.</strong>' +
+                  '<div class="section-meta" style="margin-top:6px;">Prontidão <strong class="tabular" style="color:' + specAccent + ';">88/100</strong> · HRV <strong class="tabular">68 ms</strong> · ACWR <strong class="tabular">' + s.patient.performance.acwr + '</strong> · Sono calibrado</div>' +
+                  '<p class="section-meta" style="margin-top:8px;">Saiba todos os dias se é hora de acelerar rumo ao próximo recorde ou priorizar recuperação mental e física.</p>' +
+                  '<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" data-action="open-order-band">Solicitar Pulseira H59</button></div>' +
+                '</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -1718,7 +1804,7 @@
             '</div>' +
             '<div class="spec-b2c-hub">' +
               '<div class="spec-b2c-hub-head">' +
-                '<span class="dual-model-kicker">8 LANDING PAGES DEDICADAS POR ESPECIALIDADE</span>' +
+                '<span class="dual-model-kicker">9 LANDING PAGES DEDICADAS POR ESPECIALIDADE</span>' +
                 '<h4 class="dual-model-card-title" style="font-size:1.15rem;">Cada médico com a sua própria página e app focado (mesmo código)</h4>' +
               '</div>' +
               '<div class="spec-hub-grid">' +

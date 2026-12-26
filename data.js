@@ -257,14 +257,46 @@
       homeKicker: "ORTOPEDIA & REABILITAÇÃO · 100% CELULAR",
       homeHeadline: "Pós-Op, Dor EVA & Retorno",
       homeSubtitle: "Painel focado do seu ortopedista: protocolo articular, ADM, dor e laudos."
+    },
+    performance: {
+      key: "performance",
+      slug: "performance",
+      path: "/performance",
+      label: "Performance",
+      shortLabel: "Performance",
+      proTitle: "Performance",
+      hasWearable: true,
+      accent: "#F26430",
+      hover: "#FF8254",
+      soft: "rgba(242, 100, 48, 0.16)",
+      badge: "ALTA PERFORMANCE · CORPO, MENTE & EQUIPE INTEGRADA · PULSEIRA H59",
+      heroTitle: "Vá além do seu limite. Busque a melhor performance da sua vida.",
+      heroSub: "Conecte Médico do Esporte, Cardiologista, Nutricionista, Fisioterapeuta, Personal, Psicólogo e Psiquiatra em torno de um só objetivo: a sua evolução máxima.",
+      heroImgDark: "assets/spec-perf-hero-1.jpg",
+      heroImgLight: "assets/spec-perf-hero-1.jpg",
+      heroSecondaryDark: "assets/spec-perf-sig.jpg",
+      heroSecondaryLight: "assets/spec-perf-sig.jpg",
+      marqueeItems: ["Corpo + Mente Integrados", "Pulseira H59 · HRV & VO₂", "Psicólogo & Psiquiatra", "ACWR & Recordes (PR)", "Nutrição de Combustível", "Fisioterapia Preventiva", "White-Label para Centros & Clubes"],
+      focusedPages: ["hoje", "pulseira", "treinos", "nutricao", "corpo", "exames", "fisioterapia", "bemestar"],
+      dockTabs: ["hoje", "pulseira", "treinos", "nutricao", "bemestar"],
+      patientTabLabels: { hoje: "Início", pulseira: "Prontidão", treinos: "Treino", nutricao: "Combustível", bemestar: "Mente/Equipe" },
+      features: [
+        "Sala de guerra multidisciplinar com 6 frentes: Médico, Nutri, Personal, Fisio, Psicólogo e Psiquiatra",
+        "Pulseira H59 integrada cruzando HRV, sono profundo, prontidão e carga aguda/crônica (ACWR)",
+        "Blindagem mental com foco, sono e manejo de pressão, preservando o sigilo das sessões clínicas (LGPD)",
+        "White-Label completo para centros de performance, assessorias esportivas e clubes"
+      ],
+      homeKicker: "ENCORPEI PERFORMANCE · CORPO, MENTE & PULSEIRA H59",
+      homeHeadline: "Prontidão, Carga & Mente",
+      homeSubtitle: "Hub de alta performance unindo sua equipe esportiva, biológica e mental em um só lugar."
     }
   };
 
   var FUTURE_PROFESSIONS = [
-    { label: "Encorpei Atleta (Hub de Alta Performance)", desc: "Integração multidisciplinar (Médico do Esporte, Nutri, Fisio e Personal) em torno de 1 atleta." },
-    { label: "Psiquiatria & Medicina do Sono", desc: "Check-in diário de humor, HRV/sono via pulseira, estresse e adesão terapêutica." },
+    { label: "Psiquiatria & Psicologia Clínica (Avulso)", desc: "Check-in diário de humor, sono, HRV, estresse e adesão terapêutica." },
     { label: "Ginecologia & Saúde da Mulher", desc: "Climatério, menopausa, exames hormonais, massa óssea (DEXA) e suplementação." },
-    { label: "Estética Avançada & Pós-Operatório", desc: "Protocolos corporais, medidas, hidratação, proteína e evolução fotográfica White-Label." }
+    { label: "Estética Avançada & Pós-Operatório", desc: "Protocolos corporais, medidas, hidratação, proteína e evolução White-Label." },
+    { label: "Clubes, Assessorias & Empresas", desc: "Gestão de dezenas de atletas ou executivos com painel consolidado e marca própria." }
   ];
 
   var ALL_PATIENT_PAGES = ["hoje", "visao360", "nutricao", "jejum", "fisioterapia", "treinos", "corpo", "exames", "remedios", "pulseira", "bemestar"];
@@ -284,6 +316,7 @@
         longevidade: "nutrologo", nutrologia: "nutrologo", nutrologo: "nutrologo", esporte: "nutrologo", "medicina-do-esporte": "nutrologo",
         geriatria: "geriatra", geriatra: "geriatra", senior: "geriatra", idosos: "geriatra", "60mais": "geriatra",
         ortopedia: "ortopedista", ortopedista: "ortopedista", dor: "ortopedista", joelho: "ortopedista", coluna: "ortopedista",
+        performance: "performance", performace: "performance", atleta: "performance", atletas: "performance", "alta-performance": "performance",
         b2c: "b2c", encorpei: "b2c", completo: "b2c"
       };
       for (var i = 0; i < candidates.length; i++) {
@@ -811,7 +844,8 @@
       personal: { name: "Lucas Prado", email: "teste@teste.com.br", pass: "123456", reg: "CREF 098.211-G/SP", mfa: "604 127" },
       nutrologo: { name: "Dra. Helena Vasconcelos", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 184.510", mfa: "518 249" },
       geriatra: { name: "Dr. Antônio Nogueira", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 112.904", mfa: "392 805" },
-      ortopedista: { name: "Dr. Gustavo Peixoto", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 159.332", mfa: "647 193" }
+      ortopedista: { name: "Dr. Gustavo Peixoto", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 159.332", mfa: "647 193" },
+      performance: { name: "Dr. Marcelo Bittencourt", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 176.290", mfa: "914 382" }
     }
   };
 
@@ -936,6 +970,23 @@
       canEditLabTargets: false,
       hiddenByLgpd: ["ECG e monitoramento de arritmias cardíacas", "Diário alimentar e metas de calorias", "Protocolos metabólicos GLP-1"],
       focusSummary: "Foco em evolução pós-operatória, escala de dor EVA, ganho de amplitude articular (ADM), laudos e liberação segura para Fisioterapia e Personal."
+    },
+    performance: {
+      ctaLabel: "Abrir Sala de Performance",
+      ctaTab: "perf_cargas",
+      allowedTabs: [
+        { id: "visao360", label: "Sala Corpo & Mente" },
+        { id: "perf_cargas", label: "Cargas, ACWR & Prontidão" },
+        { id: "cardio_ecg", label: "HRV, Sono & Zonas FC" },
+        { id: "nutricao", label: "Combustível & Macros" },
+        { id: "fisio_adm", label: "Prevenção & ADM" },
+        { id: "exames", label: "Exames Performance" },
+        { id: "equipe", label: "Equipe Corpo + Mente" }
+      ],
+      allowedBiomarkers: ["ferritina", "vitd", "testo", "pcr", "glicemia", "hba1c", "apob", "hdl"],
+      canEditLabTargets: true,
+      hiddenByLgpd: ["Anotações clínicas sigilosas de psicoterapia ou psiquiatria (exclusivas do profissional da mente)", "Histórico médico pessoal fora do escopo esportivo autorizado"],
+      focusSummary: "Hub multidisciplinar de alta performance unindo Médico do Esporte, Cardio, Nutrição, Fisioterapia, Personal, Psicólogo e Psiquiatra em torno da evolução do atleta."
     }
   };
 
@@ -1646,7 +1697,8 @@
         personal: { label: "Personal Trainer", doctorName: "Lucas Prado", doctorReg: "CREF 098.211-G/SP", kpis: [{ label: "Fichas ativas", value: "52", foot: "70 aparelhos na base" }, { label: "PRs batidos (30d)", value: "38", foot: "Progressão +14%" }, { label: "Zonas FC Cardio", value: "19", foot: "Sincronizadas" }, { label: "Alertas dor/HRV", value: "2", foot: "1 EVA · 1 fadiga" }] },
         nutrologo: { label: "Nutrólogo / Longevidade", doctorName: "Dra. Helena Vasconcelos", doctorReg: "CRM-SP 184.510", kpis: [{ label: "Programas ativos", value: "44", foot: "Ciclo trimestral/semestral" }, { label: "Pulseira H59 ativa", value: "31", foot: "Sono & HRV integrados" }, { label: "Alvos ótimos", value: "82%", foot: "ApoB, Vit D e Testo" }, { label: "Laudos DEXA (30d)", value: "14", foot: "Massa magra protegida" }] },
         geriatra: { label: "Geriatra", doctorName: "Dr. Antônio Nogueira", doctorReg: "CRM-SP 112.904", kpis: [{ label: "Pacientes 60+", value: "58", foot: "46 com Pulseira H59" }, { label: "Modo Cuidador ativo", value: "41", foot: "Familiares autorizados" }, { label: "Adesão remédios", value: "92%", foot: "+6% nos últimos 30d" }, { label: "Risco queda / EVA", value: "2", foot: "Acompanhamento ativo" }] },
-        ortopedista: { label: "Ortopedista", doctorName: "Dr. Gustavo Peixoto", doctorReg: "CRM-SP 159.332", kpis: [{ label: "Em pós-operatório", value: "23", foot: "Joelho, ombro e coluna" }, { label: "Dor EVA >= 5", value: "1", foot: "Alerta p/ revisão rápida" }, { label: "Ganho de ADM", value: "89%", foot: "Sincronizado c/ Fisio" }, { label: "Liberados ao esporte", value: "9", foot: "No último trimestre" }] }
+        ortopedista: { label: "Ortopedista", doctorName: "Dr. Gustavo Peixoto", doctorReg: "CRM-SP 159.332", kpis: [{ label: "Em pós-operatório", value: "23", foot: "Joelho, ombro e coluna" }, { label: "Dor EVA >= 5", value: "1", foot: "Alerta p/ revisão rápida" }, { label: "Ganho de ADM", value: "89%", foot: "Sincronizado c/ Fisio" }, { label: "Liberados ao esporte", value: "9", foot: "No último trimestre" }] },
+        performance: { label: "Performance", doctorName: "Dr. Marcelo Bittencourt", doctorReg: "CRM-SP 176.290", kpis: [{ label: "Atletas & Executivos", value: "36", foot: "Corpo + Mente integrados" }, { label: "Prontidão média", value: "86/100", foot: "Pulseira H59 ativa" }, { label: "Equipe Corpo+Mente", value: "6 áreas", foot: "Inclui Psico & Psiq" }, { label: "Alertas ACWR / Sono", value: "2", foot: "1 sobrecarga · 1 recuperação" }] }
       }
     };
   }

@@ -729,6 +729,16 @@
           '<button type="button" class="ep-bento-card" data-patient-page="corpo"><img class="ep-bento-bg" src="' + themedImg("assets/spec-orto-sig.jpg", "assets/spec-orto-sig.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Dor EVA & ADM</span><strong class="ep-bento-val tabular">' + p.workouts.painEva + ' / 10</strong><span class="ep-bento-sub">Amplitude articular</span></div></button>' +
           '<button type="button" class="ep-bento-card" data-patient-page="exames"><img class="ep-bento-bg" src="' + themedImg("assets/spec-orto-m1.jpg", "assets/spec-orto-m1.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Laudos & Exames</span><strong class="ep-bento-val tabular">' + (p.labs.uploadedFiles || []).length + ' laudos</strong><span class="ep-bento-sub">Imagem e marcadores</span></div></button>' +
         '</div>';
+    } else if (exp.specialty === "performance") {
+      heroMeta = 'Prontidão ' + Data.computeReadinessScore(s) + '/100 · HRV ' + p.wearable.hrvMs + ' ms · ACWR ' + p.performance.acwr + ' · Foco & Sono calibrados';
+      extraHtml = '<div class="ep-hero-ecg-bar">' + Charts.renderEcgStrip(p.wearable.restingHr, { hrv: p.wearable.hrvMs }) + '</div>';
+      cardsHtml =
+        '<div class="ep-bento-grid">' +
+          '<button type="button" class="ep-bento-card" data-patient-page="pulseira"><img class="ep-bento-bg" src="' + themedImg("assets/spec-perf-hero-1.jpg", "assets/spec-perf-hero-1.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Prontidão & HRV (H59)</span><strong class="ep-bento-val tabular">HRV ' + p.wearable.hrvMs + ' ms</strong><span class="ep-bento-sub">Sono ' + esc(p.wearable.sleepHours) + ' · Prontidão ' + Data.computeReadinessScore(s) + '</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="treinos"><img class="ep-bento-bg" src="' + themedImg("assets/spec-perf-m1.jpg", "assets/spec-perf-m1.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Treino & Cargas</span><strong class="ep-bento-val tabular">' + dStats.doneSets + '/' + dStats.totalSets + ' séries</strong><span class="ep-bento-sub">ACWR ' + p.performance.acwr + ' · 70 ap.</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="nutricao"><img class="ep-bento-bg" src="' + themedImg("assets/spec-perf-m4.jpg", "assets/spec-perf-m4.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Combustível & Recup.</span><strong class="ep-bento-val tabular">' + Math.round(totals.kcal) + ' kcal</strong><span class="ep-bento-sub">' + Math.round(totals.protein) + 'g proteína hoje</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="bemestar"><img class="ep-bento-bg" src="' + themedImg("assets/spec-perf-m2.jpg", "assets/spec-perf-m2.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Mente & Equipe</span><strong class="ep-bento-val">6 áreas</strong><span class="ep-bento-sub">Psico/Psiq · Staff LGPD</span></div></button>' +
+        '</div>';
     } else {
       heroMeta = 'Treino do dia: ' + (todayWorkout.splitCode || "Treino A") + ' · ' + dStats.doneSets + '/' + dStats.totalSets + ' séries · ACWR ' + p.performance.acwr;
       cardsHtml =
@@ -2570,6 +2580,21 @@
             '<div class="field-group"><label class="field-label">Orientações pós-op / retorno ao esporte</label><textarea name="restriction" class="textarea" rows="2">' + esc(p.physiotherapy.loadRestriction) + '</textarea></div>' +
             '<button type="submit" class="btn btn-primary btn-sm">Salvar e notificar equipe</button>' +
           '</form></section>' +
+      '</div>';
+    }
+
+    if (spec === "performance") {
+      var readinessPerf = Data.computeReadinessScore(s);
+      return '<div class="split-main">' +
+        '<section class="ai-block"><div class="section-head"><div><h2 class="section-title">Sala de Guerra · Performance (Corpo &amp; Mente)</h2><div class="section-meta">Prontidão ' + readinessPerf + '/100 · HRV ' + p.wearable.hrvMs + ' ms · ACWR ' + p.performance.acwr + '</div></div><button type="button" class="btn btn-primary btn-sm" data-action="validate-briefing">' + (p.aiBriefingValidatedAt ? "Validado" : "Validar (CFM)") + '</button></div>' +
+          '<div class="grid-2" style="gap:8px;">' +
+            '<div class="surface-tint"><strong>Prontidão &amp; Sono (H59):</strong> Score ' + readinessPerf + '/100, sono ' + esc(p.wearable.sleepHours) + ', FC repouso ' + p.wearable.restingHr + ' bpm e VO₂ max ' + p.wearable.vo2max + '.</div>' +
+            '<div class="surface-tint"><strong>Carga Aguda : Crônica (ACWR):</strong> ' + p.performance.acwr + ' (' + esc(p.performance.acwrZone) + ') · Teto cardíaco ' + p.trainingHrMax + ' bpm · Dor EVA ' + p.workouts.painEva + '/10.</div>' +
+            '<div class="surface-tint"><strong>Blindagem Mental (Psico/Psiq):</strong> Humor ' + p.wellbeing.todayMood + '/5, energia ' + p.wellbeing.todayEnergy + '/5 e estresse ' + p.wellbeing.todayStress + '/5. Notas clínicas de terapia e psiquiatria permanecem sigilosas (LGPD).</div>' +
+            '<div class="surface-tint"><strong>Exames &amp; Combustível:</strong> Ferritina, Vitamina D, Testosterona e PCR-us acompanhados com ' + Math.round(totals.protein) + 'g proteína hoje.</div>' +
+          '</div>' +
+          '<div class="ai-disclaimer">Integração multidisciplinar LGPD: cada especialista vê apenas os indicadores autorizados para sua atuação.</div></section>' +
+        '<section class="surface surface-tight"><div class="section-head"><h2 class="section-title">Direcionamento para atleta / equipe</h2></div><form id="orientation-form" style="display:flex;flex-direction:column;gap:7px;"><textarea id="orientation-input" class="textarea" rows="3" placeholder="Ajuste de carga, sono, recuperação ou alinhamento c/ nutri, fisio e psicólogo..."></textarea><button type="submit" class="btn btn-primary btn-sm">Publicar na Sala</button></form></section>' +
       '</div>';
     }
 

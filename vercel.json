@@ -10,7 +10,9 @@
     { "source": "/longevidade", "destination": "/" },
     { "source": "/geriatria", "destination": "/" },
     { "source": "/senior", "destination": "/" },
-    { "source": "/ortopedia", "destination": "/" }
+    { "source": "/ortopedia", "destination": "/" },
+    { "source": "/performance", "destination": "/" },
+    { "source": "/atleta", "destination": "/" }
   ],
   "headers": [
     {
