@@ -703,6 +703,32 @@
           '<button type="button" class="ep-bento-card" data-patient-page="corpo"><img class="ep-bento-bg" src="' + themedImg("assets/hero-beach.jpg", "assets/hero-beach-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Dor (EVA) & Músculos</span><strong class="ep-bento-val tabular">' + p.workouts.painEva + ' / 10</strong><span class="ep-bento-sub">Evolução funcional</span></div></button>' +
           '<button type="button" class="ep-bento-card" data-patient-page="bemestar"><img class="ep-bento-bg" src="' + themedImg("assets/doctor-fullbleed-dark.jpg", "assets/doctor-fullbleed-light.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Meu Fisioterapeuta</span><strong class="ep-bento-val">Próxima</strong><span class="ep-bento-sub">' + esc(tp.nextSession || "A combinar") + '</span></div></button>' +
         '</div>';
+    } else if (exp.specialty === "nutrologo") {
+      heroMeta = 'Idade Bio ' + idx.bioAge + ' anos (' + idx.bioDelta + 'a) · HRV ' + p.wearable.hrvMs + ' ms · Sono ' + p.wearable.sleepHours + ' · ' + (outLabs.length ? outLabs.length + ' alvo(s) em ajuste' : 'Alvos ótimos');
+      cardsHtml =
+        '<div class="ep-bento-grid">' +
+          '<button type="button" class="ep-bento-card" data-patient-page="exames"><img class="ep-bento-bg" src="' + themedImg("assets/spec-long-m4.jpg", "assets/spec-long-m4.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Alvos Ótimos (IA)</span><strong class="ep-bento-val tabular">Bio ' + idx.bioAge + 'a</strong><span class="ep-bento-sub">ApoB, Vit D, Testo, PCR-us</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="corpo"><img class="ep-bento-bg" src="' + themedImg("assets/spec-long-m1.jpg", "assets/spec-long-m1.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Composição DEXA</span><strong class="ep-bento-val tabular">' + lastA.skeletalMuscleKg.toFixed(1) + ' kg</strong><span class="ep-bento-sub">' + lastA.bodyFatPct.toFixed(1) + '% gordura · ALM/h²</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="remedios"><img class="ep-bento-bg" src="' + themedImg("assets/spec-long-hero-3.jpg", "assets/spec-long-hero-3.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Suplementos & Ativos</span><strong class="ep-bento-val tabular">' + p.medsAndSupps.filter(function (m) { return m.taken; }).length + '/' + p.medsAndSupps.length + '</strong><span class="ep-bento-sub">Protocolo diário</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="pulseira"><img class="ep-bento-bg" src="' + themedImg("assets/spec-long-sig.jpg", "assets/spec-long-sig.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Recuperação H59</span><strong class="ep-bento-val tabular">HRV ' + p.wearable.hrvMs + ' ms</strong><span class="ep-bento-sub">Sono ' + esc(p.wearable.sleepHours) + ' · Opcional</span></div></button>' +
+        '</div>';
+    } else if (exp.specialty === "geriatra") {
+      heroMeta = 'FC ' + p.wearable.restingHr + ' bpm · SpO₂ ' + p.wearable.spo2 + '% · MRPA ' + mrpa.avgSys + 'x' + mrpa.avgDia + ' · Remédios ' + p.medsAndSupps.filter(function (m) { return m.taken; }).length + '/' + p.medsAndSupps.length;
+      cardsHtml =
+        '<div class="ep-bento-grid">' +
+          '<button type="button" class="ep-bento-card" data-patient-page="remedios"><img class="ep-bento-bg" src="' + themedImg("assets/spec-geria-m1.jpg", "assets/spec-geria-m1.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Remédios de Hoje</span><strong class="ep-bento-val tabular">' + p.medsAndSupps.filter(function (m) { return m.taken; }).length + '/' + p.medsAndSupps.length + '</strong><span class="ep-bento-sub">Check-in simples</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="pulseira"><img class="ep-bento-bg" src="' + themedImg("assets/spec-geria-sig.jpg", "assets/spec-geria-sig.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Sinais Vitais H59</span><strong class="ep-bento-val tabular">' + p.wearable.spo2 + '% SpO₂</strong><span class="ep-bento-sub">FC ' + p.wearable.restingHr + ' bpm · MRPA</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="fisioterapia"><img class="ep-bento-bg" src="' + themedImg("assets/spec-geria-m2.jpg", "assets/spec-geria-m2.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Mobilidade 60+</span><strong class="ep-bento-val tabular">' + homeDone + '/' + homeEx.length + ' feitos</strong><span class="ep-bento-sub">Prevenção de quedas</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="bemestar"><img class="ep-bento-bg" src="' + themedImg("assets/spec-geria-m3.jpg", "assets/spec-geria-m3.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Cuidador & 192</span><strong class="ep-bento-val">Família ativa</strong><span class="ep-bento-sub">Somente leitura LGPD</span></div></button>' +
+        '</div>';
+    } else if (exp.specialty === "ortopedista") {
+      heroMeta = tp.title + ' · Pós-Op Fase 2 · Dor EVA ' + p.workouts.painEva + '/10 · ' + homeDone + '/' + homeEx.length + ' exercícios feitos';
+      cardsHtml =
+        '<div class="ep-bento-grid">' +
+          '<button type="button" class="ep-bento-card" data-patient-page="fisioterapia"><img class="ep-bento-bg" src="' + themedImg("assets/spec-orto-m2.jpg", "assets/spec-orto-m2.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Protocolo Pós-Op</span><strong class="ep-bento-val tabular">' + homeDone + '/' + homeEx.length + ' feitos</strong><span class="ep-bento-sub">Vídeos guiados</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="corpo"><img class="ep-bento-bg" src="' + themedImg("assets/spec-orto-sig.jpg", "assets/spec-orto-sig.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Dor EVA & ADM</span><strong class="ep-bento-val tabular">' + p.workouts.painEva + ' / 10</strong><span class="ep-bento-sub">Amplitude articular</span></div></button>' +
+          '<button type="button" class="ep-bento-card" data-patient-page="exames"><img class="ep-bento-bg" src="' + themedImg("assets/spec-orto-m1.jpg", "assets/spec-orto-m1.jpg") + '" alt="" aria-hidden="true"><div class="ep-bento-scrim"></div><div class="ep-bento-inner"><span class="ep-bento-kicker">Laudos & Exames</span><strong class="ep-bento-val tabular">' + (p.labs.uploadedFiles || []).length + ' laudos</strong><span class="ep-bento-sub">Imagem e marcadores</span></div></button>' +
+        '</div>';
     } else {
       heroMeta = 'Treino do dia: ' + (todayWorkout.splitCode || "Treino A") + ' · ' + dStats.doneSets + '/' + dStats.totalSets + ' séries · ACWR ' + p.performance.acwr;
       cardsHtml =
@@ -2494,6 +2520,56 @@
           '</form>' +
           '<div class="divider"></div>' +
           '<div class="list-stack">' + p.physiotherapy.functionalTests.map(function (ft) { return '<div class="list-row"><div><strong>' + esc(ft.name) + '</strong></div><div><strong class="text-gold">' + esc(ft.value) + '</strong> <span class="status-cell status-ok">' + esc(ft.status) + '</span></div></div>'; }).join("") + '</div></section>' +
+      '</div>';
+    }
+
+    if (spec === "nutrologo") {
+      var outLong = p.labs.biomarkers.filter(function (b) { return !Data.evaluateBiomarker(b).inDoctorRange; });
+      return '<div class="split-main">' +
+        '<section class="ai-block"><div class="section-head"><div><h2 class="section-title">Briefing de Longevidade &amp; Alvos Ótimos</h2><div class="section-meta">Idade biológica ' + idx.bioAge + ' anos (' + idx.bioDelta + 'a) · Pulseira H59 opcional</div></div><button type="button" class="btn btn-primary btn-sm" data-action="validate-briefing">' + (p.aiBriefingValidatedAt ? "Validado" : "Validar (CFM)") + '</button></div>' +
+          '<div class="grid-2" style="gap:8px;">' +
+            '<div class="surface-tint"><strong>Biomarcadores Preventivos:</strong> ' + outLong.length + ' fora da faixa ótima (' + (outLong.map(function (b) { return b.name; }).join(", ") || "tudo no alvo") + '). HOMA-IR ' + idx.homaIr + ' e TG/HDL ' + idx.tgHdl + '.</div>' +
+            '<div class="surface-tint"><strong>Composição DEXA:</strong> Peso ' + p.weightCurrentKg.toFixed(1) + ' kg · +1,7 kg músculo esquelético · RCE ' + idx.rce + ' (' + idx.rceStatus + ').</div>' +
+            '<div class="surface-tint"><strong>Recuperação (H59 opcional):</strong> HRV ' + p.wearable.hrvMs + ' ms · Sono ' + p.wearable.sleepHours + ' · FC repouso ' + p.wearable.restingHr + ' bpm.</div>' +
+            '<div class="surface-tint"><strong>Protocolo Ativo:</strong> ' + p.medsAndSupps.filter(function (m) { return m.taken; }).length + '/' + p.medsAndSupps.length + ' itens confirmados hoje · Proteína ' + Math.round(totals.protein) + ' g.</div>' +
+          '</div>' +
+          '<div class="ai-disclaimer">Resolução CFM 2.454/2026: apoio informativo. Prescrição e metas ótimas exclusivas do médico assistente.</div></section>' +
+        '<section class="surface surface-tight"><div class="section-head"><h2 class="section-title">Orientação ao paciente (vai ao App)</h2></div><form id="orientation-form" style="display:flex;flex-direction:column;gap:7px;"><textarea id="orientation-input" class="textarea" rows="3" placeholder="Ajustes de suplementação, janela de sono ou próxima coleta DEXA..."></textarea><button type="submit" class="btn btn-primary btn-sm">Publicar no App</button></form></section>' +
+      '</div>';
+    }
+
+    if (spec === "geriatra") {
+      var cg = (p.caregivers || [])[0];
+      var mrpaG = computeValidatedMrpaStats(p.wearable.bpReadings);
+      return '<div class="split-main">' +
+        '<section class="ai-block"><div class="section-head"><div><h2 class="section-title">Briefing Geriatria 60+ &amp; Cuidador</h2><div class="section-meta">Acompanhamento contínuo · Pulseira H59 ativa</div></div><button type="button" class="btn btn-primary btn-sm" data-action="validate-briefing">' + (p.aiBriefingValidatedAt ? "Validado" : "Validar (CFM)") + '</button></div>' +
+          '<div class="grid-2" style="gap:8px;">' +
+            '<div class="surface-tint"><strong>Sinais Vitais (H59 + MRPA):</strong> FC ' + p.wearable.restingHr + ' bpm · SpO₂ ' + p.wearable.spo2 + '% · MRPA média ' + mrpaG.avgSys + 'x' + mrpaG.avgDia + ' mmHg (' + mrpaG.pct + '% no alvo).</div>' +
+            '<div class="surface-tint"><strong>Medicações &amp; Estoque:</strong> ' + p.medsAndSupps.filter(function (m) { return m.taken; }).length + '/' + p.medsAndSupps.length + ' confirmadas hoje · Adesão 30d em alta.</div>' +
+            '<div class="surface-tint"><strong>Mobilidade &amp; Quedas:</strong> Dor EVA ' + p.workouts.painEva + '/10 · Exercícios de equilíbrio e força funcional ativos em casa.</div>' +
+            '<div class="surface-tint"><strong>Modo Cuidador Familiar:</strong> ' + (cg ? esc(cg.name) + ' (' + esc(cg.relation) + ') conectado em modo somente leitura.' : 'Nenhum cuidador autorizado no momento.') + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><button type="button" class="btn btn-secondary btn-sm" data-action="open-caregiver-preview">Ver tela do cuidador</button></div></section>' +
+        '<section class="surface surface-tight"><div class="section-head"><h2 class="section-title">Recado ao paciente / família</h2></div><form id="orientation-form" style="display:flex;flex-direction:column;gap:7px;"><textarea id="orientation-input" class="textarea" rows="3" placeholder="Orientação simples de remédios, hidratação ou caminhada..."></textarea><button type="submit" class="btn btn-primary btn-sm">Publicar no App</button></form></section>' +
+      '</div>';
+    }
+
+    if (spec === "ortopedista") {
+      var tpOrt = (p.physiotherapy && p.physiotherapy.treatmentPlan) || { title: "Reabilitação articular", sessionsDone: 6, sessionsTotal: 12 };
+      return '<div class="split-main">' +
+        '<section class="ai-block"><div class="section-head"><div><h2 class="section-title">Briefing Ortopedia · Pós-Op &amp; Dor</h2><div class="section-meta">' + esc(tpOrt.title) + ' · ' + tpOrt.sessionsDone + '/' + tpOrt.sessionsTotal + ' sessões</div></div><span class="status-cell ' + (p.workouts.painEva >= 5 ? "status-alert" : "status-ok") + '">EVA ' + p.workouts.painEva + '/10</span></div>' +
+          '<div class="grid-2" style="gap:8px;">' +
+            '<div class="surface-tint"><strong>Status Pós-Operatório:</strong> Fase 2 ativa · Evolução de amplitude articular (ADM) acompanhada com a Fisioterapia.</div>' +
+            '<div class="surface-tint"><strong>Dor &amp; Sinais de Alerta:</strong> Dor EVA atual ' + p.workouts.painEva + '/10 · Limite de segurança configurado em EVA &gt;= 4/10.</div>' +
+            '<div class="surface-tint"><strong>Liberação para Carga:</strong> ' + esc(p.physiotherapy.clearanceStatus) + ' · Restrições visíveis ao Fisioterapeuta e Personal.</div>' +
+            '<div class="surface-tint"><strong>Exames &amp; Laudos:</strong> ' + (p.labs.uploadedFiles || []).length + ' documento(s) anexado(s) · 100% no celular, sem pulseira.</div>' +
+          '</div></section>' +
+        '<section class="surface"><div class="section-head"><h2 class="section-title">Atualizar Liberação Articular</h2></div>' +
+          '<form id="fisio-clearance-form" style="display:flex;flex-direction:column;gap:8px;">' +
+            '<div class="field-group"><label class="field-label">Status de liberação (sincroniza c/ Fisio e Personal)</label><input type="text" name="status" class="input" value="' + esc(p.physiotherapy.clearanceStatus) + '" required></div>' +
+            '<div class="field-group"><label class="field-label">Orientações pós-op / retorno ao esporte</label><textarea name="restriction" class="textarea" rows="2">' + esc(p.physiotherapy.loadRestriction) + '</textarea></div>' +
+            '<button type="submit" class="btn btn-primary btn-sm">Salvar e notificar equipe</button>' +
+          '</form></section>' +
       '</div>';
     }
 

@@ -230,6 +230,128 @@
       doctorTitle: "Monte fichas em segundos e acompanhe cada evolução.",
       doctorSub: "Biblioteca completa de 70 aparelhos, publicação instantânea no app do aluno e White-Label com a sua marca.",
       doctorStats: ["70 aparelhos", "ACWR 1,08", "100% no celular"]
+    },
+    nutrologo: {
+      heroHeadlineHtml: 'Longevidade preventiva, exames ótimos e DEXA com a <span style="color:#C99A4E;">sua marca.</span>',
+      heroPathLead: 'Escolha como você quer começar na Nutrologia & Longevidade:',
+      slides: [
+        { imgDark: "assets/spec-long-hero-1.jpg", imgLight: "assets/spec-long-hero-1.jpg", label: "Medicina de Longevidade", short: "Clínica", metricText: "Idade Bio -5 anos", alt: "Médica de longevidade analisando biomarcadores em clínica arquitetônica com paciente" },
+        { imgDark: "assets/spec-long-hero-2.jpg", imgLight: "assets/spec-long-hero-2.jpg", label: "HRV, Sono & Energia", short: "Recuperação", metricText: "HRV 71 ms · Ótimo", alt: "Atleta maduro pedalando ao nascer do sol com pulseira biométrica discreta" },
+        { imgDark: "assets/spec-long-hero-3.jpg", imgLight: "assets/spec-long-hero-3.jpg", label: "Ativos & Suplementação", short: "Protocolo", metricText: "ApoB 64 · Vit D 58", alt: "Frascos minimalistas de suplementação sobre pedra travertino ao amanhecer" }
+      ],
+      marqueeItems: [
+        '<strong>Alvos Preventivos Ótimos</strong> · ApoB, Vitamina D, Testo e PCR-us',
+        '<strong>DEXA & Massa Magra</strong> · Longevidade muscular e visceral',
+        '<strong>Suplementação Sob Medida</strong> · Adesão e horários no app',
+        '<strong>Pulseira H59 opcional</strong> · HRV, sono profundo e recuperação',
+        '<strong>Exames com Leitura IA</strong> · Tendência histórica em segundos',
+        '<strong>White-Label Premium</strong> · O nome da sua clínica no topo'
+      ],
+      mosaicTitle: "Programas trimestrais de alto valor fora do consultório.",
+      mosaicSub: "Entregue biomarcadores em faixas ótimas, DEXA, suplementação e recuperação com visual digno da sua clínica.",
+      mosaicTiles: [
+        { img: "assets/spec-long-m1.jpg", title: "Composição DEXA real.", sub: "Acompanhe massa magra esquelética e gordura visceral." },
+        { img: "assets/spec-long-m2.jpg", title: "Sono e recuperação.", sub: "Pulseira H59 opcional conectada ao protocolo diário." },
+        { img: "assets/spec-long-m3.jpg", title: "Vitalidade em qualquer idade.", sub: "Energia sustentável para quem exige alta performance." },
+        { img: "assets/spec-long-m4.jpg", title: "Exames com alvo ótimo.", sub: "Saia do limite genérico de laboratório com metas médicas." }
+      ],
+      secondaryImgDark: "assets/spec-long-sig.jpg",
+      secondaryImgLight: "assets/spec-long-sig.jpg",
+      doctorImgDark: "assets/spec-long-doc.jpg",
+      doctorImgLight: "assets/spec-long-doc.jpg",
+      phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#C99A4E;">Padrão longevidade.</span>',
+      phoneLead: 'Um aplicativo sofisticado com a marca da sua clínica para acompanhar exames, DEXA, suplementos e recuperação.',
+      phoneScreens: [
+        { id: "hoje", short: "Início", icon: "home", title: "Início Longevidade", desc: "Idade biológica, alvos ótimos, HRV, DEXA e protocolo." },
+        { id: "exames", short: "Exames IA", icon: "lab", title: "Biomarcadores Ótimos", desc: "ApoB, Vit D, Testo, HOMA-IR e leitura IA." },
+        { id: "corpo", short: "DEXA", icon: "body", title: "Corpo & DEXA", desc: "Gordura visceral, ALM/h² e evolução muscular." },
+        { id: "remedios", short: "Protocolo", icon: "pill", title: "Suplementos & Ativos", desc: "Horários, estoque e adesão de 30 dias." },
+        { id: "pulseira", short: "Recuperação", icon: "watch", title: "Pulseira H59 Opcional", desc: "HRV, sono profundo e prontidão diária." }
+      ],
+      doctorTitle: "Seus programas de longevidade em um só painel.",
+      doctorSub: "Defina metas preventivas ótimas, acompanhe adesão de suplementos e vista o aplicativo com a marca da sua clínica.",
+      doctorStats: ["12 biomarcadores", "DEXA + HRV", "White-Label"]
+    },
+    geriatra: {
+      heroHeadlineHtml: 'Cuidado 60+ contínuo e tranquilidade para toda a <span style="color:#45B5AA;">família.</span>',
+      heroPathLead: 'Escolha como você quer começar na Geriatria 60+:',
+      slides: [
+        { imgDark: "assets/spec-geria-hero-1.jpg", imgLight: "assets/spec-geria-hero-1.jpg", label: "Vitalidade 60+", short: "Vitalidade", metricText: "SpO₂ 98% · FC 64 bpm", alt: "Casal 60+ sorrindo em caminhada leve por jardim ensolarado com pulseira discreta" },
+        { imgDark: "assets/spec-geria-hero-2.jpg", imgLight: "assets/spec-geria-hero-2.jpg", label: "Acompanhamento Humano", short: "Consulta", metricText: "Adesão 92% · 30 dias", alt: "Geriatra conversando com paciente idosa ativa em consultório acolhedor" },
+        { imgDark: "assets/spec-geria-hero-3.jpg", imgLight: "assets/spec-geria-hero-3.jpg", label: "Modo Cuidador", short: "Família", metricText: "Família conectada", alt: "Idoso sorrindo com a filha em sala iluminada e acolhedora" }
+      ],
+      marqueeItems: [
+        '<strong>Pulseira H59 opcional</strong> · FC, SpO₂, sono e rotina 24h',
+        '<strong>Modo Cuidador Familiar</strong> · Acesso somente leitura e revogável',
+        '<strong>Lembrete de Remédios</strong> · Horários, estoque e adesão simples',
+        '<strong>MRPA Validada</strong> · Pressão com manguito registrada fácil',
+        '<strong>Mobilidade & Equilíbrio</strong> · Exercícios leves contra quedas',
+        '<strong>Triagem 192 em 1 toque</strong> · Segurança real em sinais de alarme'
+      ],
+      mosaicTitle: "Autonomia para quem tem 60+. Paz para quem cuida.",
+      mosaicSub: "Interface clara, botões grandes e acompanhamento médico contínuo para um envelhecimento ativo e seguro.",
+      mosaicTiles: [
+        { img: "assets/spec-geria-m1.jpg", title: "Remédios sem esquecer.", sub: "Confirmação simples em 1 toque e alerta de estoque baixo." },
+        { img: "assets/spec-geria-m2.jpg", title: "Força contra quedas.", sub: "Exercícios leves guiados para equilíbrio e independência." },
+        { img: "assets/spec-geria-m3.jpg", title: "Filhos tranquilos à distância.", sub: "Modo Cuidador mostra sinais essenciais sem invadir a privacidade." },
+        { img: "assets/spec-geria-m4.jpg", title: "Mais anos com qualidade.", sub: "Acompanhe sono, caminhadas e bem-estar entre cada consulta." }
+      ],
+      secondaryImgDark: "assets/spec-geria-sig.jpg",
+      secondaryImgLight: "assets/spec-geria-sig.jpg",
+      doctorImgDark: "assets/spec-geria-doc.jpg",
+      doctorImgLight: "assets/spec-geria-doc.jpg",
+      phoneTitleHtml: 'Simples para o paciente.<br/><span style="color:#45B5AA;">Seguro para a família.</span>',
+      phoneLead: 'Letras legíveis e 5 abas diretas: remédios, sinais vitais da Pulseira H59, mobilidade leve e acesso do cuidador.',
+      phoneScreens: [
+        { id: "hoje", short: "Início", icon: "home", title: "Início Sênior 60+", desc: "Remédios do dia, sinais vitais e contato rápido." },
+        { id: "remedios", short: "Remédios", icon: "pill", title: "Remédios & Estoque", desc: "Check-in diário simples e aviso de reposição." },
+        { id: "pulseira", short: "Sinais", icon: "watch", title: "Pulseira H59 & MRPA", desc: "FC, SpO₂, sono e pressão arterial validada." },
+        { id: "fisioterapia", short: "Mobilidade", icon: "physio", title: "Equilíbrio & Força", desc: "Vídeos leves para prevenir quedas em casa." },
+        { id: "bemestar", short: "Cuidador", icon: "heart", title: "Família & 192", desc: "Acesso somente leitura e sinais de alarme." }
+      ],
+      doctorTitle: "Sua carteira 60+ acompanhada entre consultas.",
+      doctorSub: "Priorize quem ficou sem medidas ou teve queda na adesão medicamentosa e ofereça o app com a marca da sua clínica.",
+      doctorStats: ["Adesão 92%", "Modo Cuidador", "Pulseira H59"]
+    },
+    ortopedista: {
+      heroHeadlineHtml: 'Pós-operatório, controle de dor e retorno ao <span style="color:#7894B8;">movimento.</span>',
+      heroPathLead: 'Escolha como você quer começar na Ortopedia:',
+      slides: [
+        { imgDark: "assets/spec-orto-hero-1.jpg", imgLight: "assets/spec-orto-hero-1.jpg", label: "Avaliação & Imagem", short: "Consultório", metricText: "ADM 168° / 180°", alt: "Ortopedista explicando imagem articular digital para paciente em clínica moderna" },
+        { imgDark: "assets/spec-orto-hero-2.jpg", imgLight: "assets/spec-orto-hero-2.jpg", label: "Retorno ao Esporte", short: "Retorno", metricText: "Dor EVA 1 / 10", alt: "Atleta alongando joelho e quadril em terraço ao nascer do sol" },
+        { imgDark: "assets/spec-orto-hero-3.jpg", imgLight: "assets/spec-orto-hero-3.jpg", label: "Reabilitação Guiada", short: "Mobilidade", metricText: "Pós-Op Fase 2", alt: "Ortopedista avaliando amplitude de movimento do ombro em consultório iluminado" }
+      ],
+      marqueeItems: [
+        '<strong>Jornada Pós-Operatória</strong> · Pré-Op, Pós-Op e Retorno ao esporte',
+        '<strong>Escala de Dor EVA</strong> · Alerta automático se a dor piorar',
+        '<strong>Amplitude Articular (ADM)</strong> · Joelho, ombro, quadril e coluna',
+        '<strong>Sincronia c/ Fisioterapia</strong> · Exercícios e adesão em casa',
+        '<strong>Laudos & Imagens IA</strong> · Organização limpa no celular',
+        '<strong>100% no celular</strong> · Sem exigir compra de pulseira'
+      ],
+      mosaicTitle: "Acompanhe cada articulação até a alta segura.",
+      mosaicSub: "Conecte o paciente pós-operatório ao fisioterapeuta parceiro e reduza retornos desnecessários por dúvida de evolução.",
+      mosaicTiles: [
+        { img: "assets/spec-orto-m1.jpg", title: "Laudos sempre à mão.", sub: "Ressonância, raio-X e evolução clínica organizados." },
+        { img: "assets/spec-orto-m2.jpg", title: "Pós-op guiado em casa.", sub: "O paciente confirma os exercícios com segurança no celular." },
+        { img: "assets/spec-orto-m3.jpg", title: "Ortopedia + Fisioterapia.", sub: "Dados de dor e amplitude fluem entre os dois profissionais." },
+        { img: "assets/spec-orto-m4.jpg", title: "Volta ao esporte sem medo.", sub: "Liberação baseada em ADM real e queda consistente da dor." }
+      ],
+      secondaryImgDark: "assets/spec-orto-sig.jpg",
+      secondaryImgLight: "assets/spec-orto-sig.jpg",
+      doctorImgDark: "assets/spec-orto-doc.jpg",
+      doctorImgLight: "assets/spec-orto-doc.jpg",
+      phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#7894B8;">4 abas, foco articular.</span>',
+      phoneLead: '100% no celular, sem pulseira. Pós-operatório, exercícios da fisioterapia, dor EVA, amplitude ADM e laudos.',
+      phoneScreens: [
+        { id: "hoje", short: "Início", icon: "home", title: "Início Ortopedia", desc: "Fase pós-op, dor EVA, sessões e próximo retorno." },
+        { id: "fisioterapia", short: "Pós-Op", icon: "physio", title: "Protocolo & Vídeos", desc: "Exercícios guiados, cadência e alerta de dor." },
+        { id: "corpo", short: "Dor/ADM", icon: "body", title: "Dor & Amplitude ADM", desc: "Evolução articular e simetria funcional." },
+        { id: "exames", short: "Laudos", icon: "lab", title: "Exames & Laudos", desc: "Upload de PDFs e marcadores de inflamação." }
+      ],
+      doctorTitle: "Controle pós-op e liberação clínica com dados reais.",
+      doctorSub: "Acompanhe dor EVA, ganho de ADM e adesão à fisioterapia fora da clínica, com a marca do seu instituto.",
+      doctorStats: ["ADM 89%", "Dor EVA 0-10", "100% no celular"]
     }
   };
 
@@ -801,7 +923,10 @@
       { key: "endocrinologista", label: "Endócrino" },
       { key: "nutricionista", label: "Nutrição" },
       { key: "fisioterapeuta", label: "Fisioterapia" },
-      { key: "personal", label: "Personal" }
+      { key: "personal", label: "Personal" },
+      { key: "nutrologo", label: "Longevidade" },
+      { key: "geriatra", label: "Geriatria 60+" },
+      { key: "ortopedista", label: "Ortopedia" }
     ];
     return (
       '<nav class="spec-vertical-strip" aria-label="Páginas por especialidade">' +
@@ -823,7 +948,13 @@
     var spMeta = s.specialties[specKey] || s.specialties.cardiologista;
     var physioKey = s.ui.landingPhysioMode || "treino";
     var physio = Data.PHYSIO_SIM_MODES[physioKey] || Data.PHYSIO_SIM_MODES.treino;
-    var specAccent = isLight && pack.accent === "#E6C478" ? "#9E7322" : pack.accent;
+    var specAccent = pack.accent;
+    if (isLight) {
+      if (pack.accent === "#E6C478") specAccent = "#9E7322";
+      else if (pack.accent === "#C99A4E") specAccent = "#9A6F26";
+      else if (pack.accent === "#45B5AA") specAccent = "#1D877D";
+      else if (pack.accent === "#7894B8") specAccent = "#4A6B94";
+    }
     var secondaryImg = content.secondaryImgDark
       ? (isLight ? (content.secondaryImgLight || content.secondaryImgDark) : content.secondaryImgDark)
       : (isLight ? pack.heroSecondaryLight : pack.heroSecondaryDark);
@@ -1072,7 +1203,7 @@
             '</div>' +
           '</div>' +
         '</section>';
-    } else {
+    } else if (specKey === "personal") {
       var weeklyVol = Data.computeWeeklyMuscleVolume(s.patient.workouts);
       signatureHtml =
         '<section class="spec-sig-card-band" id="destaque">' +
@@ -1085,6 +1216,96 @@
             '<div class="spec-fisio-split reveal-on-scroll">' +
               '<div class="spec-chart-showcase"><div class="spec-chart-head"><strong>Volume muscular semanal (séries efetivas)</strong><span class="delta-up">ACWR ' + s.patient.performance.acwr + '</span></div>' + Charts.renderMuscleVolumeBars(weeklyVol) + '</div>' +
               '<div class="spec-chart-showcase spec-personal-highlights"><img src="' + secondaryImg + '" alt="Performance esportiva" class="spec-personal-img"><div class="spec-personal-copy"><strong>App com a sua marca, sem misturar exames médicos privados.</strong><p class="section-meta">Se o aluno também tiver médico ou fisio na rede, você recebe só os avisos de segurança (ex: teto de FC ou proteção de ombro).</p></div></div>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    } else if (specKey === "nutrologo") {
+      var longIdx = Data.computeClinicalIndices(s.patient);
+      var longMarkers = [
+        { label: "ApoB", val: "78 mg/dL", target: "Alvo < 70", ok: false },
+        { label: "Vitamina D", val: "54 ng/mL", target: "Alvo 50-70", ok: true },
+        { label: "Testosterona", val: "618 ng/dL", target: "Alvo 520-820", ok: true },
+        { label: "Ferritina", val: "112 ng/mL", target: "Alvo 70-180", ok: true },
+        { label: "PCR-us", val: "0,8 mg/L", target: "Alvo < 1,0", ok: true },
+        { label: "HOMA-IR", val: String(longIdx.homaIr), target: "Alvo < 1,5", ok: true }
+      ];
+      signatureHtml =
+        '<section class="spec-sig-card-band" id="destaque">' +
+          '<div class="spec-sig-inner">' +
+            '<div class="spec-sig-head reveal-on-scroll">' +
+              '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">DIFERENCIAL LONGEVIDADE · ALVOS ÓTIMOS &amp; PULSEIRA OPCIONAL</span>' +
+              '<h2 class="landing-h2">Biomarcadores ótimos, DEXA e recuperação em um painel.</h2>' +
+              '<p class="strip-header-sub">Idade biológica ' + longIdx.bioAge + ' anos (' + longIdx.bioDelta + 'a) combinando exames preventivos, composição muscular e sono/HRV pela Pulseira H59 opcional.</p>' +
+            '</div>' +
+            '<div class="spec-fisio-split reveal-on-scroll">' +
+              '<div class="spec-chart-showcase">' +
+                '<div class="spec-chart-head"><strong>Painel de Alvos Preventivos Ótimos</strong><span class="delta-up">Idade Bio ' + longIdx.bioAge + 'a</span></div>' +
+                '<div class="grid-2" style="gap:8px;margin-bottom:12px;">' +
+                  longMarkers.map(function (mk) {
+                    return '<div class="surface-tint" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;"><div><strong style="font-size:0.88rem;">' + esc(mk.label) + '</strong><div class="section-meta" style="font-size:11.5px;">' + esc(mk.target) + '</div></div><span class="tabular ' + (mk.ok ? "delta-up" : "delta-warn") + '" style="font-weight:700;font-size:0.9rem;">' + esc(mk.val) + '</span></div>';
+                  }).join("") +
+                '</div>' +
+                '<div class="surface-tint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;"><span><strong>Recuperação (H59 opcional)</strong> · Sono ' + esc(s.patient.wearable.sleepHours) + '</span><strong class="tabular text-gold">HRV ' + s.patient.wearable.hrvMs + ' ms</strong></div>' +
+              '</div>' +
+              '<div class="spec-chart-showcase spec-personal-highlights"><img src="' + secondaryImg + '" alt="Pulseira biométrica H59 em contexto de longevidade" class="spec-personal-img"><div class="spec-personal-copy"><strong>White-Label para clínicas de alto ticket.</strong><p class="section-meta">Seus programas trimestrais e semestrais ganham um aplicativo com a sua logo, cores e acompanhamento diário de suplementos, DEXA e recuperação.</p><div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" data-action="open-order-band">Conhecer Pulseira H59 opcional</button></div></div></div>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    } else if (specKey === "geriatra") {
+      signatureHtml =
+        '<section class="full-bleed-band" id="destaque">' +
+          '<div class="cinema-full-band pulseira-cinema-band">' +
+            '<img class="cinema-full-img pulseira-cinema-img spec-kb-img" src="' + secondaryImg + '" alt="Paciente 60+ usando pulseira biométrica discreta em manhã tranquila">' +
+            '<div class="cinema-full-scrim" aria-hidden="true"></div>' +
+            '<div class="cinema-full-inner">' +
+              '<div class="cinema-full-copy reveal-on-scroll">' +
+                '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">CUIDADO 60+ · PULSEIRA H59 &amp; FAMÍLIA</span>' +
+                '<h2 class="cinema-full-h2">Pulseira H59 no pulso. Tranquilidade para a família e o geriatra.</h2>' +
+                '<p class="cinema-full-sub">Acompanhe sono, batimentos, SpO₂ e pressão arterial MRPA enquanto o familiar autorizado visualiza o resumo essencial no celular.</p>' +
+                '<div class="hero-cinema-cta"><button type="button" class="btn btn-primary btn-lg" data-action="open-order-band">Solicitar kits Pulseira H59</button></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ecg-full-strip">' +
+            '<div class="ecg-full-inner">' +
+              '<div class="grid-3" style="gap:12px;">' +
+                '<div class="surface-tint" style="padding:14px 16px;"><strong>Sinais Vitais 24h</strong><div class="section-meta" style="margin-top:4px;">FC ' + s.patient.wearable.restingHr + ' bpm · SpO₂ ' + s.patient.wearable.spo2 + '% · MRPA validada separada de estimativa óptica.</div></div>' +
+                '<div class="surface-tint" style="padding:14px 16px;"><strong>Remédios &amp; Estoque</strong><div class="section-meta" style="margin-top:4px;">Lembretes claros, check-in em 1 toque e alerta antecipado de reposição.</div></div>' +
+                '<div class="surface-tint" style="padding:14px 16px;"><strong>Modo Cuidador &amp; 192</strong><div class="section-meta" style="margin-top:4px;">Acesso familiar somente leitura revogável (LGPD) e triagem rápida de sinais de alarme.</div></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    } else if (specKey === "ortopedista") {
+      signatureHtml =
+        '<section class="spec-sig-card-band" id="destaque">' +
+          '<div class="spec-sig-inner">' +
+            '<div class="spec-sig-head reveal-on-scroll">' +
+              '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">DIFERENCIAL ORTOPEDIA · 100% CELULAR</span>' +
+              '<h2 class="landing-h2">Do pós-operatório ao retorno seguro ao esporte.</h2>' +
+              '<p class="strip-header-sub">Acompanhe fase clínica, dor EVA, ganho de amplitude articular (ADM) e adesão ao protocolo em casa junto ao fisioterapeuta parceiro.</p>' +
+            '</div>' +
+            '<div class="spec-fisio-split reveal-on-scroll">' +
+              '<div class="spec-chart-showcase spec-personal-highlights">' +
+                '<img src="' + secondaryImg + '" alt="Atleta realizando teste de estabilidade e propriocepção" class="spec-personal-img">' +
+                '<div class="spec-personal-copy">' +
+                  '<strong>Jornada Pós-Op estruturada · Dor EVA ' + s.patient.workouts.painEva + '/10</strong>' +
+                  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+                    '<span class="status-cell status-ok">1. Pré-Op ✓</span>' +
+                    '<span class="status-cell status-info">2. Pós-Op Ativo</span>' +
+                    '<span class="status-cell status-neutral">3. Retorno Esporte</span>' +
+                  '</div>' +
+                  '<p class="section-meta" style="margin-top:8px;">Sem exigir pulseira: foco total na evolução articular e comunicação direta com a clínica.</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="spec-chart-showcase" style="display:flex;flex-direction:column;gap:12px;justify-content:center;">' +
+                '<div class="spec-chart-head" style="margin-bottom:4px;"><strong>Amplitude Articular (ADM)</strong><span class="delta-up">Integrado c/ Fisio</span></div>' +
+                (s.patient.physiotherapy.romMetrics || []).map(function (rm) {
+                  var pct = Math.min(100, Math.round((rm.current / rm.target) * 100));
+                  return '<div><div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;"><span>' + esc(rm.joint) + '</span><strong class="tabular">' + rm.current + rm.unit + ' / ' + rm.target + rm.unit + '</strong></div><div class="progress-track" style="height:7px;"><div class="progress-fill is-ok" style="width:' + pct + '%;"></div></div></div>';
+                }).join("") +
+                '<div class="surface-tint" style="padding:10px 12px;font-size:0.84rem;"><strong>Handoff LGPD:</strong> Ao liberar carga articular, o fisioterapeuta e o personal recebem o status atualizado automaticamente (sem expor laudos sigilosos ao personal).</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</section>';
@@ -1497,10 +1718,10 @@
             '</div>' +
             '<div class="spec-b2c-hub">' +
               '<div class="spec-b2c-hub-head">' +
-                '<span class="dual-model-kicker">5 LANDING PAGES DEDICADAS POR ESPECIALIDADE</span>' +
+                '<span class="dual-model-kicker">8 LANDING PAGES DEDICADAS POR ESPECIALIDADE</span>' +
                 '<h4 class="dual-model-card-title" style="font-size:1.15rem;">Cada médico com a sua própria página e app focado (mesmo código)</h4>' +
               '</div>' +
-              '<div class="spec-hub-grid is-5">' +
+              '<div class="spec-hub-grid">' +
                 Object.keys(Data.SPECIALTY_PATIENT_PACKS || {}).map(function (sk) {
                   var pk = Data.SPECIALTY_PATIENT_PACKS[sk];
                   var pkCol = isLight && pk.accent === "#E6C478" ? "#9E7322" : pk.accent;

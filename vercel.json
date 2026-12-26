@@ -6,7 +6,11 @@
     { "source": "/endocrino", "destination": "/" },
     { "source": "/nutricao", "destination": "/" },
     { "source": "/fisioterapia", "destination": "/" },
-    { "source": "/personal", "destination": "/" }
+    { "source": "/personal", "destination": "/" },
+    { "source": "/longevidade", "destination": "/" },
+    { "source": "/geriatria", "destination": "/" },
+    { "source": "/senior", "destination": "/" },
+    { "source": "/ortopedia", "destination": "/" }
   ],
   "headers": [
     {

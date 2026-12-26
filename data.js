@@ -161,14 +161,110 @@
       homeKicker: "TREINAMENTO & PERFORMANCE · 100% CELULAR",
       homeHeadline: "Treino, Cargas & Músculos",
       homeSubtitle: "Painel focado do seu personal: ficha do dia, evolução de cargas e mapa muscular."
+    },
+    nutrologo: {
+      key: "nutrologo",
+      slug: "longevidade",
+      path: "/longevidade",
+      label: "Nutrologia & Longevidade",
+      shortLabel: "Longevidade",
+      proTitle: "Nutrólogo / Longevidade",
+      hasWearable: true,
+      accent: "#C99A4E",
+      hover: "#DFB772",
+      soft: "rgba(201, 154, 78, 0.16)",
+      badge: "EXAMES IA · DEXA · PULSEIRA H59 OPCIONAL · WHITE-LABEL",
+      heroTitle: "Longevidade preventiva, exames ótimos e composição DEXA com a marca da sua clínica.",
+      heroSub: "Reúna biomarcadores preventivos com IA, densitometria DEXA, suplementação personalizada e recuperação via Pulseira H59 opcional em um app de alto padrão.",
+      heroImgDark: "assets/spec-long-hero-1.jpg",
+      heroImgLight: "assets/spec-long-hero-1.jpg",
+      heroSecondaryDark: "assets/spec-long-sig.jpg",
+      heroSecondaryLight: "assets/spec-long-sig.jpg",
+      marqueeItems: ["Alvos Preventivos Ótimos", "Idade Biológica & ApoB", "DEXA & Massa Magra", "Suplementação Sob Medida", "Pulseira H59 Opcional", "HRV & Sono Profundo", "White-Label Premium"],
+      focusedPages: ["hoje", "exames", "corpo", "remedios", "pulseira"],
+      dockTabs: ["hoje", "exames", "corpo", "remedios", "pulseira"],
+      patientTabLabels: { hoje: "Início", exames: "Exames IA", corpo: "DEXA", remedios: "Protocolo", pulseira: "Recuperação" },
+      features: [
+        "Painel de biomarcadores preventivos com metas ótimas (ApoB, Vit D, Testo, PCR-us, HOMA-IR)",
+        "Acompanhamento de composição DEXA, gordura visceral e proteção de massa magra",
+        "Protocolo diário de suplementos e ativos com lembretes e adesão 30 dias",
+        "Pulseira H59 opcional para cruzar HRV, sono profundo e recuperação ao plano médico"
+      ],
+      homeKicker: "NUTROLOGIA & LONGEVIDADE · COM PULSEIRA H59 OPCIONAL",
+      homeHeadline: "Longevidade, DEXA & Alvos Ótimos",
+      homeSubtitle: "Painel focado do seu nutrólogo: exames IA, composição, suplementação e recuperação."
+    },
+    geriatra: {
+      key: "geriatra",
+      slug: "geriatria",
+      path: "/geriatria",
+      label: "Geriatria 60+",
+      shortLabel: "Sênior",
+      proTitle: "Geriatra",
+      hasWearable: true,
+      accent: "#45B5AA",
+      hover: "#68CEC4",
+      soft: "rgba(69, 181, 170, 0.15)",
+      badge: "COM PULSEIRA H59 · MODO CUIDADOR 60+ · WHITE-LABEL",
+      heroTitle: "Cuidado 60+ contínuo com sinais vitais, remédios e tranquilidade para toda a família.",
+      heroSub: "Acompanhe batimentos, SpO₂, pressão MRPA, sono, adesão a medicamentos e mobilidade leve com Pulseira H59 e acesso somente leitura para o familiar autorizado.",
+      heroImgDark: "assets/spec-geria-hero-1.jpg",
+      heroImgLight: "assets/spec-geria-hero-1.jpg",
+      heroSecondaryDark: "assets/spec-geria-sig.jpg",
+      heroSecondaryLight: "assets/spec-geria-sig.jpg",
+      marqueeItems: ["Pulseira H59 no Pulso", "Modo Cuidador Familiar", "Lembrete de Remédios", "MRPA & SpO₂ 24h", "Mobilidade Leve 60+", "Alerta 192 em 1 Toque", "White-Label da Clínica"],
+      focusedPages: ["hoje", "remedios", "pulseira", "fisioterapia", "bemestar"],
+      dockTabs: ["hoje", "remedios", "pulseira", "fisioterapia", "bemestar"],
+      patientTabLabels: { hoje: "Início", remedios: "Remédios", pulseira: "Sinais", fisioterapia: "Mobilidade", bemestar: "Cuidador" },
+      features: [
+        "Monitoramento contínuo via Pulseira H59 opcional: FC, SpO₂, sono e rotina diária",
+        "Controle simples de horários de remédios, estoque e adesão autorrelatada",
+        "Exercícios guiados leves para força funcional, equilíbrio e prevenção de quedas",
+        "Modo Cuidador Familiar (somente leitura) revogável pelo paciente conforme LGPD"
+      ],
+      homeKicker: "GERIATRIA & CUIDADO 60+ · PULSEIRA H59 & CUIDADOR",
+      homeHeadline: "Vitalidade, Remédios & Sinais 60+",
+      homeSubtitle: "Painel focado do seu geriatra: medicações, sinais vitais, mobilidade e família."
+    },
+    ortopedista: {
+      key: "ortopedista",
+      slug: "ortopedia",
+      path: "/ortopedia",
+      label: "Ortopedia",
+      shortLabel: "Ortopedia",
+      proTitle: "Ortopedista",
+      hasWearable: false,
+      accent: "#7894B8",
+      hover: "#97B1D1",
+      soft: "rgba(120, 148, 184, 0.16)",
+      badge: "100% NO CELULAR · SEM PULSEIRA · PÓS-OP & DOR",
+      heroTitle: "Pós-operatório, controle de dor e retorno ao esporte conectados fora do consultório.",
+      heroSub: "Acompanhe evolução da dor (EVA), amplitude articular (ADM), laudos de imagem e exercícios guiados integrados ao fisioterapeuta parceiro. 100% no celular.",
+      heroImgDark: "assets/spec-orto-hero-1.jpg",
+      heroImgLight: "assets/spec-orto-hero-1.jpg",
+      heroSecondaryDark: "assets/spec-orto-sig.jpg",
+      heroSecondaryLight: "assets/spec-orto-sig.jpg",
+      marqueeItems: ["Pós-Op Estruturado", "Escala de Dor EVA", "Amplitude Articular (ADM)", "Laudos & Ressonância IA", "Sincronia c/ Fisioterapia", "100% no Celular", "Retorno Seguro ao Esporte"],
+      focusedPages: ["hoje", "fisioterapia", "corpo", "exames"],
+      dockTabs: ["hoje", "fisioterapia", "corpo", "exames"],
+      patientTabLabels: { hoje: "Início", fisioterapia: "Pós-Op", corpo: "Dor/ADM", exames: "Laudos" },
+      features: [
+        "Linha do tempo pós-operatória (Pré-Op → Pós-Op → Retorno) com metas de movimento",
+        "Check-in de dor articular (EVA 0-10) com alerta rápido em caso de piora",
+        "Histórico visual de amplitude articular (ADM) e exercícios integrados à Fisioterapia",
+        "Upload de laudos e exames ortopédicos, 100% no celular e sem exigir pulseira"
+      ],
+      homeKicker: "ORTOPEDIA & REABILITAÇÃO · 100% CELULAR",
+      homeHeadline: "Pós-Op, Dor EVA & Retorno",
+      homeSubtitle: "Painel focado do seu ortopedista: protocolo articular, ADM, dor e laudos."
     }
   };
 
   var FUTURE_PROFESSIONS = [
-    { label: "Ortopedia & Medicina do Esporte", desc: "Pós-operatório, retorno ao esporte e laudos integrados à fisioterapia." },
-    { label: "Psiquiatria & Psicologia Clínica", desc: "Check-in diário de humor, sono, estresse e adesão terapêutica." },
-    { label: "Geriatria & Longevidade 60+", desc: "Modo cuidador familiar, força funcional, quedas e medicação simples." },
-    { label: "Ginecologia & Saúde da Mulher", desc: "Ciclo, climatério, massa óssea (DEXA), composição e nutrição hormonal." }
+    { label: "Encorpei Atleta (Hub de Alta Performance)", desc: "Integração multidisciplinar (Médico do Esporte, Nutri, Fisio e Personal) em torno de 1 atleta." },
+    { label: "Psiquiatria & Medicina do Sono", desc: "Check-in diário de humor, HRV/sono via pulseira, estresse e adesão terapêutica." },
+    { label: "Ginecologia & Saúde da Mulher", desc: "Climatério, menopausa, exames hormonais, massa óssea (DEXA) e suplementação." },
+    { label: "Estética Avançada & Pós-Operatório", desc: "Protocolos corporais, medidas, hidratação, proteína e evolução fotográfica White-Label." }
   ];
 
   var ALL_PATIENT_PAGES = ["hoje", "visao360", "nutricao", "jejum", "fisioterapia", "treinos", "corpo", "exames", "remedios", "pulseira", "bemestar"];
@@ -185,6 +281,9 @@
         nutricao: "nutricionista", nutricionista: "nutricionista", nutri: "nutricionista",
         fisioterapia: "fisioterapeuta", fisioterapeuta: "fisioterapeuta", fisio: "fisioterapeuta",
         personal: "personal", "personal-trainer": "personal", academia: "personal", treino: "personal",
+        longevidade: "nutrologo", nutrologia: "nutrologo", nutrologo: "nutrologo", esporte: "nutrologo", "medicina-do-esporte": "nutrologo",
+        geriatria: "geriatra", geriatra: "geriatra", senior: "geriatra", idosos: "geriatra", "60mais": "geriatra",
+        ortopedia: "ortopedista", ortopedista: "ortopedista", dor: "ortopedista", joelho: "ortopedista", coluna: "ortopedista",
         b2c: "b2c", encorpei: "b2c", completo: "b2c"
       };
       for (var i = 0; i < candidates.length; i++) {
@@ -204,7 +303,7 @@
     var pack = SPECIALTY_PATIENT_PACKS[spec];
     var scope = origin === "b2c" ? "completo" : (clinic.patientAppScope === "completo" ? "completo" : "focado");
     var isFocused = origin === "b2b" && scope === "focado";
-    var hasWearable = origin === "b2c" || spec === "cardiologista";
+    var hasWearable = origin === "b2c" || Boolean(pack && pack.hasWearable);
     var allowedPages = isFocused
       ? pack.focusedPages.slice()
       : ALL_PATIENT_PAGES.filter(function (pg) { return hasWearable || pg !== "pulseira"; });
@@ -709,7 +808,10 @@
       endocrinologista: { name: "Dra. Camila Duarte", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 168.402", mfa: "731 504" },
       nutricionista: { name: "Marina Costa", email: "teste@teste.com.br", pass: "123456", reg: "CRN-3 54.120", mfa: "294 618" },
       fisioterapeuta: { name: "Rafael Lima", email: "teste@teste.com.br", pass: "123456", reg: "CREFITO-3 219.440-F", mfa: "815 390" },
-      personal: { name: "Lucas Prado", email: "teste@teste.com.br", pass: "123456", reg: "CREF 098.211-G/SP", mfa: "604 127" }
+      personal: { name: "Lucas Prado", email: "teste@teste.com.br", pass: "123456", reg: "CREF 098.211-G/SP", mfa: "604 127" },
+      nutrologo: { name: "Dra. Helena Vasconcelos", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 184.510", mfa: "518 249" },
+      geriatra: { name: "Dr. Antônio Nogueira", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 112.904", mfa: "392 805" },
+      ortopedista: { name: "Dr. Gustavo Peixoto", email: "teste@teste.com.br", pass: "123456", reg: "CRM-SP 159.332", mfa: "647 193" }
     }
   };
 
@@ -787,6 +889,53 @@
       canEditLabTargets: false,
       hiddenByLgpd: ["ECG e arritmias cardíacas", "Exames laboratoriais de sangue", "Prescrição e histórico de medicamentos"],
       focusSummary: "Foco em periodização de 70 aparelhos, progressão de carga/1RM, ACWR (prevenção de lesão), recuperação HRV/sono, teto de FC do Cardio e liberação da Fisio."
+    },
+    nutrologo: {
+      ctaLabel: "Abrir Biomarcadores Ótimos",
+      ctaTab: "exames",
+      allowedTabs: [
+        { id: "visao360", label: "Visão Longevidade" },
+        { id: "exames", label: "Exames Ótimos (Alvos)" },
+        { id: "corpo", label: "Corpo, Meta e DEXA" },
+        { id: "nutricao", label: "Nutrição e Proteína" },
+        { id: "meds_cardio", label: "Suplementos e Ativos" },
+        { id: "equipe", label: "Equipe Multidisciplinar" }
+      ],
+      allowedBiomarkers: ["apob", "ldl", "hdl", "trig", "pcr", "glicemia", "hba1c", "insulina", "vitd", "testo", "ferritina", "tsh"],
+      canEditLabTargets: true,
+      hiddenByLgpd: ["Traçado ECG detalhado de arritmia", "Séries individuais de aparelhos de academia"],
+      focusSummary: "Foco em medicina preventiva de longevidade, biomarcadores em faixas ótimas, composição DEXA, suplementação personalizada e recuperação via HRV/sono."
+    },
+    geriatra: {
+      ctaLabel: "Revisar Sinais & Remédios",
+      ctaTab: "meds_cardio",
+      allowedTabs: [
+        { id: "visao360", label: "Visão 60+ e Cuidador" },
+        { id: "cardio_ecg", label: "Sinais, SpO₂ e MRPA" },
+        { id: "meds_cardio", label: "Remédios e Adesão" },
+        { id: "exames", label: "Exames Sênior" },
+        { id: "fisio_adm", label: "Mobilidade e Quedas" },
+        { id: "equipe", label: "Equipe e Família" }
+      ],
+      allowedBiomarkers: ["glicemia", "hba1c", "vitd", "ferritina", "tsh", "ldl", "hdl", "pcr"],
+      canEditLabTargets: true,
+      hiddenByLgpd: ["Séries pesadas de hipertrofia", "Protocolos estéticos de jejum extremo"],
+      focusSummary: "Foco em autonomia e vitalidade 60+, controle de medicações, MRPA/SpO₂ pela Pulseira H59, prevenção de quedas e tranquilidade para o cuidador familiar."
+    },
+    ortopedista: {
+      ctaLabel: "Revisar ADM & Pós-Op",
+      ctaTab: "fisio_adm",
+      allowedTabs: [
+        { id: "visao360", label: "Visão Pós-Op e Dor" },
+        { id: "fisio_adm", label: "ADM e Testes Funcionais" },
+        { id: "exames", label: "Exames e Laudos" },
+        { id: "prescrever", label: "Plano Pós-Op / Reab" },
+        { id: "equipe", label: "Equipe (Fisio/Personal)" }
+      ],
+      allowedBiomarkers: ["vitd", "pcr", "ferritina"],
+      canEditLabTargets: false,
+      hiddenByLgpd: ["ECG e monitoramento de arritmias cardíacas", "Diário alimentar e metas de calorias", "Protocolos metabólicos GLP-1"],
+      focusSummary: "Foco em evolução pós-operatória, escala de dor EVA, ganho de amplitude articular (ADM), laudos e liberação segura para Fisioterapia e Personal."
     }
   };
 
@@ -1494,7 +1643,10 @@
         endocrinologista: { label: "Endocrinologista", doctorName: "Dra. Camila Duarte", doctorReg: "CRM-SP 168.402", kpis: [{ label: "Pacientes GLP-1", value: "34", foot: "De 68 ativos" }, { label: "Risco sarcopenia", value: "1", foot: "Proteína < 65%" }, { label: "HbA1c no alvo", value: "84%", foot: "Alvo < 5,4%" }, { label: "DEXA / Exames", value: "9", foot: "Leitura IA pronta" }] },
         nutricionista: { label: "Nutricionista", doctorName: "Marina Costa", doctorReg: "CRN-3 54.120", kpis: [{ label: "Pratos IA (7d)", value: "412", foot: "Tabela TACO/TBCA" }, { label: "Meta proteica", value: "86%", foot: "Média da carteira" }, { label: "Hidratação alvo", value: "79%", foot: "Meta ml/kg" }, { label: "DEXA / InBody", value: "11", foot: "Na semana" }] },
         fisioterapeuta: { label: "Fisioterapeuta", doctorName: "Rafael Lima", doctorReg: "CREFITO-3 219.440-F", kpis: [{ label: "Em reabilitação", value: "28", foot: "Protocolos ativos" }, { label: "Dor EVA >= 5", value: "1", foot: "Joelho E (Fernando)" }, { label: "Adesão mobilidade", value: "91%", foot: "Séries concluídas" }, { label: "Liberados carga", value: "6", foot: "Alinhados Personal" }] },
-        personal: { label: "Personal Trainer", doctorName: "Lucas Prado", doctorReg: "CREF 098.211-G/SP", kpis: [{ label: "Fichas ativas", value: "52", foot: "70 aparelhos na base" }, { label: "PRs batidos (30d)", value: "38", foot: "Progressão +14%" }, { label: "Zonas FC Cardio", value: "19", foot: "Sincronizadas" }, { label: "Alertas dor/HRV", value: "2", foot: "1 EVA · 1 fadiga" }] }
+        personal: { label: "Personal Trainer", doctorName: "Lucas Prado", doctorReg: "CREF 098.211-G/SP", kpis: [{ label: "Fichas ativas", value: "52", foot: "70 aparelhos na base" }, { label: "PRs batidos (30d)", value: "38", foot: "Progressão +14%" }, { label: "Zonas FC Cardio", value: "19", foot: "Sincronizadas" }, { label: "Alertas dor/HRV", value: "2", foot: "1 EVA · 1 fadiga" }] },
+        nutrologo: { label: "Nutrólogo / Longevidade", doctorName: "Dra. Helena Vasconcelos", doctorReg: "CRM-SP 184.510", kpis: [{ label: "Programas ativos", value: "44", foot: "Ciclo trimestral/semestral" }, { label: "Pulseira H59 ativa", value: "31", foot: "Sono & HRV integrados" }, { label: "Alvos ótimos", value: "82%", foot: "ApoB, Vit D e Testo" }, { label: "Laudos DEXA (30d)", value: "14", foot: "Massa magra protegida" }] },
+        geriatra: { label: "Geriatra", doctorName: "Dr. Antônio Nogueira", doctorReg: "CRM-SP 112.904", kpis: [{ label: "Pacientes 60+", value: "58", foot: "46 com Pulseira H59" }, { label: "Modo Cuidador ativo", value: "41", foot: "Familiares autorizados" }, { label: "Adesão remédios", value: "92%", foot: "+6% nos últimos 30d" }, { label: "Risco queda / EVA", value: "2", foot: "Acompanhamento ativo" }] },
+        ortopedista: { label: "Ortopedista", doctorName: "Dr. Gustavo Peixoto", doctorReg: "CRM-SP 159.332", kpis: [{ label: "Em pós-operatório", value: "23", foot: "Joelho, ombro e coluna" }, { label: "Dor EVA >= 5", value: "1", foot: "Alerta p/ revisão rápida" }, { label: "Ganho de ADM", value: "89%", foot: "Sincronizado c/ Fisio" }, { label: "Liberados ao esporte", value: "9", foot: "No último trimestre" }] }
       }
     };
   }
@@ -1625,6 +1777,11 @@
       });
       if (!parsed.patient.muscleMap) parsed.patient.muscleMap = buildDefaultMuscleMap();
       if (!parsed.patient.labs.uploadedFiles) parsed.patient.labs.uploadedFiles = buildDefaultUploadedLabs();
+      var freshSpecialties = buildInitialState().specialties;
+      if (!parsed.specialties || typeof parsed.specialties !== "object") parsed.specialties = freshSpecialties;
+      Object.keys(freshSpecialties).forEach(function (sk) {
+        if (!parsed.specialties[sk]) parsed.specialties[sk] = freshSpecialties[sk];
+      });
       return hydrateClinicAndQuery(parsed);
     } catch (e) { return hydrateClinicAndQuery(buildInitialState()); }
   }
