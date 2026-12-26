@@ -357,24 +357,25 @@
       heroHeadlineHtml: 'Vá além do seu limite. Busque a melhor <span style="color:#F26430;">performance</span> da sua vida.',
       heroPathLead: 'Desafie onde você acha que termina o seu potencial. Conecte corpo, mente e especialistas em um só ecossistema:',
       slides: [
-        { imgDark: "assets/spec-perf-hero-1.jpg", imgLight: "assets/spec-perf-hero-1.jpg", label: "Superação & Potência", short: "Superação", metricText: "Prontidão 88/100 · HRV 68", alt: "Atleta acelerando em rampa de concreto ao amanhecer com pulseira biométrica discreta" },
-        { imgDark: "assets/spec-perf-hero-2.jpg", imgLight: "assets/spec-perf-hero-2.jpg", label: "Mente & Foco", short: "Mente", metricText: "Estresse Baixo · Foco Alto", alt: "Nadador em respiração e foco mental na borda de piscina ao entardecer" },
-        { imgDark: "assets/spec-perf-hero-3.jpg", imgLight: "assets/spec-perf-hero-3.jpg", label: "Ciência & Dados", short: "Ciência", metricText: "ACWR 1,08 · VO₂ 54", alt: "Atleta e treinador analisando curvas de prontidão em laboratório de performance" }
+        { imgDark: "assets/spec-perf-vo2-hero.jpg", imgLight: "assets/spec-perf-vo2-hero.jpg", label: "Ergoespirometria · VO₂ & CO₂", short: "VO₂ Max", metricText: "VO₂ 62 · Limiar CO₂", alt: "Atleta correndo em esteira de laboratório com máscara de ergoespirometria acompanhado de perto por médico do esporte" },
+        { imgDark: "assets/spec-perf-hero-2.jpg", imgLight: "assets/spec-perf-hero-2.jpg", label: "Mente & Foco", short: "Mente", metricText: "Estresse Baixo · Foco Alto", alt: "Nadadora em respiração e foco mental na borda de piscina ao entardecer" },
+        { imgDark: "assets/spec-perf-hero-3.jpg", imgLight: "assets/spec-perf-hero-3.jpg", label: "Ciência & Dados", short: "Ciência", metricText: "ACWR 1,08 · HRV 68 ms", alt: "Atleta e treinador analisando curvas de prontidão em laboratório de performance" },
+        { imgDark: "assets/spec-perf-m3.jpg", imgLight: "assets/spec-perf-m3.jpg", label: "Superação & Limite", short: "Superação", metricText: "Prontidão 88/100", alt: "Ciclista escalando estrada de montanha ao amanhecer superando limites" }
       ],
       marqueeItems: [
-        '<strong>Corpo + Mente Integrados</strong> · Da biologia ao controle sob pressão',
-        '<strong>Psicólogo &amp; Psiquiatra</strong> · Foco, sono, estresse e blindagem emocional',
-        '<strong>Pulseira H59 ativa</strong> · HRV, sono profundo, VO₂ e prontidão diária',
+        '<strong>Ergoespirometria VO₂ &amp; CO₂</strong> · Limiares ventilatórios na esteira',
+        '<strong>Densitometria Óssea DEXA</strong> · Massa magra, ossos e gordura visceral',
+        '<strong>Corpo + Mente Integrados</strong> · Psicólogo &amp; Psiquiatra da performance',
+        '<strong>Pulseira H59 ativa</strong> · HRV, sono profundo e prontidão diária',
         '<strong>Treino &amp; ACWR</strong> · Carga aguda/crônica para crescer sem lesão',
-        '<strong>Nutrição de Combustível</strong> · Foto do prato IA ajustada ao ciclo',
-        '<strong>Médico, Fisio &amp; Personal</strong> · Todos na mesma sala de performance'
+        '<strong>Nutrição de Combustível</strong> · Foto do prato IA ajustada ao ciclo'
       ],
       mosaicTitle: "Vá além de onde você acha que é o seu limite.",
       mosaicSub: "Alta performance de verdade une força física, recuperação biológica e equilíbrio mental sob orientação multidisciplinar.",
       mosaicTiles: [
         { img: "assets/spec-perf-m1.jpg", title: "Força e potência real.", sub: "Periodização precisa, cargas e recordes (PRs) semana a semana." },
         { img: "assets/spec-perf-m2.jpg", title: "Mente blindada sob pressão.", sub: "Psicólogo e psiquiatra integrados para foco, confiança e equilíbrio." },
-        { img: "assets/spec-perf-m3.jpg", title: "Supere seus marcos.", sub: "Resistência cardiovascular e zonas de FC guiadas por dados reais." },
+        { img: "assets/spec-perf-dexa.jpg", title: "Densitometria óssea DEXA.", sub: "Massa muscular segmentar, gordura visceral e saúde óssea com precisão clínica." },
         { img: "assets/spec-perf-m4.jpg", title: "Recuperação de elite 24h.", sub: "HRV, sono profundo e descanso certo para voltar mais forte amanhã." }
       ],
       secondaryImgDark: "assets/spec-perf-sig.jpg",
