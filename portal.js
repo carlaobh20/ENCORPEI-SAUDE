@@ -30,11 +30,11 @@
         { imgDark: "assets/spec-cardio-hero-3.jpg", imgLight: "assets/spec-cardio-hero-3.jpg", label: "Longevidade ativa 60+", short: "Prevenção", metricText: "MRPA 122x78 mmHg", alt: "Casal ativo correndo leve em parque iluminado pela manhã" }
       ],
       marqueeItems: [
-        '<strong>Cardiologia Preventiva</strong> · ECG Derivação I e arritmias',
-        '<strong>Pulseira H59 opcional</strong> · FC repouso, HRV e sono 24h',
-        '<strong>MRPA Validada</strong> · Separada da estimativa óptica',
-        '<strong>Alvos Lipídicos</strong> · LDL, ApoB e PCR-us no painel',
-        '<strong>Teto de FC no treino</strong> · Enviado direto ao personal',
+        '<strong>Curva MRPA 7 dias</strong> · Manhã vs noite com faixa-alvo',
+        '<strong>Risco CV PREVENT</strong> · Cálculo 10 anos no consultório',
+        '<strong>Frota Piloto H59</strong> · Serial, bateria e alerta 24h',
+        '<strong>ECG Derivação I</strong> · Fila de laudo e teto de FC',
+        '<strong>Copiloto Halo 30d</strong> · SOAP e pedido Holter/MAPA/Eco PDF',
         '<strong>Privacidade LGPD</strong> · Seu cardiologista vê só você'
       ],
       mosaicTitle: "Do atleta à longevidade cardíaca 60+.",
@@ -59,8 +59,8 @@
         { id: "bemestar", short: "Médico", icon: "heart", title: "Canal Direto & 192", desc: "Orientação médica, cuidador e triagem." }
       ],
       doctorTitle: "Sua carteira cardíaca em tempo real.",
-      doctorSub: "Receba alertas prioritários, valide briefings com CFM 2.454/26 e personalize tudo com o nome da sua clínica (White-Label).",
-      doctorStats: ["ECG Derivação I", "MRPA 88% no alvo", "Pulseira H59 ativa"]
+      doctorSub: "Copiloto Halo 30d, curva MRPA 7d manhã vs noite, risco PREVENT, fila de laudo ECG, SOAP, pedido Holter/MAPA/Eco em PDF e Frota H59 com White-Label.",
+      doctorStats: ["MRPA 7d + PREVENT", "Halo 30d + PDF", "Frota H59 ativa"]
     },
     endocrinologista: {
       heroHeadlineHtml: 'Metabolismo, GLP-1 e jejum guiado na palma da <span class="spec-accent-word">mão.</span>',
@@ -71,12 +71,12 @@
         { imgDark: "assets/spec-endo-hero-3.jpg", imgLight: "assets/spec-endo-hero-3.jpg", label: "Energia & Equilíbrio", short: "Rotina", metricText: "-6,8 kg · +1,7 kg músculo", alt: "Mulher saudável em alongamento matinal sob sol suave" }
       ],
       marqueeItems: [
-        '<strong>Protocolo GLP-1</strong> · Dose, semana e proteção muscular',
-        '<strong>Jejum ao vivo (0h → 48h)</strong> · Insulina, gordura e autofagia',
-        '<strong>HOMA-IR & HbA1c</strong> · Biomarcadores lidos por IA',
-        '<strong>Evolução DEXA</strong> · Massa magra e gordura visceral',
-        '<strong>100% no celular</strong> · Sem exigir compra de pulseira',
-        '<strong>Privacidade LGPD</strong> · Só o endocrinologista acompanha'
+        '<strong>Escudo Muscular GLP-1</strong> · Alerta anti-sarcopenia (Noom Med)',
+        '<strong>Titulação GLP-1 x Efeitos GI</strong> · Curva de 12 semanas ao vivo',
+        '<strong>CGM Tempo no Alvo (TIR)</strong> · Faixa 70 a 180 mg/dL e GMI',
+        '<strong>FIB-4 & US Tireoide</strong> · Triagem hepática e TI-RADS',
+        '<strong>Jejum ao vivo (0h → 48h)</strong> · Insulina, lipólise e autofagia',
+        '<strong>100% no celular</strong> · Sem exigir compra de pulseira'
       ],
       mosaicTitle: "Emagrecimento real com saúde e massa magra.",
       mosaicSub: "Una acompanhamento médico, jejum educativo, proteína diária e composição corporal no mesmo fluxo.",
@@ -104,8 +104,8 @@
         { id: "exames", short: "Exames", icon: "lab", title: "Exames Metabólicos", desc: "Upload de PDF e leitura IA em linguagem clara." }
       ],
       doctorTitle: "Protocolos GLP-1 e jejum sob controle.",
-      doctorSub: "Ajuste doses, aprove supervisão de jejum prolongado e personalize o aplicativo com a marca da sua clínica.",
-      doctorStats: ["HOMA-IR 1,2", "Jejum 16h–48h", "100% no celular"]
+      doctorSub: "Curva de titulação GLP-1 x efeitos GI, Escudo Muscular anti-sarcopenia, CGM TIR 70 a 180, calculadora FIB-4, nódulos TI-RADS e SOAP em PDF.",
+      doctorStats: ["GLP-1 + Muscle Defense", "CGM TIR + FIB-4", "100% no celular"]
     },
     nutricionista: {
       heroHeadlineHtml: 'Cardápio real, foto do prato por IA e adesão <span class="spec-accent-word">diária.</span>',
@@ -116,12 +116,12 @@
         { imgDark: "assets/spec-nutri-hero-3.jpg", imgLight: "assets/spec-nutri-hero-3.jpg", label: "Foto do Prato IA", short: "Scan IA", metricText: "Scan em 2 segundos", alt: "Mulher fotografando bowl colorido saudável em cozinha clara" }
       ],
       marqueeItems: [
-        '<strong>Foto do Prato com IA</strong> · Café, Almoço, Lanche e Jantar',
-        '<strong>Gráfico 7 dias de calorias</strong> · Meta tracejada ao vivo',
-        '<strong>Editor de macros ao vivo</strong> · Atualiza no app na hora',
-        '<strong>Hidratação inteligente</strong> · Calibrada ao peso corporal',
-        '<strong>100% no celular</strong> · Zero fricção, sem pulseira',
-        '<strong>White-Label da Nutri</strong> · Seu nome e logo no topo'
+        '<strong>Cardápio com Substituições</strong> · Trocas equivalentes ao vivo',
+        '<strong>Lista de Compras Automática</strong> · Pronta para enviar no WhatsApp',
+        '<strong>TDEE Dinâmico sem culpa</strong> · Ajuste inteligente (MacroFactor)',
+        '<strong>Nota NOVA (0 a 100)</strong> · Qualidade real dos alimentos',
+        '<strong>Foto do Prato IA</strong> · Café, almoço, lanche e jantar',
+        '<strong>Prescrição CRN & Anamnese</strong> · 100% celular, sem pulseira'
       ],
       mosaicTitle: "Comida de verdade que o paciente realmente registra.",
       mosaicSub: "Substitua cadernos e PDFs esquecidos por um diário visual elegante com leitura automática de macros.",
@@ -149,8 +149,8 @@
         { id: "bemestar", short: "Nutri", icon: "heart", title: "Falar com a Nutri", desc: "Ajustes, observações e privacidade LGPD." }
       ],
       doctorTitle: "Ajuste macros ao vivo direto no celular do paciente.",
-      doctorSub: "Edite calorias, proteína, carbo, gordura, fibras e água em segundos — tudo com a marca do seu consultório.",
-      doctorStats: ["Foto do Prato IA", "Gráfico 7 dias", "100% no celular"]
+      doctorSub: "Cardápio estruturado com substituições, lista de compras automática, TDEE dinâmico, anamnese editável e prescrição de suplementos CRN com sua marca.",
+      doctorStats: ["Trocas + Compras", "TDEE + Nota NOVA", "100% no celular"]
     },
     fisioterapeuta: {
       heroHeadlineHtml: 'Reabilitação clínica com vídeos guiados e <span class="spec-accent-word">presença.</span>',
@@ -161,14 +161,14 @@
         { imgDark: "assets/spec-fisio-hero-3.jpg", imgLight: "assets/spec-fisio-hero-3.jpg", label: "Coluna & Controle", short: "Reformer", metricText: "Dor EVA 2 / 10", alt: "Mulher ativa praticando controle motor em Pilates Reformer" }
       ],
       marqueeItems: [
-        '<strong>Plano de tratamento completo</strong> · Diagnóstico, fase e sessões',
-        '<strong>Vídeos demonstrativos</strong> · YouTube/MP4 + animação guiada',
-        '<strong>Cadência respiratória</strong> · Inspira 2s · Segura 2s · Retorna 3s',
-        '<strong>Escala de dor EVA</strong> · Alerta imediato se houver desconforto',
-        '<strong>Amplitude articular (ADM)</strong> · Ombro, quadril, joelho e tornozelo',
+        '<strong>12 Vídeos Clínicos Nativos</strong> · Prescreva por articulação em 1 clique',
+        '<strong>Check-in Pós-Exercício</strong> · Dor EVA registrada logo após a sessão',
+        '<strong>Curva Histórica EVA (8 sem)</strong> · Queda real da dor comprovada',
+        '<strong>DASH, KOOS & Oswestry</strong> · Escores clínicos validados',
+        '<strong>Controle de Pacote & Faltas</strong> · Relatório CREFITO em PDF',
         '<strong>App ultra limpo (4 abas)</strong> · 100% celular, sem pulseira'
       ],
-      mosaicTitle: "O paciente continua o tratamento em casa — do jeito certo.",
+      mosaicTitle: "O paciente continua o tratamento em casa, do jeito certo.",
       mosaicSub: "Chega de exercícios passados no papel ou no WhatsApp. Entregue um portal clínico visual com a marca da sua clínica.",
       mosaicTiles: [
         { img: "assets/spec-fisio-m1.jpg", title: "Terapia manual e protocolo.", sub: "Você e o paciente acompanham fase, sessões e técnicas." },
@@ -187,8 +187,8 @@
         { id: "bemestar", short: "Fisio", icon: "heart", title: "Meu Fisioterapeuta", desc: "Próxima sessão, notas e privacidade LGPD." }
       ],
       doctorTitle: "Prescreva exercícios com vídeo e acompanhe à distância.",
-      doctorSub: "Receba confirmação de execução diária, acompanhe alertas de dor e libere restrições com a marca da sua clínica.",
-      doctorStats: ["6/12 sessões", "Vídeos guiados", "100% no celular"]
+      doctorSub: "Biblioteca nativa de 12 vídeos clínicos, check-in obrigatório pós-exercício, curva EVA 8 sem, DASH/KOOS/Oswestry e relatório CREFITO PDF.",
+      doctorStats: ["12 Vídeos Nativos", "DASH/KOOS/Oswestry", "CREFITO PDF"]
     },
     personal: {
       heroHeadlineHtml: 'Treinos de alto nível, cargas reais e <span class="spec-accent-word">resultado.</span>',
@@ -199,12 +199,12 @@
         { imgDark: "assets/spec-pers-hero-3.jpg", imgLight: "assets/spec-pers-hero-3.jpg", label: "Velocidade & Performance", short: "Pista", metricText: "Progressão +14%", alt: "Velocista arrancando em pista arquitetônica ao entardecer" }
       ],
       marqueeItems: [
-        '<strong>70 aparelhos de academia</strong> · Ficha semanal em segundos',
-        '<strong>Cargas, séries e RPE</strong> · Com cronômetro de descanso',
-        '<strong>Volume muscular semanal</strong> · Estímulo por grupo',
-        '<strong>Mapa muscular segmentar</strong> · Massa magra e simetria',
-        '<strong>100% no celular</strong> · Sem exigir pulseira',
-        '<strong>White-Label do Personal</strong> · Sua consultoria mais cara'
+        '<strong>1RM nos 70 aparelhos</strong> · Curva Epley para cada máquina',
+        '<strong>Mesociclos com Deload</strong> · Renovação guiada em 1 clique',
+        '<strong>Painel Matinal de Elenco</strong> · Verde, amarelo e vermelho',
+        '<strong>Check-in Semanal RPE</strong> · Fadiga, adesão e progressão',
+        '<strong>Consultoria Online</strong> · Controle de mensalidade e vencimento',
+        '<strong>White-Label do Personal</strong> · 100% celular, sem pulseira'
       ],
       mosaicTitle: "Sua consultoria com visual de app internacional.",
       mosaicSub: "Entregue fichas, gráficos de progressão e acompanhamento profissional com a sua própria marca.",
@@ -228,8 +228,8 @@
         { id: "bemestar", short: "Coach", icon: "heart", title: "Meu Personal", desc: "Alertas de segurança da cardio/fisio e LGPD." }
       ],
       doctorTitle: "Monte fichas em segundos e acompanhe cada evolução.",
-      doctorSub: "Biblioteca completa de 70 aparelhos, publicação instantânea no app do aluno e White-Label com a sua marca.",
-      doctorStats: ["70 aparelhos", "ACWR 1,08", "100% no celular"]
+      doctorSub: "Monte fichas com 70 aparelhos, acompanhe 1RM dinâmico, mesociclos com Deload, check-in semanal RPE e mensalidades da consultoria com sua marca.",
+      doctorStats: ["1RM · 70 Aparelhos", "Mesociclo + Deload", "100% no celular"]
     },
     nutrologo: {
       heroHeadlineHtml: 'Longevidade preventiva, exames ótimos e DEXA com a <span class="spec-accent-word">sua marca.</span>',
@@ -240,12 +240,12 @@
         { imgDark: "assets/spec-long-hero-3.jpg", imgLight: "assets/spec-long-hero-3.jpg", label: "Ativos & Suplementação", short: "Protocolo", metricText: "ApoB 64 · Vit D 58", alt: "Frascos minimalistas de suplementação sobre pedra travertino ao amanhecer" }
       ],
       marqueeItems: [
-        '<strong>Alvos Preventivos Ótimos</strong> · ApoB, Vitamina D, Testo e PCR-us',
-        '<strong>DEXA & Massa Magra</strong> · Longevidade muscular e visceral',
-        '<strong>Suplementação Sob Medida</strong> · Adesão e horários no app',
-        '<strong>Pulseira H59 opcional</strong> · HRV, sono profundo e recuperação',
-        '<strong>Exames com Leitura IA</strong> · Tendência histórica em segundos',
-        '<strong>White-Label Premium</strong> · O nome da sua clínica no topo'
+        '<strong>Radar 5 Pilares</strong> · Metabólico, Cardio, Músculo, Sono e Inflam.',
+        '<strong>PhenoAge Transparente</strong> · 9 biomarcadores explicados em anos',
+        '<strong>Simulador "E Se?"</strong> · Projete impacto de LDL, VO₂ e sono',
+        '<strong>Manipulados por Horário</strong> · PDF dinâmico da fórmula magistral',
+        '<strong>Scanner de Interações</strong> · Alerta automático suplemento x remédio',
+        '<strong>Pulseira H59 opcional</strong> · White-Label de alto ticket'
       ],
       mosaicTitle: "Programas trimestrais de alto valor fora do consultório.",
       mosaicSub: "Entregue biomarcadores em faixas ótimas, DEXA, suplementação e recuperação com visual digno da sua clínica.",
@@ -269,8 +269,8 @@
         { id: "pulseira", short: "Recuperação", icon: "watch", title: "Pulseira H59 Opcional", desc: "HRV, sono profundo e prontidão diária." }
       ],
       doctorTitle: "Seus programas de longevidade em um só painel.",
-      doctorSub: "Defina metas preventivas ótimas, acompanhe adesão de suplementos e vista o aplicativo com a marca da sua clínica.",
-      doctorStats: ["12 biomarcadores", "DEXA + HRV", "White-Label"]
+      doctorSub: "Radar de 5 pilares, calculadora PhenoAge, simulador E Se?, protocolo de manipulados por horário com PDF dinâmico e scanner de interações.",
+      doctorStats: ["PhenoAge 9 Marc.", "Fórmula PDF", "Radar 5 Pilares"]
     },
     geriatra: {
       heroHeadlineHtml: 'Cuidado 60+ contínuo e tranquilidade para toda a <span class="spec-accent-word">família.</span>',
@@ -281,12 +281,12 @@
         { imgDark: "assets/spec-geria-hero-3.jpg", imgLight: "assets/spec-geria-hero-3.jpg", label: "Modo Cuidador", short: "Família", metricText: "Família conectada", alt: "Idoso sorrindo com a filha em sala iluminada e acolhedora" }
       ],
       marqueeItems: [
-        '<strong>Pulseira H59 opcional</strong> · FC, SpO₂, sono e rotina 24h',
-        '<strong>Modo Cuidador Familiar</strong> · Acesso somente leitura e revogável',
-        '<strong>Lembrete de Remédios</strong> · Horários, estoque e adesão simples',
-        '<strong>MRPA Validada</strong> · Pressão com manguito registrada fácil',
-        '<strong>Mobilidade & Equilíbrio</strong> · Exercícios leves contra quedas',
-        '<strong>Triagem 192 em 1 toque</strong> · Segurança real em sinais de alarme'
+        '<strong>Avaliação Geriátrica (AGA)</strong> · Morse, TUG, MoCA, CFS e SARC-F',
+        '<strong>Critérios de Beers</strong> · Alerta automático de polifarmácia 60+',
+        '<strong>Alerta 24h sem sync H59</strong> · Aviso rápido à família e clínica',
+        '<strong>Calendário Vacinal 60+</strong> · Influenza, Pneumo e Herpes-Zóster',
+        '<strong>Resumo WhatsApp Família</strong> · Mensagem acolhedora em 1 clique',
+        '<strong>Cartão ICE Tela Cheia</strong> · Ficha médica para socorristas 192'
       ],
       mosaicTitle: "Autonomia para quem tem 60+. Paz para quem cuida.",
       mosaicSub: "Interface clara, botões grandes e acompanhamento médico contínuo para um envelhecimento ativo e seguro.",
@@ -310,8 +310,8 @@
         { id: "bemestar", short: "Cuidador", icon: "heart", title: "Família & 192", desc: "Acesso somente leitura e sinais de alarme." }
       ],
       doctorTitle: "Sua carteira 60+ acompanhada entre consultas.",
-      doctorSub: "Priorize quem ficou sem medidas ou teve queda na adesão medicamentosa e ofereça o app com a marca da sua clínica.",
-      doctorStats: ["Adesão 92%", "Modo Cuidador", "Pulseira H59"]
+      doctorSub: "Avaliação Geriátrica Ampla (AGA), alerta de Critérios de Beers, calendário vacinal 60+, alerta 24h H59 e resumo semanal pronto no WhatsApp da família.",
+      doctorStats: ["AGA + Beers", "Vacinas + 24h H59", "WhatsApp Família"]
     },
     ortopedista: {
       heroHeadlineHtml: 'Pós-operatório, controle de dor e retorno ao <span class="spec-accent-word">movimento.</span>',
@@ -322,11 +322,11 @@
         { imgDark: "assets/spec-orto-hero-3.jpg", imgLight: "assets/spec-orto-hero-3.jpg", label: "Reabilitação Guiada", short: "Mobilidade", metricText: "Pós-Op Fase 2", alt: "Ortopedista avaliando amplitude de movimento do ombro em consultório iluminado" }
       ],
       marqueeItems: [
-        '<strong>Jornada Pós-Operatória</strong> · Pré-Op, Pós-Op e Retorno ao esporte',
-        '<strong>Escala de Dor EVA</strong> · Alerta automático se a dor piorar',
-        '<strong>Amplitude Articular (ADM)</strong> · Joelho, ombro, quadril e coluna',
-        '<strong>Sincronia c/ Fisioterapia</strong> · Exercícios e adesão em casa',
-        '<strong>Laudos & Imagens IA</strong> · Organização limpa no celular',
+        '<strong>Protocolos Pós-Op D7 a D90</strong> · LCA, Manguito, Quadril e Coluna',
+        '<strong>Foto da Ferida Operatória</strong> · Triagem rápida de rubor, calor e febre',
+        '<strong>Galeria PACS / DICOM</strong> · Ressonância e raio-X sempre organizados',
+        '<strong>Canal Bilateral Orto ↔ Fisio</strong> · Liberação de fase sincronizada',
+        '<strong>Pontos & Órtese/Muleta</strong> · Controle simples em cada retorno',
         '<strong>100% no celular</strong> · Sem exigir compra de pulseira'
       ],
       mosaicTitle: "Acompanhe cada articulação até a alta segura.",
@@ -350,8 +350,8 @@
         { id: "exames", short: "Laudos", icon: "lab", title: "Exames & Laudos", desc: "Upload de PDFs e marcadores de inflamação." }
       ],
       doctorTitle: "Controle pós-op e liberação clínica com dados reais.",
-      doctorSub: "Acompanhe dor EVA, ganho de ADM e adesão à fisioterapia fora da clínica, com a marca do seu instituto.",
-      doctorStats: ["ADM 89%", "Dor EVA 0-10", "100% no celular"]
+      doctorSub: "Protocolos D7 a D90 prontos por cirurgia, triagem fotográfica de ferida operatória, galeria PACS/DICOM e canal direto Ortopedia ↔ Fisioterapia.",
+      doctorStats: ["Pós-Op D7 a D90", "Ferida + PACS", "Orto ↔ Fisio"]
     },
     performance: {
       heroHeadlineHtml: 'Vá além do seu limite. Busque a melhor <span class="spec-accent-word">performance</span> da sua vida.',
@@ -363,12 +363,12 @@
         { imgDark: "assets/spec-perf-m3.jpg", imgLight: "assets/spec-perf-m3.jpg", label: "Superação & Limite", short: "Superação", metricText: "Prontidão 88/100", alt: "Ciclista escalando estrada de montanha ao amanhecer superando limites" }
       ],
       marqueeItems: [
-        '<strong>Ergoespirometria VO₂ &amp; CO₂</strong> · Limiares ventilatórios na esteira',
-        '<strong>Densitometria Óssea DEXA</strong> · Massa magra, ossos e gordura visceral',
-        '<strong>Corpo + Mente Integrados</strong> · Psicólogo &amp; Psiquiatra da performance',
-        '<strong>Pulseira H59 ativa</strong> · HRV, sono profundo e prontidão diária',
-        '<strong>Treino &amp; ACWR</strong> · Carga aguda/crônica para crescer sem lesão',
-        '<strong>Nutrição de Combustível</strong> · Foto do prato IA ajustada ao ciclo'
+        '<strong>Ergoespirometria VO₂ & CO₂</strong> · Curva VT1/VT2 e 5 zonas automáticas',
+        '<strong>Radar Corpo + Mente</strong> · Motor, Força, HRV, Foco e Recuperação',
+        '<strong>Provas-Alvo com Taper</strong> · Contagem regressiva de temporada',
+        '<strong>DEXA Comparativo</strong> · Pré-temporada, pico e assimetria',
+        '<strong>Cofres Sigilosos CFP / CFM</strong> · Psicólogo (CSAI-2) e Psiquiatra (PSQI)',
+        '<strong>Painel Matinal de Elenco</strong> · Risco ACWR e prontidão H59'
       ],
       mosaicTitle: "Vá além de onde você acha que é o seu limite.",
       mosaicSub: "Alta performance de verdade une força física, recuperação biológica e equilíbrio mental sob orientação multidisciplinar.",
@@ -392,8 +392,8 @@
         { id: "bemestar", short: "Mente/Equipe", icon: "heart", title: "Mente & Staff", desc: "Psico/Psiq, equipe conectada e privacidade LGPD." }
       ],
       doctorTitle: "Uma sala de guerra para cada atleta ou executivo.",
-      doctorSub: "Conecte Médico do Esporte, Cardio, Nutrição, Fisioterapia, Personal, Psicólogo e Psiquiatra com White-Label para o seu centro.",
-      doctorStats: ["6 especialidades", "HRV + ACWR", "Pulseira H59"]
+      doctorSub: "Sala de Guerra com ergoespirometria VT1/VT2 editável, DEXA de temporada, provas-alvo com taper, gestão de elenco e cofres sigilosos CFP/CFM.",
+      doctorStats: ["VO₂ + VT1/VT2", "Cofres CFP / CFM", "Elenco & Taper"]
     }
   };
 
@@ -442,11 +442,11 @@
   var HERO_SLIDE_INTERVAL_MS = 5200;
 
   var REAL_APP_SCREENS = [
-    { id: "hoje", short: "Hoje", icon: "home", title: "Hoje · Visão CEO 360°", desc: "Prontidão, ECG ao vivo, suporte médico em 1 toque e ações do dia." },
-    { id: "treinos", short: "Treinar", icon: "dumbbell", title: "Treinos na academia", desc: "Semana completa, aparelhos, séries, cargas e PRs." },
-    { id: "nutricao", short: "Comer", icon: "meal", title: "Nutrição e Prato IA", desc: "Foto do prato, base TACO/TBCA e somatória do dia." },
-    { id: "exames", short: "Exames", icon: "lab", title: "Exames no alvo médico", desc: "Biomarcadores, HOMA-IR e metas do especialista." },
-    { id: "bemestar", short: "Médico", icon: "heart", title: "Suporte Médico e LGPD", desc: "Equipe conectada, triagem 192, cuidador e privacidade." }
+    { id: "visao360", short: "CEO 360º", icon: "home", title: "CEO 360º · 8 Sistemas", desc: "Silhueta viva, 8 scores corporais, hábitos x HRV e saúde feminina." },
+    { id: "nutricao", short: "Nutrição", icon: "meal", title: "Prato IA, Trocas & TDEE", desc: "Foto do prato, lista de compras, TDEE dinâmico e nota NOVA." },
+    { id: "exames", short: "Exames", icon: "lab", title: "Exames & Chat IA Privado", desc: "Upload PDF, notas do médico e chat IA sobre seus biomarcadores." },
+    { id: "treinos", short: "Treinos", icon: "dumbbell", title: "70 Aparelhos & 1RM", desc: "Fichas, mesociclo com deload, 1RM Epley e ACWR." },
+    { id: "bemestar", short: "Mente/ICE", icon: "heart", title: "Respiração, ICE 192 & LGPD", desc: "Pacer 4-7-8 ao vivo, PHQ-2/GAD-2, cartão ICE e equipe." }
   ];
 
   var REAL_APP_EXTRA_LABELS = {
@@ -1000,6 +1000,9 @@
 
   function renderSpecialtyLanding(state, Data, Charts, ICONS, renderRealPatientScreen, specKey) {
     var s = state;
+    if (window.EncorpeiClinical && window.EncorpeiClinical.ensureClinicalState) window.EncorpeiClinical.ensureClinicalState(s);
+    if (window.EncorpeiLifestyle && window.EncorpeiLifestyle.ensureLifestyleState) window.EncorpeiLifestyle.ensureLifestyleState(s);
+    var clin = (s.patient && s.patient.clinical) || {};
     var isLight = s.ui.theme === "light";
     var pack = Data.SPECIALTY_PATIENT_PACKS[specKey] || Data.SPECIALTY_PATIENT_PACKS.cardiologista;
     var content = SPECIALTY_LANDING_CONTENT[specKey] || SPECIALTY_LANDING_CONTENT.cardiologista;
@@ -1195,6 +1198,19 @@
               '<div class="sim-ecg-wrap"><canvas id="sim-ecg-canvas" class="sim-ecg-canvas" aria-label="Traçado ECG ao vivo"></canvas></div>' +
             '</div>' +
           '</div>' +
+          '<div class="spec-sig-card-band" style="padding-top:26px;padding-bottom:34px;">' +
+            '<div class="spec-sig-inner">' +
+              '<div class="spec-v29-split">' +
+                '<div class="spec-chart-showcase"><div class="spec-chart-head"><strong>Curva MRPA 7 dias (Manhã vs Noite)</strong><span class="delta-up">Faixa alvo &lt; 130/80</span></div>' + Charts.renderMrpaDualChart(clin.mrpa7d) + '</div>' +
+                '<div class="spec-chart-showcase" style="display:flex;flex-direction:column;justify-content:center;gap:10px;">' +
+                  '<div class="spec-chart-head" style="margin-bottom:2px;"><strong>Núcleo Cardiológico v28</strong><span class="status-cell status-ok">Pronto p/ piloto</span></div>' +
+                  '<div class="surface-tint"><strong>Risco CV PREVENT (10 anos):</strong> Estimativa dinâmica direto no prontuário com alertas de tabagismo e diabetes.</div>' +
+                  '<div class="surface-tint"><strong>Frota Piloto H59 (6 unidades):</strong> Controle de serial, bateria e alerta proativo para pacientes sem sincronização.</div>' +
+                  '<div class="surface-tint"><strong>Fila de Laudo ECG &amp; Pedidos PDF:</strong> Holter, MAPA e Eco em 1 clique com conector pronto para ICP-Brasil.</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
         '</section>';
     } else if (specKey === "endocrinologista") {
       var fastPhases = (Data.FASTING_PHASES || []).slice(1, 5);
@@ -1203,14 +1219,22 @@
           '<div class="spec-sig-inner">' +
             '<div class="spec-sig-head reveal-on-scroll">' +
               '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">DIFERENCIAL ENDOCRINOLOGIA · 100% CELULAR</span>' +
-              '<h2 class="landing-h2">Fases do jejum (0h → 48h) explicadas ao vivo.</h2>' +
-              '<p class="strip-header-sub">O paciente acompanha insulina, queima de gordura, autofagia e cetose em tempo real, integrado ao protocolo GLP-1.</p>' +
+              '<h2 class="landing-h2">Fases do jejum (0h → 48h) + GLP-1 Muscle Defense.</h2>' +
+              '<p class="strip-header-sub">Acompanhe insulina, autofagia, titulação GLP-1 x efeitos GI, CGM Tempo no Alvo, FIB-4 e nódulos TI-RADS no mesmo fluxo.</p>' +
             '</div>' +
             '<div class="spec-endo-grid">' +
               fastPhases.map(function (ph, phIdx) {
                 var phPair = (content.fastingPhaseImages && content.fastingPhaseImages[phIdx]) || { dark: ph.imgDark, light: ph.imgLight };
                 return '<article class="spec-endo-card reveal-on-scroll"><div class="spec-endo-photo"><img src="' + (isLight ? phPair.light : phPair.dark) + '" alt="' + esc(ph.title) + '"><span class="spec-endo-badge">' + esc(ph.badge) + '</span></div><div class="spec-endo-body"><h3>' + esc(ph.title) + '</h3><p>' + esc(ph.summary || ph.bodyHappening) + '</p>' + Charts.renderFastingMetabolicPulse(ph, ph.minH, isLight) + '</div></article>';
               }).join("") +
+            '</div>' +
+            '<div class="spec-v29-split" style="margin-top:18px;">' +
+              '<div class="spec-chart-showcase"><div class="spec-chart-head"><strong>Titulação GLP-1 x Efeitos GI (12 sem)</strong><span class="status-cell status-ok">Escudo Muscular</span></div>' + Charts.renderGlp1TitrationChart(clin.glp1Weeks) + '</div>' +
+              '<div class="spec-chart-showcase" style="display:flex;flex-direction:column;justify-content:center;gap:12px;">' +
+                '<div class="spec-chart-head" style="margin-bottom:0;"><strong>CGM Tempo no Alvo (TIR 70 a 180)</strong><span class="delta-up">FIB-4 + TI-RADS</span></div>' +
+                Charts.renderCgmTirBar(clin.cgmTir) +
+                '<div class="surface-tint"><strong>Escudo Muscular (Noom Med):</strong> Alerta automático quando a proteína cai abaixo do piso protetor, ajustando a meta em 1 clique.</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</section>';
@@ -1221,8 +1245,8 @@
         '<section class="culinary-editorial-band" id="destaque">' +
           '<div class="culinary-editorial-inner">' +
             '<div class="culinary-head reveal-on-scroll">' +
-              '<h2 class="landing-h2">Foto do prato por IA + Gráfico de 7 dias.</h2>' +
-              '<p class="strip-header-sub">Sem planilhas. Seu paciente fotografa as 4 refeições e você acompanha a consistência semanal ao vivo.</p>' +
+              '<h2 class="landing-h2">Foto do prato por IA, substituições e TDEE dinâmico.</h2>' +
+              '<p class="strip-header-sub">Sem planilhas. Cardápio estruturado com trocas, lista de compras semanal para WhatsApp, TDEE sem culpa e nota NOVA.</p>' +
             '</div>' +
             '<div class="culinary-grid-4" style="margin-bottom:20px;">' +
               dishes.map(function (d) {
@@ -1233,6 +1257,11 @@
               '<div class="spec-chart-head"><strong>Consumo diário de calorias (últimos 7 dias)</strong><span class="section-meta">Meta prescrita: ' + s.patient.nutrition.targets.kcal.toLocaleString("pt-BR") + ' kcal/dia</span></div>' +
               Charts.renderDailyCaloriesChart(s.patient.nutrition.dailyCalorieHistory, nutriTotals, s.patient.nutrition.targets.kcal) +
             '</div>' +
+            '<div class="global-bento-grid" style="margin-top:16px;">' +
+              '<div class="global-bento-card"><strong>Substituições Equivalentes</strong><span>Edite trocas em cada refeição e publique direto no celular do paciente.</span></div>' +
+              '<div class="global-bento-card"><strong>Lista de Compras Automática</strong><span>Gerada dinamicamente do cardápio e pronta para copiar no WhatsApp.</span></div>' +
+              '<div class="global-bento-card"><strong>TDEE Dinâmico + Nota NOVA</strong><span>Padrão MacroFactor sem culpa + prescrição de suplementos CRN e anamnese.</span></div>' +
+            '</div>' +
           '</div>' +
         '</section>';
     } else if (specKey === "fisioterapeuta") {
@@ -1242,13 +1271,14 @@
           '<div class="spec-sig-inner">' +
             '<div class="spec-sig-head reveal-on-scroll">' +
               '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">DIFERENCIAL FISIOTERAPIA · 100% CELULAR</span>' +
-              '<h2 class="landing-h2">Tratamento clínico + vídeos guiados em casa.</h2>' +
-              '<p class="strip-header-sub">Diagnóstico, sessões (' + tp.sessionsDone + '/' + tp.sessionsTotal + '), demonstração biomecânica com cadência respiratória, dor EVA e evolução ADM.</p>' +
+              '<h2 class="landing-h2">12 vídeos nativos, check-in EVA e relatório CREFITO.</h2>' +
+              '<p class="strip-header-sub">Diagnóstico, sessões (' + tp.sessionsDone + '/' + tp.sessionsTotal + '), prescrição em 1 clique, check-in pós-exercício (Hinge/Sword) e escores DASH/KOOS/Oswestry.</p>' +
             '</div>' +
             '<div class="spec-fisio-split reveal-on-scroll">' +
-              '<div class="spec-chart-showcase"><div class="spec-chart-head"><strong>Player guiado · Demonstração biomecânica</strong><span class="section-meta">YouTube / MP4</span></div>' + Charts.renderPhysioExerciseDemoSvg("shoulder_rot", isLight) + '</div>' +
-              '<div class="spec-chart-showcase" style="display:flex;flex-direction:column;gap:12px;justify-content:center;"><div class="spec-chart-head" style="margin-bottom:4px;"><strong>Evolução de Amplitude Articular (ADM)</strong><span class="delta-up">Monitorado</span></div>' +
-                (s.patient.physiotherapy.romMetrics || []).map(function (rm) {
+              '<div class="spec-chart-showcase"><div class="spec-chart-head"><strong>Player guiado · Demonstração biomecânica</strong><span class="section-meta">12 Vídeos Nativos</span></div>' + Charts.renderPhysioExerciseDemoSvg("shoulder_rot", isLight) + '</div>' +
+              '<div class="spec-chart-showcase" style="display:flex;flex-direction:column;gap:12px;justify-content:center;"><div class="spec-chart-head" style="margin-bottom:4px;"><strong>Curva Histórica de Dor EVA (8 sem)</strong><span class="delta-up">DASH · KOOS · Oswestry</span></div>' +
+                Charts.renderPremiumLineChart(clin.evaHistory8w || [{ label: "S1", value: 6 }, { label: "S4", value: 4 }, { label: "S8", value: 2 }], { height: 145, unit: "/10", color: "warn" }) +
+                (s.patient.physiotherapy.romMetrics || []).slice(0, 2).map(function (rm) {
                   var pct = Math.min(100, Math.round((rm.current / rm.target) * 100));
                   return '<div><div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;"><span>' + esc(rm.joint) + '</span><strong class="tabular">' + rm.current + rm.unit + ' / ' + rm.target + rm.unit + '</strong></div><div class="progress-track" style="height:7px;"><div class="progress-fill is-ok" style="width:' + pct + '%;"></div></div></div>';
                 }).join("") +
@@ -1263,12 +1293,12 @@
           '<div class="spec-sig-inner">' +
             '<div class="spec-sig-head reveal-on-scroll">' +
               '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">DIFERENCIAL PERSONAL TRAINER · 100% CELULAR</span>' +
-              '<h2 class="landing-h2">70 aparelhos, cargas reais e volume semanal.</h2>' +
-              '<p class="strip-header-sub">Publique a ficha em segundos. Seu aluno registra carga, reps e descanso; você vê progressão, PRs e estímulo por grupo muscular.</p>' +
+              '<h2 class="landing-h2">70 aparelhos, 1RM dinâmico e mesociclos com Deload.</h2>' +
+              '<p class="strip-header-sub">Publique fichas em segundos, acompanhe check-ins semanais (RPE/fadiga), prontidão matinal do elenco e renovação da consultoria online.</p>' +
             '</div>' +
             '<div class="spec-fisio-split reveal-on-scroll">' +
               '<div class="spec-chart-showcase"><div class="spec-chart-head"><strong>Volume muscular semanal (séries efetivas)</strong><span class="delta-up">ACWR ' + s.patient.performance.acwr + '</span></div>' + Charts.renderMuscleVolumeBars(weeklyVol) + '</div>' +
-              '<div class="spec-chart-showcase spec-personal-highlights"><img src="' + secondaryImg + '" alt="Performance esportiva" class="spec-personal-img"><div class="spec-personal-copy"><strong>App com a sua marca, sem misturar exames médicos privados.</strong><p class="section-meta">Se o aluno também tiver médico ou fisio na rede, você recebe só os avisos de segurança (ex: teto de FC ou proteção de ombro).</p></div></div>' +
+              '<div class="spec-chart-showcase spec-personal-highlights"><img src="' + secondaryImg + '" alt="Performance esportiva" class="spec-personal-img"><div class="spec-personal-copy"><strong>App com a sua marca, sem misturar exames médicos privados.</strong><p class="section-meta">Seletor 1RM (Epley) para todos os 70 aparelhos, controle de mensalidades e avisos seguros de FC/ombro direto da cardio e fisio.</p></div></div>' +
             '</div>' +
           '</div>' +
         '</section>';
@@ -1282,25 +1312,32 @@
         { label: "PCR-us", val: "0,8 mg/L", target: "Alvo < 1,0", ok: true },
         { label: "HOMA-IR", val: String(longIdx.homaIr), target: "Alvo < 1,5", ok: true }
       ];
+      var longRadarAxes = [
+        { label: "Metabólico", value: 88 },
+        { label: "Cardio", value: 78 },
+        { label: "Músculo", value: 86 },
+        { label: "Sono/HRV", value: 84 },
+        { label: "Inflam.", value: 92 }
+      ];
       signatureHtml =
         '<section class="spec-sig-card-band" id="destaque">' +
           '<div class="spec-sig-inner">' +
             '<div class="spec-sig-head reveal-on-scroll">' +
-              '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">DIFERENCIAL LONGEVIDADE · ALVOS ÓTIMOS &amp; PULSEIRA OPCIONAL</span>' +
-              '<h2 class="landing-h2">Biomarcadores ótimos, DEXA e recuperação em um painel.</h2>' +
-              '<p class="strip-header-sub">Idade biológica ' + longIdx.bioAge + ' anos (' + longIdx.bioDelta + 'a) combinando exames preventivos, composição muscular e sono/HRV pela Pulseira H59 opcional.</p>' +
+              '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">DIFERENCIAL LONGEVIDADE · PHENOAGE &amp; MANIPULADOS PDF</span>' +
+              '<h2 class="landing-h2">Radar 5 pilares, PhenoAge e fórmula magistral em PDF.</h2>' +
+              '<p class="strip-header-sub">Idade biológica ' + longIdx.bioAge + ' anos (' + longIdx.bioDelta + 'a), simulador E Se?, manipulados por horário e scanner automático de interações.</p>' +
             '</div>' +
             '<div class="spec-fisio-split reveal-on-scroll">' +
               '<div class="spec-chart-showcase">' +
-                '<div class="spec-chart-head"><strong>Painel de Alvos Preventivos Ótimos</strong><span class="delta-up">Idade Bio ' + longIdx.bioAge + 'a</span></div>' +
-                '<div class="grid-2" style="gap:8px;margin-bottom:12px;">' +
-                  longMarkers.map(function (mk) {
-                    return '<div class="surface-tint" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;"><div><strong style="font-size:0.88rem;">' + esc(mk.label) + '</strong><div class="section-meta" style="font-size:11.5px;">' + esc(mk.target) + '</div></div><span class="tabular ' + (mk.ok ? "delta-up" : "delta-warn") + '" style="font-weight:700;font-size:0.9rem;">' + esc(mk.val) + '</span></div>';
+                '<div class="spec-chart-head"><strong>Radar 5 Pilares &amp; Alvos Ótimos</strong><span class="delta-up">Idade Bio ' + longIdx.bioAge + 'a</span></div>' +
+                Charts.renderRadarChart(longRadarAxes, { size: 280, color: specAccent }) +
+                '<div class="grid-2" style="gap:8px;margin-top:8px;">' +
+                  longMarkers.slice(0, 4).map(function (mk) {
+                    return '<div class="surface-tint" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;"><div><strong style="font-size:0.84rem;">' + esc(mk.label) + '</strong><div class="section-meta" style="font-size:11px;">' + esc(mk.target) + '</div></div><span class="tabular ' + (mk.ok ? "delta-up" : "delta-warn") + '" style="font-weight:700;font-size:0.86rem;">' + esc(mk.val) + '</span></div>';
                   }).join("") +
                 '</div>' +
-                '<div class="surface-tint" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;"><span><strong>Recuperação (H59 opcional)</strong> · Sono ' + esc(s.patient.wearable.sleepHours) + '</span><strong class="tabular text-gold">HRV ' + s.patient.wearable.hrvMs + ' ms</strong></div>' +
               '</div>' +
-              '<div class="spec-chart-showcase spec-personal-highlights"><img src="' + secondaryImg + '" alt="Pulseira biométrica H59 em contexto de longevidade" class="spec-personal-img"><div class="spec-personal-copy"><strong>White-Label para clínicas de alto ticket.</strong><p class="section-meta">Seus programas trimestrais e semestrais ganham um aplicativo com a sua logo, cores e acompanhamento diário de suplementos, DEXA e recuperação.</p><div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" data-action="open-order-band">Conhecer Pulseira H59 opcional</button></div></div></div>' +
+              '<div class="spec-chart-showcase spec-personal-highlights"><img src="' + secondaryImg + '" alt="Pulseira biométrica H59 em contexto de longevidade" class="spec-personal-img"><div class="spec-personal-copy"><strong>White-Label para clínicas de alto ticket.</strong><p class="section-meta">Monte protocolos de manipulados por horário (Manhã, Almoço, Pré-treino, Noite), gere PDF da fórmula e acompanhe ciclos trimestrais com sua logo.</p><div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" data-action="open-order-band">Conhecer Pulseira H59 opcional</button></div></div></div>' +
             '</div>' +
           '</div>' +
         '</section>';
@@ -1312,9 +1349,9 @@
             '<div class="cinema-full-scrim" aria-hidden="true"></div>' +
             '<div class="cinema-full-inner">' +
               '<div class="cinema-full-copy reveal-on-scroll">' +
-                '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">CUIDADO 60+ · PULSEIRA H59 &amp; FAMÍLIA</span>' +
+                '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">CUIDADO 60+ · AGA, BEERS &amp; FAMÍLIA</span>' +
                 '<h2 class="cinema-full-h2">Pulseira H59 no pulso. Tranquilidade para a família e o geriatra.</h2>' +
-                '<p class="cinema-full-sub">Acompanhe sono, batimentos, SpO₂ e pressão arterial MRPA enquanto o familiar autorizado visualiza o resumo essencial no celular.</p>' +
+                '<p class="cinema-full-sub">AGA interativa (Morse/TUG, MoCA, CFS, SARC-F), alertas de Critérios de Beers, alerta 24h sem sync e resumo semanal pronto no WhatsApp do cuidador.</p>' +
                 '<div class="hero-cinema-cta"><button type="button" class="btn btn-primary btn-lg" data-action="open-order-band">Solicitar kits Pulseira H59</button></div>' +
               '</div>' +
             '</div>' +
@@ -1322,9 +1359,9 @@
           '<div class="ecg-full-strip">' +
             '<div class="ecg-full-inner">' +
               '<div class="grid-3" style="gap:12px;">' +
-                '<div class="surface-tint" style="padding:14px 16px;"><strong>Sinais Vitais 24h</strong><div class="section-meta" style="margin-top:4px;">FC ' + s.patient.wearable.restingHr + ' bpm · SpO₂ ' + s.patient.wearable.spo2 + '% · MRPA validada separada de estimativa óptica.</div></div>' +
-                '<div class="surface-tint" style="padding:14px 16px;"><strong>Remédios &amp; Estoque</strong><div class="section-meta" style="margin-top:4px;">Lembretes claros, check-in em 1 toque e alerta antecipado de reposição.</div></div>' +
-                '<div class="surface-tint" style="padding:14px 16px;"><strong>Modo Cuidador &amp; 192</strong><div class="section-meta" style="margin-top:4px;">Acesso familiar somente leitura revogável (LGPD) e triagem rápida de sinais de alarme.</div></div>' +
+                '<div class="surface-tint" style="padding:14px 16px;"><strong>AGA &amp; Critérios de Beers</strong><div class="section-meta" style="margin-top:4px;">Risco de queda (Morse/TUG), cognição (MoCA), fragilidade CFS e revisão automática de polifarmácia.</div></div>' +
+                '<div class="surface-tint" style="padding:14px 16px;"><strong>Alerta 24h H59 &amp; Vacinas</strong><div class="section-meta" style="margin-top:4px;">Sinais vitais 24h, aviso rápido se ficar sem sincronizar e calendário vacinal 60+ atualizado.</div></div>' +
+                '<div class="surface-tint" style="padding:14px 16px;"><strong>WhatsApp Família &amp; ICE 192</strong><div class="section-meta" style="margin-top:4px;">Resumo acolhedor em 1 clique para o filho/cuidador e ficha médica de emergência em tela cheia.</div></div>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -1334,71 +1371,72 @@
         '<section class="spec-sig-card-band" id="destaque">' +
           '<div class="spec-sig-inner">' +
             '<div class="spec-sig-head reveal-on-scroll">' +
-              '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">DIFERENCIAL ORTOPEDIA · 100% CELULAR</span>' +
-              '<h2 class="landing-h2">Do pós-operatório ao retorno seguro ao esporte.</h2>' +
-              '<p class="strip-header-sub">Acompanhe fase clínica, dor EVA, ganho de amplitude articular (ADM) e adesão ao protocolo em casa junto ao fisioterapeuta parceiro.</p>' +
+              '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">DIFERENCIAL ORTOPEDIA · PÓS-OP D7 A D90</span>' +
+              '<h2 class="landing-h2">Protocolos D7 a D90, ferida operatória e canal com a Fisio.</h2>' +
+              '<p class="strip-header-sub">LCA, manguito rotador, prótese de quadril e coluna com upload de foto da ferida, triagem de infecção e galeria PACS/DICOM.</p>' +
             '</div>' +
             '<div class="spec-fisio-split reveal-on-scroll">' +
               '<div class="spec-chart-showcase spec-personal-highlights">' +
                 '<img src="' + secondaryImg + '" alt="Atleta realizando teste de estabilidade e propriocepção" class="spec-personal-img">' +
                 '<div class="spec-personal-copy">' +
-                  '<strong>Jornada Pós-Op estruturada · Dor EVA ' + s.patient.workouts.painEva + '/10</strong>' +
+                  '<strong>Marcos Pós-Op · Dor EVA ' + s.patient.workouts.painEva + '/10</strong>' +
                   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
-                    '<span class="status-cell status-ok">1. Pré-Op ✓</span>' +
-                    '<span class="status-cell status-info">2. Pós-Op Ativo</span>' +
-                    '<span class="status-cell status-neutral">3. Retorno Esporte</span>' +
+                    '<span class="status-cell status-ok">D7 ✓</span>' +
+                    '<span class="status-cell status-ok">D15 Pontos ✓</span>' +
+                    '<span class="status-cell status-info">D30 Ativo</span>' +
+                    '<span class="status-cell status-neutral">D60</span>' +
+                    '<span class="status-cell status-neutral">D90</span>' +
                   '</div>' +
-                  '<p class="section-meta" style="margin-top:8px;">Sem exigir pulseira: foco total na evolução articular e comunicação direta com a clínica.</p>' +
+                  '<p class="section-meta" style="margin-top:8px;">Upload fotográfico da ferida com checklist de rubor, calor, secreção e febre, 100% no celular.</p>' +
                 '</div>' +
               '</div>' +
               '<div class="spec-chart-showcase" style="display:flex;flex-direction:column;gap:12px;justify-content:center;">' +
-                '<div class="spec-chart-head" style="margin-bottom:4px;"><strong>Amplitude Articular (ADM)</strong><span class="delta-up">Integrado c/ Fisio</span></div>' +
+                '<div class="spec-chart-head" style="margin-bottom:4px;"><strong>Amplitude Articular (ADM)</strong><span class="delta-up">Orto ↔ Fisio</span></div>' +
                 (s.patient.physiotherapy.romMetrics || []).map(function (rm) {
                   var pct = Math.min(100, Math.round((rm.current / rm.target) * 100));
                   return '<div><div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;"><span>' + esc(rm.joint) + '</span><strong class="tabular">' + rm.current + rm.unit + ' / ' + rm.target + rm.unit + '</strong></div><div class="progress-track" style="height:7px;"><div class="progress-fill is-ok" style="width:' + pct + '%;"></div></div></div>';
                 }).join("") +
-                '<div class="surface-tint" style="padding:10px 12px;font-size:0.84rem;"><strong>Handoff LGPD:</strong> Ao liberar carga articular, o fisioterapeuta e o personal recebem o status atualizado automaticamente (sem expor laudos sigilosos ao personal).</div>' +
+                '<div class="surface-tint" style="padding:10px 12px;font-size:0.84rem;"><strong>Canal Bilateral + PACS:</strong> Libere transições de fase direto para a Fisioterapia e mantenha laudos de RM e Raio-X organizados em um clique.</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
         '</section>';
     } else if (specKey === "performance") {
       var perfSquad = [
-        { role: "Médico do Esporte & Cardio", desc: "Exames ótimos, VO₂ max e teto seguro de frequência cardíaca.", scope: "Biologia" },
-        { role: "Nutricionista Esportivo", desc: "Combustível, carboidratos e proteína ajustados ao ciclo de treino.", scope: "Energia" },
-        { role: "Personal & Preparador", desc: "Periodização, 70 aparelhos, cargas, PRs e controle de ACWR.", scope: "Força" },
-        { role: "Fisioterapeuta & Ortopedia", desc: "Prevenção de lesões, amplitude articular (ADM) e dor EVA.", scope: "Blindagem" },
-        { role: "Psicólogo da Performance", desc: "Foco sob pressão, visualização, confiança e gestão emocional.", scope: "Mente · Sigilo LGPD" },
-        { role: "Psiquiatra & Sono", desc: "Arquitetura do sono, burnout, estresse autonômico e equilíbrio.", scope: "Mente · Sigilo LGPD" }
+        { role: "Médico do Esporte & Cardio", desc: "Ergoespirometria VO₂/VT1/VT2, exames e teto de FC.", scope: "Biologia" },
+        { role: "Nutricionista Esportivo", desc: "Combustível, TDEE dinâmico e trocas por ciclo de treino.", scope: "Energia" },
+        { role: "Personal & Preparador", desc: "70 aparelhos, 1RM Epley, mesociclos e risco ACWR.", scope: "Força" },
+        { role: "Fisioterapeuta & Ortopedia", desc: "Prevenção, 12 vídeos clínicos, ADM e pós-op.", scope: "Blindagem" },
+        { role: "Psicólogo da Performance", desc: "Cofre sigiloso CFP com CSAI-2, foco e confiança.", scope: "Mente · Cofre CFP" },
+        { role: "Psiquiatra & Sono", desc: "Cofre sigiloso CFM com PSQI, burnout e sono profundo.", scope: "Mente · Cofre CFM" }
       ];
       signatureHtml =
         '<section class="spec-sig-card-band" id="destaque">' +
           '<div class="spec-sig-inner">' +
             '<div class="spec-sig-head reveal-on-scroll">' +
-              '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">SALA DE PERFORMANCE · CORPO, MENTE &amp; EQUIPE</span>' +
+              '<span class="spec-kicker-badge" style="color:' + specAccent + ';border-color:' + specAccent + '55;background:' + pack.soft + ';">SALA DE PERFORMANCE · ERGOESPIROMETRIA &amp; COFRES CFP/CFM</span>' +
               '<h2 class="landing-h2">6 especialistas conectados ao mesmo objetivo: o seu ápice.</h2>' +
-              '<p class="strip-header-sub">Ninguém alcança o topo sozinho. Integre corpo e mente com sigilo clínico absoluto (LGPD) entre cada área.</p>' +
+              '<p class="strip-header-sub">Ergoespirometria VO₂/CO₂ com 5 zonas automáticas, DEXA de temporada, provas-alvo com taper e cofres sigilosos de saúde mental.</p>' +
             '</div>' +
             '<div class="spec-fisio-split reveal-on-scroll">' +
               '<div class="spec-chart-showcase">' +
-                '<div class="spec-chart-head"><strong>Equipe Multidisciplinar Integrada</strong><span class="delta-up">Corpo + Mente</span></div>' +
-                '<div class="grid-2" style="gap:9px;margin-bottom:12px;">' +
-                  perfSquad.map(function (sq) {
-                    var isMind = sq.scope.indexOf("Mente") !== -1;
-                    return '<div class="surface-tint" style="padding:11px 12px;display:flex;flex-direction:column;gap:4px;">' +
-                      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><strong style="font-size:0.86rem;">' + esc(sq.role) + '</strong><span class="status-cell ' + (isMind ? "status-info" : "status-ok") + '" style="font-size:10px;">' + esc(sq.scope) + '</span></div>' +
+                '<div class="spec-chart-head"><strong>Ergoespirometria · VO₂, VCO₂, VT1 e VT2</strong><span class="delta-up">5 Zonas Ao Vivo</span></div>' +
+                Charts.renderErgospirometryChart(clin.ergospirometry) +
+                '<div class="grid-2" style="gap:9px;margin-top:12px;">' +
+                  perfSquad.slice(4, 6).map(function (sq) {
+                    return '<div class="surface-tint" style="padding:10px 12px;display:flex;flex-direction:column;gap:4px;">' +
+                      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><strong style="font-size:0.84rem;">' + esc(sq.role) + '</strong><span class="status-cell status-info" style="font-size:10px;">' + esc(sq.scope) + '</span></div>' +
                       '<span class="section-meta" style="font-size:12px;line-height:1.4;">' + esc(sq.desc) + '</span>' +
                     '</div>';
                   }).join("") +
                 '</div>' +
-                '<div class="surface-tint" style="padding:10px 12px;font-size:0.82rem;"><strong>Sigilo Mental LGPD:</strong> Notas de psicoterapia e psiquiatria ficam restritas exclusivamente ao profissional da mente; a equipe esportiva enxerga apenas sinais autorizados de prontidão, sono e energia.</div>' +
               '</div>' +
               '<div class="spec-chart-showcase spec-personal-highlights">' +
                 '<img src="' + secondaryImg + '" alt="Equipe multidisciplinar analisando dados de alta performance" class="spec-personal-img">' +
                 '<div class="spec-personal-copy">' +
-                  '<strong>Prontidão diária guiada pela Pulseira H59.</strong>' +
-                  '<div class="section-meta" style="margin-top:6px;">Prontidão <strong class="tabular" style="color:' + specAccent + ';">88/100</strong> · HRV <strong class="tabular">68 ms</strong> · ACWR <strong class="tabular">' + s.patient.performance.acwr + '</strong> · Sono calibrado</div>' +
-                  '<p class="section-meta" style="margin-top:8px;">Saiba todos os dias se é hora de acelerar rumo ao próximo recorde ou priorizar recuperação mental e física.</p>' +
+                  '<strong>Prontidão diária, Taper e gestão de elenco.</strong>' +
+                  '<div class="section-meta" style="margin-top:6px;">Prontidão <strong class="tabular" style="color:' + specAccent + ';">88/100</strong> · HRV <strong class="tabular">68 ms</strong> · ACWR <strong class="tabular">' + s.patient.performance.acwr + '</strong> · DEXA Temporada</div>' +
+                  '<p class="section-meta" style="margin-top:8px;">Notas de psicoterapia e psiquiatria ficam isoladas em cofres CFP/CFM; a comissão técnica vê apenas prontidão, sono e energia.</p>' +
                   '<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" data-action="open-order-band">Solicitar Pulseira H59</button></div>' +
                 '</div>' +
               '</div>' +
@@ -1436,6 +1474,7 @@
           '<div class="rbac-full-inner">' +
             '<div class="rbac-full-head">' +
               '<div><h3 class="rbac-full-title">Privacidade & Escopo · ' + esc(pack.label) + '</h3><p class="rbac-full-sub">' + esc(spMeta.doctorName) + ' (' + esc(spMeta.doctorReg) + ') · Escolha entre modo Focado ou Completo (CEO 360º) para cada paciente.</p></div>' +
+              '<div class="spec-pro-pills"><span>Copiloto Halo 30d</span><span>SOAP + PDF</span><span>Jornadas 8 a 12 sem</span></div>' +
             '</div>' +
             '<div class="rbac-clean-grid">' +
               '<div><div class="rbac-col-heading">Liberado para ' + esc(pack.label) + '</div><ul class="rbac-list">' + rbac.allowedTabs.map(function (t) { return '<li><span>' + esc(t.label) + '</span><span class="delta-up">Liberado</span></li>'; }).join("") + '</ul></div>' +
@@ -1599,12 +1638,12 @@
 
     /* LIVING KINETIC TELEMETRY RIBBON */
     var marqueeItems = [
-      '<strong>Acompanhamento médico</strong> · Mensal, semestral ou anual',
-      '<strong>Jovens na academia</strong> · Treinos, cargas e recuperação',
-      '<strong>Longevidade 60+</strong> · Força, mobilidade e autonomia',
-      '<strong>Nutricionista integrada</strong> · Pratos reais lidos por foto',
-      '<strong>Uso livre no app (B2C)</strong> · Toque sua rotina no seu ritmo',
-      '<strong>Privacidade LGPD</strong> · Seu médico vê só você'
+      '<strong>8 Scores por Sistema</strong> · Estilo Superpower e Function',
+      '<strong>Chat IA dos Exames</strong> · Pergunte sobre seus próprios laudos',
+      '<strong>Hábitos x HRV &amp; Circadiano</strong> · Padrão WHOOP e Ultrahuman',
+      '<strong>Simulador "E Se?"</strong> · Idade biológica e comparador visual',
+      '<strong>Respiração 4-7-8 &amp; ICE 192</strong> · Mente calma e emergência',
+      '<strong>9 Especialidades + White-Label</strong> · Mesmo código, LGPD real'
     ];
     var marqueeTrackHtml = marqueeItems.concat(marqueeItems).map(function (txt) {
       return '<span class="telemetry-item">' + txt + '</span><span class="telemetry-sep" aria-hidden="true"></span>';
@@ -1716,6 +1755,25 @@
         '</div>' +
       '</section>';
 
+    var globalBentoHtml =
+      '<section class="global-bento-band" id="inteligencia">' +
+        '<div class="spec-sig-inner">' +
+          '<div class="spec-sig-head reveal-on-scroll">' +
+            '<span class="spec-kicker-badge">PADRÃO GLOBAL 2026 · EM UM SÓ APP</span>' +
+            '<h2 class="landing-h2">O melhor dos Top 10 apps do mundo, unido.</h2>' +
+            '<p class="strip-header-sub">Em vez de assinar seis aplicativos separados, seu corpo e seus médicos operam no mesmo centro de comando.</p>' +
+          '</div>' +
+          '<div class="global-bento-grid">' +
+            '<article class="global-bento-card reveal-on-scroll"><span class="cs-kicker">Superpower · Function</span><strong>8 Scores por Sistema + "E Se?"</strong><span>Coração, metabolismo, músculo, sono, inflamação e simulador de idade biológica ao vivo.</span></article>' +
+            '<article class="global-bento-card reveal-on-scroll"><span class="cs-kicker">Function Health</span><strong>Chat IA Privado dos Exames</strong><span>Suba PDF do laboratório, leia notas do médico e tire dúvidas direto sobre seus resultados.</span></article>' +
+            '<article class="global-bento-card reveal-on-scroll"><span class="cs-kicker">WHOOP · Oura · Ultrahuman</span><strong>Hábitos × HRV &amp; Circadiano</strong><span>Marque 8 tags em 1 toque, veja impacto no HRV e organize sol, cafeína e sono.</span></article>' +
+            '<article class="global-bento-card reveal-on-scroll"><span class="cs-kicker">Heads Up Health</span><strong>Copiloto Halo 30d + SOAP PDF</strong><span>Resumo pré-consulta em 3 colunas, receita/pedido digital e 7 prontuários vivos.</span></article>' +
+            '<article class="global-bento-card reveal-on-scroll"><span class="cs-kicker">WHOOP Unite · Healthie</span><strong>Elenco Matinal &amp; 9 Jornadas</strong><span>Triagem verde/amarelo/vermelho e programas guiados de 8 a 12 semanas por área.</span></article>' +
+            '<article class="global-bento-card reveal-on-scroll"><span class="cs-kicker">Oura · Apple Medical ID</span><strong>Mente, Ciclo Feminino &amp; ICE</strong><span>Respiração 4-7-8 animada, PHQ-2/GAD-2, perimenopausa e ficha de socorrista 192.</span></article>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+
     /* ACT 5: FULL-BLEED EDGE-TO-EDGE CINEMATIC DOCTOR-AT-DESKTOP BAND (IDENTICAL TO RUNNER HERO) + RBAC BAR */
     var doctorDesktopImg = isLight
       ? "assets/doctor-fullbleed-light.jpg"
@@ -1736,11 +1794,13 @@
               '<h2 class="cinema-full-h2">Seu médico acompanha você em tempo real.</h2>' +
               '<p class="cinema-full-sub">Conecte seu médico atual ou peça acompanhamento com um especialista da rede Encorpei (mensal, semestral ou anual). No computador do consultório, cada profissional vê só a sua carteira.</p>' +
               '<div class="doctor-inline-telemetry">' +
-                '<span>Batimentos ao vivo: <strong id="doc-live-bpm" class="tabular">62 bpm</strong></span>' +
+                '<span>Copiloto Halo 30d</span>' +
                 '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
-                '<span>Prato IA: <strong>48g P</strong></span>' +
+                '<span>SOAP + PDF</span>' +
                 '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
-                '<span>Privacidade LGPD</span>' +
+                '<span>7 Prontuários Vivos</span>' +
+                '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
+                '<span>LGPD · <strong id="doc-live-bpm" class="tabular">62 bpm</strong></span>' +
               '</div>' +
               '<div class="doctor-realtime-actions">' +
                 '<button type="button" class="btn btn-primary btn-lg" data-action="open-connect-pro" data-mode="medico">Quero acompanhamento médico</button>' +
@@ -1790,9 +1850,9 @@
                 '<div class="dual-model-chip is-b2c">Encorpei Saúde · B2C (Não White-Label)</div>' +
                 '<h4 class="dual-model-card-title">Para quem quer ser o CEO da própria saúde</h4>' +
                 '<ul class="dual-model-list">' +
-                  '<li>App completo 360º com a marca oficial Encorpei Saúde</li>' +
-                  '<li>Modo autônomo ou conectado a um especialista da rede</li>' +
-                  '<li>Nutrição IA, Jejum, Fisioterapia, Treinos, Exames e Pulseira opcional</li>' +
+                  '<li>CEO 360º com 8 scores por sistema, hábitos × HRV e simulador "E Se?"</li>' +
+                  '<li>Chat IA privado dos exames, TDEE dinâmico, respiração 4-7-8 e cartão ICE</li>' +
+                  '<li>Modo autônomo ou conectado a um dos 9 especialistas da rede Encorpei</li>' +
                 '</ul>' +
                 '<div class="dual-model-actions">' +
                   '<button type="button" class="btn btn-primary btn-sm" data-action="start-b2c-login">Começar no Encorpei Saúde</button>' +
@@ -1802,9 +1862,9 @@
                 '<div class="dual-model-chip is-wl">White-Label para Clínicas & Médicos</div>' +
                 '<h4 class="dual-model-card-title">O nome da sua clínica no app + Painel do Médico</h4>' +
                 '<ul class="dual-model-list">' +
-                  '<li>Nome, logo própria, cores e link exclusivo da sua clínica</li>' +
-                  '<li>Painel do Médico completo com carteira, alertas, ECG, exames e protocolos</li>' +
-                  '<li>Opção 100% White-Label ou Co-branded com tecnologia Encorpei</li>' +
+                  '<li>Escada comercial transparente: Pro, Semi White-Label e Full White-Label</li>' +
+                  '<li>Copiloto Halo 30d, agenda, teleconsulta, frota H59 e trilha LGPD auditada</li>' +
+                  '<li>Jornadas 8 a 12 sem, SOAP + PDF e app Focado ou Completo para cada paciente</li>' +
                 '</ul>' +
                 '<div class="dual-model-actions">' +
                   '<button type="button" class="btn btn-primary btn-sm" data-action="open-wl-studio">Configurar White-Label</button>' +
@@ -1853,8 +1913,8 @@
           '<div class="cinema-full-scrim" aria-hidden="true"></div>' +
           '<div class="cinema-full-inner">' +
             '<div class="cinema-full-copy reveal-on-scroll">' +
-              '<h2 class="cinema-full-h2">Pulseira opcional. Entregue na sua casa.</h2>' +
-              '<p class="cinema-full-sub">Use completo só no celular ou peça a pulseira pelo site para sono, batimentos e ECG 24h. Também integra com Apple Health e Garmin.</p>' +
+              '<h2 class="cinema-full-h2">Hub aberto de wearables. Pulseira H59 opcional.</h2>' +
+              '<p class="cinema-full-sub">Use completo só no celular, peça a Pulseira H59 entregue na sua casa ou conecte Apple Health, Garmin, Oura, WHOOP, Strava e CGM Libre/Dexcom.</p>' +
               '<div class="hero-cinema-cta">' +
                 '<button type="button" class="btn btn-primary btn-lg" data-action="open-order-band">Pedir minha pulseira</button>' +
               '</div>' +
@@ -1901,7 +1961,7 @@
         '<button type="button" class="footer-link-btn" data-action="go-plan">Ver Mapa Executivo e Simulador MRR</button>' +
       '</footer>';
 
-    return navHtml + '<main>' + heroHtml + marqueeHtml + lifeScenesHtml + realPhoneHtml + nutritionHtml + doctorHtml + hardwareHtml + closingHtml + '</main>' + footerHtml;
+    return navHtml + '<main>' + heroHtml + marqueeHtml + lifeScenesHtml + realPhoneHtml + nutritionHtml + globalBentoHtml + doctorHtml + hardwareHtml + closingHtml + '</main>' + footerHtml;
   }
 
   /* ==================== PREMIUM DUAL LOGIN PORTAL ==================== */
