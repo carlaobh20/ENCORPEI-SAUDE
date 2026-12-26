@@ -22,7 +22,7 @@
 
   var SPECIALTY_LANDING_CONTENT = {
     cardiologista: {
-      heroHeadlineHtml: 'Seu consultório de Cardiologia conectado 24h ao <span style="color:#3AD195;">coração.</span>',
+      heroHeadlineHtml: 'Seu consultório de Cardiologia conectado 24h ao <span class="spec-accent-word">coração.</span>',
       heroPathLead: 'Escolha como você quer começar na Cardiologia:',
       slides: [
         { imgDark: "assets/spec-cardio-hero-1.jpg", imgLight: "assets/spec-cardio-hero-1.jpg", label: "Consultório ao vivo", short: "Consultório", metricText: "ECG Sinusal · 62 bpm", alt: "Cardiologista acompanhando em tempo real exames e ritmo cardíaco" },
@@ -49,7 +49,7 @@
       secondaryImgLight: "assets/landing-band-macro-light.jpg",
       doctorImgDark: "assets/landing-doctor-panel.jpg",
       doctorImgLight: "assets/landing-doctor-panel-light.jpg",
-      phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#3AD195;">Só de coração.</span>',
+      phoneTitleHtml: 'O app do seu paciente.<br/><span class="spec-accent-word">Só de coração.</span>',
       phoneLead: 'Sem academia, jejum ou ruído. Apenas as 5 telas que importam para o acompanhamento cardiológico.',
       phoneScreens: [
         { id: "hoje", short: "Coração", icon: "home", title: "Início Cardio", desc: "FC, HRV, sono, ECG ao vivo e MRPA em um olhar." },
@@ -63,7 +63,7 @@
       doctorStats: ["ECG Derivação I", "MRPA 88% no alvo", "Pulseira H59 ativa"]
     },
     endocrinologista: {
-      heroHeadlineHtml: 'Metabolismo, GLP-1 e jejum guiado na palma da <span style="color:#5BA4E6;">mão.</span>',
+      heroHeadlineHtml: 'Metabolismo, GLP-1 e jejum guiado na palma da <span class="spec-accent-word">mão.</span>',
       heroPathLead: 'Escolha como você quer começar na Endocrinologia:',
       slides: [
         { imgDark: "assets/app-fasting-dark.jpg", imgLight: "assets/app-fasting-light.jpg", label: "Jejum & Fases 0→48h", short: "Jejum", metricText: "Autofagia · 16h–48h", alt: "Ambiente minimalista de saúde metabólica e jejum guiado" },
@@ -94,7 +94,7 @@
       ],
       doctorImgDark: "assets/spec-endo-doc.jpg",
       doctorImgLight: "assets/spec-endo-doc.jpg",
-      phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#5BA4E6;">Foco metabólico.</span>',
+      phoneTitleHtml: 'O app do seu paciente.<br/><span class="spec-accent-word">Foco metabólico.</span>',
       phoneLead: 'Funciona 100% no celular do paciente, sem pulseira, com as telas exatas para Endocrinologia.',
       phoneScreens: [
         { id: "hoje", short: "Início", icon: "home", title: "Início Metabólico", desc: "GLP-1, jejum ativo, proteína, peso e HOMA-IR." },
@@ -108,7 +108,7 @@
       doctorStats: ["HOMA-IR 1,2", "Jejum 16h–48h", "100% no celular"]
     },
     nutricionista: {
-      heroHeadlineHtml: 'Cardápio real, foto do prato por IA e adesão <span style="color:#E6C478;">diária.</span>',
+      heroHeadlineHtml: 'Cardápio real, foto do prato por IA e adesão <span class="spec-accent-word">diária.</span>',
       heroPathLead: 'Escolha como você quer começar na Nutrição:',
       slides: [
         { imgDark: "assets/spec-nutri-hero-1.jpg", imgLight: "assets/spec-nutri-hero-1.jpg", label: "Consultório vivo", short: "Consultório", metricText: "Cardápio personalizado", alt: "Nutricionista clínica organizando alimentos frescos em estúdio luminoso" },
@@ -153,7 +153,7 @@
       doctorStats: ["Foto do Prato IA", "Gráfico 7 dias", "100% no celular"]
     },
     fisioterapeuta: {
-      heroHeadlineHtml: 'Reabilitação clínica com vídeos guiados e <span style="color:#D98A63;">presença.</span>',
+      heroHeadlineHtml: 'Reabilitação clínica com vídeos guiados e <span class="spec-accent-word">presença.</span>',
       heroPathLead: 'Escolha como você quer começar na Fisioterapia:',
       slides: [
         { imgDark: "assets/app-physio-dark.jpg", imgLight: "assets/app-physio-light.jpg", label: "Clínica + Casa", short: "Tratamento", metricText: "6 / 12 sessões · Fase 2", alt: "Estúdio moderno de fisioterapia e mobilidade" },
@@ -178,7 +178,7 @@
       ],
       doctorImgDark: "assets/spec-fisio-doc.jpg",
       doctorImgLight: "assets/spec-fisio-doc.jpg",
-      phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#D98A63;">4 abas, zero ruído.</span>',
+      phoneTitleHtml: 'O app do seu paciente.<br/><span class="spec-accent-word">4 abas, zero ruído.</span>',
       phoneLead: 'Sem dieta, sem jejum, sem pulseira. Apenas tratamento, vídeos guiados, evolução de dor e contato com você.',
       phoneScreens: [
         { id: "hoje", short: "Início", icon: "home", title: "Início Reabilitação", desc: "Sessões 6/12, exercícios feitos hoje e dor EVA." },
@@ -191,7 +191,7 @@
       doctorStats: ["6/12 sessões", "Vídeos guiados", "100% no celular"]
     },
     personal: {
-      heroHeadlineHtml: 'Treinos de alto nível, cargas reais e <span style="color:#8DA4FF;">resultado.</span>',
+      heroHeadlineHtml: 'Treinos de alto nível, cargas reais e <span class="spec-accent-word">resultado.</span>',
       heroPathLead: 'Escolha como você quer começar no Personal Trainer:',
       slides: [
         { imgDark: "assets/spec-pers-hero-1.jpg", imgLight: "assets/spec-pers-hero-1.jpg", label: "Força & Orientação", short: "Estúdio", metricText: "70 aparelhos reais", alt: "Personal trainer orientando aluno em academia boutique escura" },
@@ -218,7 +218,7 @@
       secondaryImgLight: "assets/landing-person-phone-light.jpg",
       doctorImgDark: "assets/spec-pers-doc.jpg",
       doctorImgLight: "assets/spec-pers-doc.jpg",
-      phoneTitleHtml: 'O app do seu aluno.<br/><span style="color:#8DA4FF;">Pura performance.</span>',
+      phoneTitleHtml: 'O app do seu aluno.<br/><span class="spec-accent-word">Pura performance.</span>',
       phoneLead: 'Sem pulseira obrigatória, sem exames sigilosos. As 5 telas exatas para fidelizar seus alunos todos os meses.',
       phoneScreens: [
         { id: "hoje", short: "Início", icon: "home", title: "Início Treino", desc: "Treino do dia, séries, ACWR e mapa muscular." },
@@ -232,7 +232,7 @@
       doctorStats: ["70 aparelhos", "ACWR 1,08", "100% no celular"]
     },
     nutrologo: {
-      heroHeadlineHtml: 'Longevidade preventiva, exames ótimos e DEXA com a <span style="color:#C99A4E;">sua marca.</span>',
+      heroHeadlineHtml: 'Longevidade preventiva, exames ótimos e DEXA com a <span class="spec-accent-word">sua marca.</span>',
       heroPathLead: 'Escolha como você quer começar na Nutrologia & Longevidade:',
       slides: [
         { imgDark: "assets/spec-long-hero-1.jpg", imgLight: "assets/spec-long-hero-1.jpg", label: "Medicina de Longevidade", short: "Clínica", metricText: "Idade Bio -5 anos", alt: "Médica de longevidade analisando biomarcadores em clínica arquitetônica com paciente" },
@@ -259,7 +259,7 @@
       secondaryImgLight: "assets/spec-long-sig.jpg",
       doctorImgDark: "assets/spec-long-doc.jpg",
       doctorImgLight: "assets/spec-long-doc.jpg",
-      phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#C99A4E;">Padrão longevidade.</span>',
+      phoneTitleHtml: 'O app do seu paciente.<br/><span class="spec-accent-word">Padrão longevidade.</span>',
       phoneLead: 'Um aplicativo sofisticado com a marca da sua clínica para acompanhar exames, DEXA, suplementos e recuperação.',
       phoneScreens: [
         { id: "hoje", short: "Início", icon: "home", title: "Início Longevidade", desc: "Idade biológica, alvos ótimos, HRV, DEXA e protocolo." },
@@ -273,7 +273,7 @@
       doctorStats: ["12 biomarcadores", "DEXA + HRV", "White-Label"]
     },
     geriatra: {
-      heroHeadlineHtml: 'Cuidado 60+ contínuo e tranquilidade para toda a <span style="color:#45B5AA;">família.</span>',
+      heroHeadlineHtml: 'Cuidado 60+ contínuo e tranquilidade para toda a <span class="spec-accent-word">família.</span>',
       heroPathLead: 'Escolha como você quer começar na Geriatria 60+:',
       slides: [
         { imgDark: "assets/spec-geria-hero-1.jpg", imgLight: "assets/spec-geria-hero-1.jpg", label: "Vitalidade 60+", short: "Vitalidade", metricText: "SpO₂ 98% · FC 64 bpm", alt: "Casal 60+ sorrindo em caminhada leve por jardim ensolarado com pulseira discreta" },
@@ -300,7 +300,7 @@
       secondaryImgLight: "assets/spec-geria-sig.jpg",
       doctorImgDark: "assets/spec-geria-doc.jpg",
       doctorImgLight: "assets/spec-geria-doc.jpg",
-      phoneTitleHtml: 'Simples para o paciente.<br/><span style="color:#45B5AA;">Seguro para a família.</span>',
+      phoneTitleHtml: 'Simples para o paciente.<br/><span class="spec-accent-word">Seguro para a família.</span>',
       phoneLead: 'Letras legíveis e 5 abas diretas: remédios, sinais vitais da Pulseira H59, mobilidade leve e acesso do cuidador.',
       phoneScreens: [
         { id: "hoje", short: "Início", icon: "home", title: "Início Sênior 60+", desc: "Remédios do dia, sinais vitais e contato rápido." },
@@ -314,7 +314,7 @@
       doctorStats: ["Adesão 92%", "Modo Cuidador", "Pulseira H59"]
     },
     ortopedista: {
-      heroHeadlineHtml: 'Pós-operatório, controle de dor e retorno ao <span style="color:#7894B8;">movimento.</span>',
+      heroHeadlineHtml: 'Pós-operatório, controle de dor e retorno ao <span class="spec-accent-word">movimento.</span>',
       heroPathLead: 'Escolha como você quer começar na Ortopedia:',
       slides: [
         { imgDark: "assets/spec-orto-hero-1.jpg", imgLight: "assets/spec-orto-hero-1.jpg", label: "Avaliação & Imagem", short: "Consultório", metricText: "ADM 168° / 180°", alt: "Ortopedista explicando imagem articular digital para paciente em clínica moderna" },
@@ -341,7 +341,7 @@
       secondaryImgLight: "assets/spec-orto-sig.jpg",
       doctorImgDark: "assets/spec-orto-doc.jpg",
       doctorImgLight: "assets/spec-orto-doc.jpg",
-      phoneTitleHtml: 'O app do seu paciente.<br/><span style="color:#7894B8;">4 abas, foco articular.</span>',
+      phoneTitleHtml: 'O app do seu paciente.<br/><span class="spec-accent-word">4 abas, foco articular.</span>',
       phoneLead: '100% no celular, sem pulseira. Pós-operatório, exercícios da fisioterapia, dor EVA, amplitude ADM e laudos.',
       phoneScreens: [
         { id: "hoje", short: "Início", icon: "home", title: "Início Ortopedia", desc: "Fase pós-op, dor EVA, sessões e próximo retorno." },
@@ -354,7 +354,7 @@
       doctorStats: ["ADM 89%", "Dor EVA 0-10", "100% no celular"]
     },
     performance: {
-      heroHeadlineHtml: 'Vá além do seu limite. Busque a melhor <span style="color:#F26430;">performance</span> da sua vida.',
+      heroHeadlineHtml: 'Vá além do seu limite. Busque a melhor <span class="spec-accent-word">performance</span> da sua vida.',
       heroPathLead: 'Desafie onde você acha que termina o seu potencial. Conecte corpo, mente e especialistas em um só ecossistema:',
       slides: [
         { imgDark: "assets/spec-perf-vo2-hero.jpg", imgLight: "assets/spec-perf-vo2-hero.jpg", label: "Ergoespirometria · VO₂ & CO₂", short: "VO₂ Max", metricText: "VO₂ 62 · Limiar CO₂", alt: "Atleta correndo em esteira de laboratório com máscara de ergoespirometria acompanhado de perto por médico do esporte" },
@@ -382,7 +382,7 @@
       secondaryImgLight: "assets/spec-perf-sig.jpg",
       doctorImgDark: "assets/spec-perf-doc.jpg",
       doctorImgLight: "assets/spec-perf-doc.jpg",
-      phoneTitleHtml: 'Seu centro de comando.<br/><span style="color:#F26430;">Corpo e mente.</span>',
+      phoneTitleHtml: 'Seu centro de comando.<br/><span class="spec-accent-word">Corpo e mente.</span>',
       phoneLead: 'Prontidão da Pulseira H59, ficha de treino, combustível IA, dor/ADM e canal direto com a sua equipe esportiva e mental.',
       phoneScreens: [
         { id: "hoje", short: "Início", icon: "home", title: "Início Performance", desc: "Prontidão, HRV, ACWR, foco mental e equipe conectada." },
@@ -982,6 +982,22 @@
     );
   }
 
+  function resolveLightAccent(hex, isLight) {
+    if (!isLight) return hex;
+    var map = {
+      "#3AD195": "#0D805B",
+      "#5BA4E6": "#1F68AE",
+      "#E6C478": "#A67B28",
+      "#D98A63": "#B25C31",
+      "#8DA4FF": "#465FD0",
+      "#C99A4E": "#9B6F22",
+      "#45B5AA": "#167F75",
+      "#7894B8": "#3C5E8A",
+      "#F26430": "#C44416"
+    };
+    return map[String(hex || "").toUpperCase()] || hex;
+  }
+
   function renderSpecialtyLanding(state, Data, Charts, ICONS, renderRealPatientScreen, specKey) {
     var s = state;
     var isLight = s.ui.theme === "light";
@@ -991,22 +1007,15 @@
     var spMeta = s.specialties[specKey] || s.specialties.cardiologista;
     var physioKey = s.ui.landingPhysioMode || "treino";
     var physio = Data.PHYSIO_SIM_MODES[physioKey] || Data.PHYSIO_SIM_MODES.treino;
-    var specAccent = pack.accent;
-    if (isLight) {
-      if (pack.accent === "#E6C478") specAccent = "#9E7322";
-      else if (pack.accent === "#C99A4E") specAccent = "#9A6F26";
-      else if (pack.accent === "#45B5AA") specAccent = "#1D877D";
-      else if (pack.accent === "#7894B8") specAccent = "#4A6B94";
-      else if (pack.accent === "#F26430") specAccent = "#C44416";
-    }
+    var specAccent = resolveLightAccent(pack.accent, isLight);
     var secondaryImg = content.secondaryImgDark
       ? (isLight ? (content.secondaryImgLight || content.secondaryImgDark) : content.secondaryImgDark)
       : (isLight ? pack.heroSecondaryLight : pack.heroSecondaryDark);
     var otherKeys = Object.keys(Data.SPECIALTY_PATIENT_PACKS).filter(function (k) { return k !== specKey; });
 
-    /* NAV WITH ALL-6 VERTICAL SWITCHER */
+    /* NAV WITH ALL-10 VERTICAL SWITCHER */
     var navHtml =
-      '<header class="landing-nav spec-nav" id="landing-nav">' +
+      '<header class="landing-nav spec-nav" id="landing-nav" style="--spec-accent:' + specAccent + ';">' +
         '<div class="landing-nav-inner">' +
           '<button type="button" class="landing-brand" data-action="go-vertical" data-vertical="b2c">' +
             brandMarkSvg(32) +
@@ -1455,7 +1464,7 @@
             '<button type="button" class="spec-hub-card is-b2c" data-action="go-vertical" data-vertical="b2c"><span class="spec-hub-badge is-b2c">B2C · CEO 360º · Com Pulseira</span><strong>Encorpei Saúde Completo</strong><small>Experiência completa para pessoa física + pulseira opcional.</small></button>' +
             otherKeys.map(function (ok) {
               var op = Data.SPECIALTY_PATIENT_PACKS[ok];
-              return '<button type="button" class="spec-hub-card" data-action="go-vertical" data-vertical="' + ok + '"><span class="spec-hub-badge" style="color:' + (isLight && op.accent === "#E6C478" ? "#9E7322" : op.accent) + ';border-color:' + op.accent + '55;">' + (op.hasWearable ? "Com Pulseira H59" : "100% Celular") + '</span><strong>' + esc(op.label) + '</strong><small>' + op.focusedPages.length + ' abas focadas · /' + esc(op.slug) + '</small></button>';
+              return '<button type="button" class="spec-hub-card" data-action="go-vertical" data-vertical="' + ok + '"><span class="spec-hub-badge" style="color:' + resolveLightAccent(op.accent, isLight) + ';border-color:' + resolveLightAccent(op.accent, isLight) + '66;">' + (op.hasWearable ? "Com Pulseira H59" : "100% Celular") + '</span><strong>' + esc(op.label) + '</strong><small>' + op.focusedPages.length + ' abas focadas · /' + esc(op.slug) + '</small></button>';
             }).join("") +
           '</div>' +
           '<div class="spec-future-strip"><div class="spec-future-title">Próximas profissões sugeridas na mesma base:</div><div class="spec-future-list">' +
@@ -1470,7 +1479,7 @@
         '<button type="button" class="footer-link-btn" data-action="copy-vertical-link" data-slug="' + esc(pack.slug) + '">Copiar link /' + esc(pack.slug) + '</button>' +
       '</footer>';
 
-    return navHtml + '<main>' + heroHtml + marqueeHtml + mosaicHtml + realPhoneHtml + signatureHtml + doctorHtml + closingHtml + '</main>' + footerHtml;
+    return navHtml + '<main style="--spec-accent:' + specAccent + ';">' + heroHtml + marqueeHtml + mosaicHtml + realPhoneHtml + signatureHtml + doctorHtml + closingHtml + '</main>' + footerHtml;
   }
 
   /* ==================== LANDING PAGE V10.0 (HARMONIOUS DUAL THEME + REAL IPHONE) ==================== */
@@ -1811,10 +1820,10 @@
               '<div class="spec-hub-grid">' +
                 Object.keys(Data.SPECIALTY_PATIENT_PACKS || {}).map(function (sk) {
                   var pk = Data.SPECIALTY_PATIENT_PACKS[sk];
-                  var pkCol = isLight && pk.accent === "#E6C478" ? "#9E7322" : pk.accent;
+                  var pkCol = resolveLightAccent(pk.accent, isLight);
                   return (
                     '<button type="button" class="spec-hub-card" data-action="go-vertical" data-vertical="' + sk + '">' +
-                      '<span class="spec-hub-badge" style="color:' + pkCol + ';border-color:' + pk.accent + '66;">' + (pk.hasWearable ? "Com Pulseira H59" : "100% Celular") + '</span>' +
+                      '<span class="spec-hub-badge" style="color:' + pkCol + ';border-color:' + pkCol + '66;">' + (pk.hasWearable ? "Com Pulseira H59" : "100% Celular") + '</span>' +
                       '<strong>' + esc(pk.label) + '</strong>' +
                       '<small>' + pk.focusedPages.length + ' abas focadas · /' + esc(pk.slug) + '</small>' +
                     '</button>'
