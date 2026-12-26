@@ -1,0 +1,647 @@
+/* ==================== ENCORPEI GLOBAL STANDARD v27.0 (CLINICAL SUITE) ==================== */
+/* Uses only theme tokens from styles.css for seamless Dark Obsidian & Light Porcelana Champagne */
+
+.cs-section {
+  background: var(--bg-surface-grad);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  margin-top: 14px;
+  min-width: 0;
+}
+
+.cs-section-compact {
+  padding: 13px 14px;
+  margin-top: 12px;
+}
+
+.cs-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.cs-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.cs-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.cs-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 2px 0 0;
+  line-height: 1.42;
+}
+
+.cs-badge-us {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-gold);
+  white-space: nowrap;
+}
+
+.cs-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cs-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-kpi-pill {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.cs-kpi-pill span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cs-kpi-pill strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--text-primary);
+}
+
+.cs-action-row {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* 8 BODY SYSTEM SCORES (SUPERPOWER / FUNCTION HEALTH) */
+.cs-systems-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-sys-card {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.cs-sys-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-gold);
+}
+
+.cs-sys-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cs-sys-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cs-sys-score {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.cs-sys-score.is-ok { color: var(--ok); }
+.cs-sys-score.is-warn { color: var(--warn); }
+.cs-sys-score.is-alert { color: var(--alert); }
+
+.cs-sys-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--progress-track);
+  overflow: hidden;
+}
+
+.cs-sys-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.cs-sys-bar > span.is-ok { background: var(--ok); }
+.cs-sys-bar > span.is-warn { background: var(--warn); }
+.cs-sys-bar > span.is-alert { background: var(--alert); }
+
+.cs-sys-note {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* HALO PRE-VISIT COPILOT 30D (HEADS UP HEALTH) */
+.cs-halo-card {
+  background: var(--ai-bg);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 12px;
+}
+
+.cs-halo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cs-halo-col {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.cs-halo-col.is-up { border-left: 3px solid var(--ok); }
+.cs-halo-col.is-warn { border-left: 3px solid var(--warn); }
+.cs-halo-col.is-info { border-left: 3px solid var(--accent); }
+
+.cs-halo-col strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.cs-halo-col ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.cs-halo-col li {
+  margin-bottom: 3px;
+}
+
+/* PRIVATE LAB AI CHAT (FUNCTION HEALTH) */
+.cs-chat-box {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-chat-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cs-prompt-chip {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out), background 150ms var(--ease-out);
+}
+
+.cs-prompt-chip:hover {
+  border-color: var(--border-gold);
+  background: var(--accent-soft);
+}
+
+.cs-chat-messages {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.cs-chat-bubble {
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  max-width: 92%;
+}
+
+.cs-chat-bubble.is-user {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-gold);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.cs-chat-bubble.is-ai {
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.cs-chat-bubble.is-ai strong {
+  color: var(--text-primary);
+}
+
+.cs-chat-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-chat-form .input {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* WHOOP UNITE SQUAD BOARD */
+.cs-squad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-squad-lane {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-squad-lane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cs-squad-card {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+.cs-squad-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-gold);
+}
+
+.cs-squad-card.is-green { border-left: 3px solid var(--ok); }
+.cs-squad-card.is-yellow { border-left: 3px solid var(--warn); }
+.cs-squad-card.is-red { border-left: 3px solid var(--alert); }
+
+/* MUSCLE DEFENSE (NOOM MED) */
+.cs-muscle-shield {
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cs-muscle-shield.is-alert {
+  border-color: var(--alert);
+  background: var(--alert-soft);
+}
+
+.cs-muscle-shield.is-ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+/* STRUCTURED MEAL PLAN & SWAPS (NUTRICIONISTA) */
+.cs-meal-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-plan-card {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-swap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.cs-swap-chip {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.cs-shop-aisle {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+/* VIDEO LIBRARY & POST-OP MILESTONES */
+.cs-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-video-card {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-milestone-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.cs-milestone-step {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.cs-milestone-step strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.cs-milestone-step.is-done {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.cs-milestone-step.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* CONFIDENTIAL MENTAL HEALTH VAULTS (CFP / CFM) */
+.cs-vault-card {
+  background: var(--bg-surface-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-vault-card.is-unlocked {
+  border-style: solid;
+  border-color: var(--border-gold);
+}
+
+/* SOAP & RX PREVIEW */
+.cs-soap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cs-rx-preview {
+  background: #FFFFFF;
+  color: #101B29;
+  border: 1px solid #D9D2C4;
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.cs-rx-preview h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  color: #101B29;
+}
+
+/* JOURNEY BANNER */
+.cs-journey-strip {
+  background: var(--session-bg);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  margin: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cs-journey-prog {
+  flex: 1;
+  min-width: 210px;
+}
+
+/* WEARABLE HUB */
+.cs-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cs-hub-card {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cs-hub-card.is-connected {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+/* COMMERCIAL TIER LADDER */
+.cs-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-tier-card {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-tier-card.is-active {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
+
+.cs-tier-price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* LIGHT MODE POLISH */
+[data-theme="light"] .cs-halo-card {
+  background: linear-gradient(155deg, #FFFDF8 0%, #F4ECE0 100%);
+}
+
+[data-theme="light"] .cs-chat-bubble.is-ai {
+  background: #FFFFFF;
+  color: #243345;
+}
+
+[data-theme="light"] .cs-squad-card {
+  background: #FFFFFF;
+}
+
+[data-theme="light"] .cs-sys-card,
+[data-theme="light"] .cs-plan-card,
+[data-theme="light"] .cs-video-card,
+[data-theme="light"] .cs-hub-card,
+[data-theme="light"] .cs-tier-card,
+[data-theme="light"] .cs-kpi-pill {
+  background: #FFFFFF;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .cs-systems-grid,
+  .cs-hub-grid,
+  .cs-tier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs-video-grid,
+  .cs-halo-grid,
+  .cs-squad-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .cs-grid-2,
+  .cs-grid-3,
+  .cs-grid-4,
+  .cs-meal-plan-grid,
+  .cs-soap-grid,
+  .cs-systems-grid,
+  .cs-hub-grid,
+  .cs-tier-grid {
+    grid-template-columns: 1fr;
+  }
+  .cs-milestone-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs-section {
+    padding: 13px;
+  }
+  .cs-chat-bubble {
+    max-width: 100%;
+  }
+}

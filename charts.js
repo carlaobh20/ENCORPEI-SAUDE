@@ -853,6 +853,248 @@
     );
   }
 
+  function renderMrpaDualChart(mrpa7d) {
+    var p = themePalette();
+    var rows = Array.isArray(mrpa7d) && mrpa7d.length ? mrpa7d : [
+      { day: "Seg", amSys: 124, amDia: 79, pmSys: 122, pmDia: 78 },
+      { day: "Ter", amSys: 122, amDia: 78, pmSys: 120, pmDia: 77 },
+      { day: "Qua", amSys: 125, amDia: 80, pmSys: 121, pmDia: 77 },
+      { day: "Qui", amSys: 121, amDia: 77, pmSys: 119, pmDia: 76 },
+      { day: "Sex", amSys: 123, amDia: 79, pmSys: 121, pmDia: 78 },
+      { day: "Sab", amSys: 120, amDia: 76, pmSys: 118, pmDia: 75 },
+      { day: "Dom", amSys: 122, amDia: 78, pmSys: 120, pmDia: 77 }
+    ];
+    var width = 560, height = 198, padL = 42, padR = 16, padT = 30, padB = 30;
+    var innerW = width - padL - padR, innerH = height - padT - padB;
+    var vals = [70, 130];
+    rows.forEach(function (r) { vals.push(r.amSys, r.pmSys, r.amDia, r.pmDia); });
+    var minV = Math.max(55, Math.min.apply(null, vals) - 8);
+    var maxV = Math.max.apply(null, vals) + 10;
+    function xFor(i) { return rows.length <= 1 ? padL + innerW / 2 : padL + (i / (rows.length - 1)) * innerW; }
+    function yFor(v) { return padT + (1 - (v - minV) / (maxV - minV)) * innerH; }
+
+    var gridSvg = "";
+    for (var g = 0; g <= 3; g++) {
+      var gv = minV + ((maxV - minV) * g) / 3, gy = yFor(gv);
+      gridSvg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (width - padR) + '" y2="' + gy.toFixed(1) + '" stroke="' + p.grid + '" stroke-dasharray="3 4"></line>' +
+        '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" fill="' + p.axisText + '">' + Math.round(gv) + '</text>';
+    }
+    var yTargetTop = yFor(Math.min(130, maxV)), yTargetBot = yFor(Math.max(80, minV));
+    var targetBand = yTargetBot > yTargetTop
+      ? '<rect x="' + padL + '" y="' + yTargetTop.toFixed(1) + '" width="' + innerW + '" height="' + (yTargetBot - yTargetTop).toFixed(1) + '" fill="' + p.ok + '" opacity="0.10" rx="4"></rect>' +
+        '<line x1="' + padL + '" y1="' + yTargetTop.toFixed(1) + '" x2="' + (width - padR) + '" y2="' + yTargetTop.toFixed(1) + '" stroke="' + p.ok + '" stroke-width="1.2" stroke-dasharray="4 4"></line>'
+      : "";
+    var amSysPts = rows.map(function (r, i) { return { x: xFor(i), y: yFor(r.amSys), label: r.day, v: r.amSys + "x" + r.amDia }; });
+    var pmSysPts = rows.map(function (r, i) { return { x: xFor(i), y: yFor(r.pmSys), label: r.day, v: r.pmSys + "x" + r.pmDia }; });
+    var amDiaPts = rows.map(function (r, i) { return { x: xFor(i), y: yFor(r.amDia) }; });
+    var pmDiaPts = rows.map(function (r, i) { return { x: xFor(i), y: yFor(r.pmDia) }; });
+    var legend = '<g font-family="Inter, sans-serif" font-size="10.5" font-weight="600">' +
+      '<circle cx="' + (padL + 6) + '" cy="12" r="3.5" fill="' + p.gold + '"></circle><text x="' + (padL + 14) + '" y="15.5" fill="' + p.valueText + '">Manhã (PAS/PAD)</text>' +
+      '<circle cx="' + (padL + 132) + '" cy="12" r="3.5" fill="' + p.info + '"></circle><text x="' + (padL + 140) + '" y="15.5" fill="' + p.info + '">Noite (PAS/PAD)</text>' +
+      '<rect x="' + (width - 150) + '" y="7" width="10" height="10" rx="2" fill="' + p.ok + '" opacity="0.28"></rect><text x="' + (width - 135) + '" y="15.5" fill="' + p.ok + '">Alvo &lt; 130/80</text>' +
+      '</g>';
+    var nodes = rows.map(function (r, i) {
+      var x = xFor(i);
+      return '<text x="' + x.toFixed(1) + '" y="' + (height - 8) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="' + p.axisText + '">' + esc(r.day) + '</text>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + amSysPts[i].y.toFixed(1) + '" r="3.8" fill="' + p.nodeFill + '" stroke="' + p.gold + '" stroke-width="2.2"></circle>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + pmSysPts[i].y.toFixed(1) + '" r="3.8" fill="' + p.nodeFill + '" stroke="' + p.info + '" stroke-width="2.2"></circle>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + amDiaPts[i].y.toFixed(1) + '" r="2.8" fill="' + p.gold + '" opacity="0.72"></circle>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + pmDiaPts[i].y.toFixed(1) + '" r="2.8" fill="' + p.info + '" opacity="0.72"></circle>' +
+        '<rect class="svg-hit" x="' + (x - 20).toFixed(1) + '" y="' + padT + '" width="40" height="' + innerH + '" fill="transparent" data-tip-title="' + esc(r.day + " · MRPA 7 dias") + '" data-tip-value="' + r.amSys + "x" + r.amDia + " / " + r.pmSys + "x" + r.pmDia + '" data-tip-sub="Manhã: ' + r.amSys + "x" + r.amDia + " · Noite: " + r.pmSys + "x" + r.pmDia + ' mmHg"></rect>';
+    }).join("");
+    return '<svg viewBox="0 0 ' + width + ' ' + height + '" width="100%" style="display:block;height:auto;" role="img" aria-label="Curva MRPA 7 dias manhã versus noite">' +
+      legend + gridSvg + targetBand +
+      '<path d="' + buildSmoothPath(amSysPts) + '" fill="none" stroke="' + p.gold + '" stroke-width="2.4" stroke-linecap="round"></path>' +
+      '<path d="' + buildSmoothPath(pmSysPts) + '" fill="none" stroke="' + p.info + '" stroke-width="2.4" stroke-linecap="round"></path>' +
+      '<path d="' + buildSmoothPath(amDiaPts) + '" fill="none" stroke="' + p.gold + '" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7"></path>' +
+      '<path d="' + buildSmoothPath(pmDiaPts) + '" fill="none" stroke="' + p.info + '" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7"></path>' +
+      nodes + '</svg>';
+  }
+
+  function renderGlp1TitrationChart(weeks) {
+    var p = themePalette();
+    var list = Array.isArray(weeks) && weeks.length ? weeks : [
+      { wk: "S1", dose: 0.25, gi: 1, weight: 88.2 },
+      { wk: "S2", dose: 0.25, gi: 1, weight: 87.6 },
+      { wk: "S4", dose: 0.5, gi: 2, weight: 86.1 },
+      { wk: "S6", dose: 0.5, gi: 1, weight: 84.8 },
+      { wk: "S8", dose: 0.5, gi: 1, weight: 83.4 },
+      { wk: "S10", dose: 0.5, gi: 1, weight: 82.4 }
+    ];
+    var width = 560, height = 196, padL = 40, padR = 38, padT = 30, padB = 30;
+    var innerW = width - padL - padR, innerH = height - padT - padB;
+    var maxDose = Math.max(1.0, Math.max.apply(null, list.map(function (w) { return Number(w.dose) || 0; })) * 1.25);
+    var slotW = innerW / Math.max(1, list.length);
+    var barW = Math.min(28, slotW * 0.44);
+    function xFor(i) { return padL + slotW * i + slotW / 2; }
+    function yDose(d) { return padT + (1 - (d / maxDose)) * innerH; }
+    function yGi(g) { return padT + (1 - (Math.min(5, Math.max(0, g)) / 5)) * innerH; }
+
+    var gridSvg = "";
+    for (var k = 0; k <= 3; k++) {
+      var gy = padT + (innerH * k) / 3;
+      var dLbl = (maxDose * (1 - k / 3)).toFixed(maxDose > 3 ? 1 : 2);
+      var gLbl = Math.round(5 * (1 - k / 3));
+      gridSvg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (width - padR) + '" y2="' + gy.toFixed(1) + '" stroke="' + p.grid + '" stroke-dasharray="3 4"></line>' +
+        '<text x="' + (padL - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="' + p.gold + '">' + dLbl + '</text>' +
+        '<text x="' + (width - padR + 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="start" font-family="Inter, sans-serif" font-size="10" fill="' + p.warn + '">' + gLbl + '/5</text>';
+    }
+    var stepD = "";
+    list.forEach(function (item, i) {
+      var x = xFor(i), y = yDose(Number(item.dose) || 0);
+      if (i === 0) stepD += "M" + (x - slotW * 0.35).toFixed(1) + " " + y.toFixed(1) + " L" + x.toFixed(1) + " " + y.toFixed(1);
+      else stepD += " L" + x.toFixed(1) + " " + yDose(Number(list[i - 1].dose) || 0).toFixed(1) + " L" + x.toFixed(1) + " " + y.toFixed(1);
+      if (i === list.length - 1) stepD += " L" + (x + slotW * 0.35).toFixed(1) + " " + y.toFixed(1);
+    });
+    var barsSvg = list.map(function (item, i) {
+      var x = xFor(i), gVal = Number(item.gi) || 0, y = yGi(gVal);
+      var barH = Math.max(4, padT + innerH - y);
+      var col = gVal >= 3 ? p.alert : (gVal === 2 ? p.warn : p.ok);
+      return '<rect x="' + (x - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + barH.toFixed(1) + '" rx="5" fill="' + col + '" opacity="0.34" stroke="' + col + '" stroke-width="1"></rect>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + yDose(Number(item.dose) || 0).toFixed(1) + '" r="4" fill="' + p.nodeFill + '" stroke="' + p.gold + '" stroke-width="2.2"></circle>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (height - 8) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="' + p.axisText + '">' + esc(item.wk) + '</text>' +
+        '<rect class="svg-hit" x="' + (x - slotW / 2).toFixed(1) + '" y="' + padT + '" width="' + slotW.toFixed(1) + '" height="' + innerH + '" fill="transparent" data-tip-title="' + esc(item.wk + " · Dose GLP-1") + '" data-tip-value="' + item.dose + ' mg" data-tip-sub="Efeito GI: ' + gVal + '/5 · Peso: ' + item.weight + ' kg"></rect>';
+    }).join("");
+    var legend = '<g font-family="Inter, sans-serif" font-size="10.5" font-weight="600">' +
+      '<line x1="' + padL + '" y1="12" x2="' + (padL + 16) + '" y2="12" stroke="' + p.gold + '" stroke-width="2.5"></line><text x="' + (padL + 22) + '" y="15.5" fill="' + p.valueText + '">Dose GLP-1 (mg)</text>' +
+      '<rect x="' + (padL + 132) + '" y="7" width="10" height="10" rx="2" fill="' + p.warn + '" opacity="0.5"></rect><text x="' + (padL + 148) + '" y="15.5" fill="' + p.warn + '">Efeitos GI (0 a 5)</text>' +
+      '</g>';
+    return '<svg viewBox="0 0 ' + width + ' ' + height + '" width="100%" style="display:block;height:auto;" role="img" aria-label="Curva de titulação GLP-1 versus efeitos gastrointestinais">' +
+      legend + gridSvg + barsSvg + '<path d="' + stepD + '" fill="none" stroke="' + p.gold + '" stroke-width="2.5" stroke-linejoin="round"></path></svg>';
+  }
+
+  function renderCgmTirBar(tir) {
+    var p = themePalette();
+    var t = tir || { low: 2, tight: 68, target: 22, high: 8, gmi: 5.5, cv: 21 };
+    var segs = [
+      { label: "< 70", pct: t.low, col: p.alert },
+      { label: "70 a 140", pct: t.tight, col: p.ok },
+      { label: "140 a 180", pct: t.target, col: p.info },
+      { label: "> 180", pct: t.high, col: p.warn }
+    ];
+    var totalTir = (t.tight || 0) + (t.target || 0);
+    return (
+      '<div class="cs-tir-wrap">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+          '<strong style="font-size:0.9rem;">Tempo no Alvo (TIR 70 a 180 mg/dL): <span class="delta-up tabular">' + totalTir + '%</span></strong>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;">' +
+            '<span class="status-cell status-ok tabular">GMI ' + t.gmi + '%</span>' +
+            '<span class="status-cell status-info tabular">CV ' + t.cv + '%</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;height:16px;border-radius:999px;overflow:hidden;gap:2px;background:' + p.track + ';">' +
+          segs.map(function (s) {
+            return s.pct > 0 ? '<div style="width:' + s.pct + '%;background:' + s.col + ';" title="' + esc(s.label) + ': ' + s.pct + '%"></div>' : "";
+          }).join("") +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--text-secondary);">' +
+          segs.map(function (s) {
+            return '<span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:' + s.col + ';margin-right:5px;"></span><strong>' + esc(s.label) + '</strong> ' + s.pct + '%</span>';
+          }).join("") +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderRadarChart(axes, opts) {
+    opts = opts || {};
+    var p = themePalette();
+    var list = Array.isArray(axes) && axes.length >= 3 ? axes : [
+      { label: "Metabólico", value: 84 },
+      { label: "Cardio", value: 78 },
+      { label: "Músculo", value: 88 },
+      { label: "Sono/HRV", value: 82 },
+      { label: "Inflam.", value: 90 }
+    ];
+    var size = opts.size || 336, cx = size / 2, cy = size / 2, R = size * 0.265, n = list.length;
+    var accent = opts.color || p.gold;
+    function pt(i, ratio) {
+      var ang = (-Math.PI / 2) + (i * 2 * Math.PI / n);
+      return { x: cx + Math.cos(ang) * R * ratio, y: cy + Math.sin(ang) * R * ratio };
+    }
+    var ringsSvg = [0.25, 0.5, 0.75, 1].map(function (rr) {
+      var poly = list.map(function (_, i) { var q = pt(i, rr); return q.x.toFixed(1) + "," + q.y.toFixed(1); }).join(" ");
+      return '<polygon points="' + poly + '" fill="none" stroke="' + p.grid + '" stroke-width="1"></polygon>';
+    }).join("");
+    var spokesSvg = list.map(function (_, i) {
+      var q = pt(i, 1);
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + q.x.toFixed(1) + '" y2="' + q.y.toFixed(1) + '" stroke="' + p.grid + '" stroke-width="1"></line>';
+    }).join("");
+    var dataPoly = list.map(function (ax, i) {
+      var q = pt(i, Math.max(0.08, Math.min(1, (Number(ax.value) || 0) / 100)));
+      return q.x.toFixed(1) + "," + q.y.toFixed(1);
+    }).join(" ");
+    var dotsAndLabels = list.map(function (ax, i) {
+      var val = Math.max(0, Math.min(100, Math.round(Number(ax.value) || 0)));
+      var q = pt(i, Math.max(0.08, val / 100));
+      var lbl = pt(i, 1.24);
+      var anchor = lbl.x < cx - 18 ? "end" : (lbl.x > cx + 18 ? "start" : "middle");
+      return '<circle cx="' + q.x.toFixed(1) + '" cy="' + q.y.toFixed(1) + '" r="4.2" fill="' + p.nodeFill + '" stroke="' + accent + '" stroke-width="2.4" class="svg-hit" data-tip-title="' + esc(ax.label) + '" data-tip-value="' + val + ' / 100" data-tip-sub="Pilar de desempenho"></circle>' +
+        '<text x="' + lbl.x.toFixed(1) + '" y="' + (lbl.y - 2).toFixed(1) + '" text-anchor="' + anchor + '" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="' + p.valueText + '">' + esc(ax.label) + '</text>' +
+        '<text x="' + lbl.x.toFixed(1) + '" y="' + (lbl.y + 11).toFixed(1) + '" text-anchor="' + anchor + '" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="' + accent + '">' + val + '</text>';
+    }).join("");
+    return '<svg viewBox="0 0 ' + size + ' ' + size + '" width="100%" style="display:block;max-width:' + size + 'px;margin:0 auto;height:auto;overflow:visible;" role="img" aria-label="Radar de pilares">' +
+      ringsSvg + spokesSvg +
+      '<polygon points="' + dataPoly + '" fill="' + accent + '" fill-opacity="0.22" stroke="' + accent + '" stroke-width="2.2" stroke-linejoin="round"></polygon>' +
+      dotsAndLabels + '</svg>';
+  }
+
+  function renderErgospirometryChart(ergo) {
+    var p = themePalette();
+    var e = ergo || { vo2Max: 58.4, vt1Hr: 148, vt2Hr: 171, maxHr: 186, points: null };
+    var pts = Array.isArray(e.points) && e.points.length ? e.points : [
+      { min: 0, vo2: 12, vco2: 10, hr: 72 },
+      { min: 3, vo2: 26, vco2: 22, hr: 118 },
+      { min: 6, vo2: 36, vco2: 33, hr: 148 },
+      { min: 9, vo2: 47, vco2: 48, hr: 171 },
+      { min: 11, vo2: 55, vco2: 61, hr: 182 },
+      { min: 12, vo2: e.vo2Max || 58.4, vco2: Number(((e.vo2Max || 58.4) * 1.14).toFixed(1)), hr: e.maxHr || 186 }
+    ];
+    var width = 560, height = 204, padL = 44, padR = 16, padT = 30, padB = 30;
+    var innerW = width - padL - padR, innerH = height - padT - padB;
+    var maxMin = Math.max.apply(null, pts.map(function (pt) { return pt.min; })) || 12;
+    var maxY = Math.ceil((Math.max.apply(null, pts.map(function (pt) { return Math.max(pt.vo2, pt.vco2); })) + 6) / 10) * 10;
+    function xFor(m) { return padL + (m / maxMin) * innerW; }
+    function yFor(v) { return padT + (1 - v / maxY) * innerH; }
+
+    var vt1Pt = pts[2] || pts[0];
+    var vt2Pt = pts[3] || pts[pts.length - 1];
+    var xVt1 = xFor(vt1Pt.min), xVt2 = xFor(vt2Pt.min);
+    var gridSvg = "";
+    for (var g = 0; g <= 3; g++) {
+      var gv = (maxY * g) / 3, gy = yFor(gv);
+      gridSvg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (width - padR) + '" y2="' + gy.toFixed(1) + '" stroke="' + p.grid + '" stroke-dasharray="3 4"></line>' +
+        '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" fill="' + p.axisText + '">' + Math.round(gv) + '</text>';
+    }
+    var zoneBands =
+      '<rect x="' + padL + '" y="' + padT + '" width="' + (xVt1 - padL).toFixed(1) + '" height="' + innerH + '" fill="' + p.ok + '" opacity="0.06"></rect>' +
+      '<rect x="' + xVt1.toFixed(1) + '" y="' + padT + '" width="' + (xVt2 - xVt1).toFixed(1) + '" height="' + innerH + '" fill="' + p.gold + '" opacity="0.07"></rect>' +
+      '<rect x="' + xVt2.toFixed(1) + '" y="' + padT + '" width="' + (width - padR - xVt2).toFixed(1) + '" height="' + innerH + '" fill="' + p.alert + '" opacity="0.07"></rect>' +
+      '<line x1="' + xVt1.toFixed(1) + '" y1="' + padT + '" x2="' + xVt1.toFixed(1) + '" y2="' + (padT + innerH) + '" stroke="' + p.ok + '" stroke-width="1.3" stroke-dasharray="4 3"></line>' +
+      '<line x1="' + xVt2.toFixed(1) + '" y1="' + padT + '" x2="' + xVt2.toFixed(1) + '" y2="' + (padT + innerH) + '" stroke="' + p.alert + '" stroke-width="1.3" stroke-dasharray="4 3"></line>' +
+      '<text x="' + xVt1.toFixed(1) + '" y="' + (padT + 12) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="' + p.ok + '">VT1 · ' + e.vt1Hr + ' bpm</text>' +
+      '<text x="' + xVt2.toFixed(1) + '" y="' + (padT + 12) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="' + p.alert + '">VT2 · ' + e.vt2Hr + ' bpm</text>';
+    var vo2Coords = pts.map(function (pt) { return { x: xFor(pt.min), y: yFor(pt.vo2) }; });
+    var vco2Coords = pts.map(function (pt) { return { x: xFor(pt.min), y: yFor(pt.vco2) }; });
+    var legend = '<g font-family="Inter, sans-serif" font-size="10.5" font-weight="600">' +
+      '<line x1="' + padL + '" y1="12" x2="' + (padL + 16) + '" y2="12" stroke="' + p.info + '" stroke-width="2.6"></line><text x="' + (padL + 22) + '" y="15.5" fill="' + p.valueText + '">VO₂ (mL/kg/min)</text>' +
+      '<line x1="' + (padL + 140) + '" y1="12" x2="' + (padL + 156) + '" y2="12" stroke="' + p.warn + '" stroke-width="2.4" stroke-dasharray="4 3"></line><text x="' + (padL + 162) + '" y="15.5" fill="' + p.warn + '">VCO₂ (mL/kg/min)</text>' +
+      '<text x="' + (width - padR) + '" y="15.5" text-anchor="end" fill="' + p.gold + '">VO₂ max: ' + e.vo2Max + '</text>' +
+      '</g>';
+    var dots = pts.map(function (pt) {
+      var x = xFor(pt.min);
+      return '<text x="' + x.toFixed(1) + '" y="' + (height - 8) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="' + p.axisText + '">' + pt.min + 'm</text>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + yFor(pt.vo2).toFixed(1) + '" r="3.6" fill="' + p.nodeFill + '" stroke="' + p.info + '" stroke-width="2.2"></circle>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + yFor(pt.vco2).toFixed(1) + '" r="3.2" fill="' + p.nodeFill + '" stroke="' + p.warn + '" stroke-width="2"></circle>' +
+        '<rect class="svg-hit" x="' + (x - 18).toFixed(1) + '" y="' + padT + '" width="36" height="' + innerH + '" fill="transparent" data-tip-title="Min ' + pt.min + ' · ' + pt.hr + ' bpm" data-tip-value="VO₂ ' + pt.vo2 + ' · VCO₂ ' + pt.vco2 + '" data-tip-sub="RER: ' + (pt.vo2 ? (pt.vco2 / pt.vo2).toFixed(2) : "1.00") + '"></rect>';
+    }).join("");
+    return '<svg viewBox="0 0 ' + width + ' ' + height + '" width="100%" style="display:block;height:auto;" role="img" aria-label="Curva de ergoespirometria VO2 e CO2">' +
+      legend + gridSvg + zoneBands +
+      '<path d="' + buildSmoothPath(vo2Coords) + '" fill="none" stroke="' + p.info + '" stroke-width="2.6" stroke-linecap="round"></path>' +
+      '<path d="' + buildSmoothPath(vco2Coords) + '" fill="none" stroke="' + p.warn + '" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round"></path>' +
+      dots + '</svg>';
+  }
+
   window.EncorpeiCharts = {
     renderReadinessRing: renderReadinessRing,
     renderEcgStrip: renderEcgStrip,
@@ -874,6 +1116,11 @@
     renderHumanBody360: renderHumanBody360,
     renderDailyCaloriesChart: renderDailyCaloriesChart,
     renderFastingMetabolicPulse: renderFastingMetabolicPulse,
-    renderPhysioExerciseDemoSvg: renderPhysioExerciseDemoSvg
+    renderPhysioExerciseDemoSvg: renderPhysioExerciseDemoSvg,
+    renderMrpaDualChart: renderMrpaDualChart,
+    renderGlp1TitrationChart: renderGlp1TitrationChart,
+    renderCgmTirBar: renderCgmTirBar,
+    renderRadarChart: renderRadarChart,
+    renderErgospirometryChart: renderErgospirometryChart
   };
 })();

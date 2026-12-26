@@ -1318,7 +1318,8 @@
             );
           }).join("") +
         '</div>' +
-      '</section>'
+      '</section>' +
+      (window.EncorpeiClinical ? window.EncorpeiClinical.renderBodySystemScores(s) : '')
     );
   }
 
@@ -1725,7 +1726,8 @@
             '<button type="submit" class="btn btn-primary">Adicionar exercício ao tratamento</button>' +
           '</form>' +
         '</section>' +
-      '</div>'
+      '</div>' +
+      (window.EncorpeiClinical ? window.EncorpeiClinical.renderPatientPhysioEnhancement(s) : '')
     );
   }
 
@@ -1768,7 +1770,8 @@
         '<section class="surface"><div class="section-head"><h2 class="section-title">Medidas de pressão no alvo vs. estimativa óptica</h2><span class="status-cell status-ok">' + mrpa.pct + '% no alvo (n=' + mrpa.count + ')</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Data</th><th>Pressão</th><th>Origem</th><th>Validação</th></tr></thead><tbody>' +
           w.bpReadings.slice(0, 4).map(function (r) { var est = r.validationStatus === "estimated"; return '<tr><td>' + esc(r.date) + '</td><td style="font-weight:700;">' + r.sys + 'x' + r.dia + '</td><td>' + esc(r.source) + '</td><td><span class="status-cell ' + (est ? "status-warn" : "status-ok") + '">' + (est ? "Estimativa" : "Validado") + '</span></td></tr>'; }).join("") +
         '</tbody></table></div></section>' +
-      '</div>'
+      '</div>' +
+      (window.EncorpeiClinical ? window.EncorpeiClinical.renderOpenWearableHub(Data.state) : '')
     );
   }
 
@@ -1915,7 +1918,8 @@
             '</div>' +
           '</section>' +
         '</div>' +
-      '</div>'
+      '</div>' +
+      (window.EncorpeiClinical ? window.EncorpeiClinical.renderPatientMealPlanAndShop(s) : '')
     );
   }
 
@@ -2135,7 +2139,8 @@
         actionsHtml: '<div class="segmented" role="tablist" aria-label="Modo de visualização dos treinos"><button type="button" class="segmented-btn ' + (viewMode === "dia" ? "is-active" : "") + '" data-action="set-workout-view" data-value="dia">Treino do dia</button><button type="button" class="segmented-btn ' + (viewMode === "semana" ? "is-active" : "") + '" data-action="set-workout-view" data-value="semana">Semana</button></div>'
       }) +
       weekBoardHtml +
-      daySheetHtml
+      daySheetHtml +
+      (window.EncorpeiClinical ? window.EncorpeiClinical.renderPatientTrainingEnhancement(s) : '')
     );
   }
 
@@ -2282,7 +2287,8 @@
         '<section class="surface"><div class="section-head"><div><h2 class="section-title">' + esc(selected.name) + '</h2><div class="section-meta">' + esc(selEval.trend) + ' (' + selSign + selEval.pct.toFixed(0) + '% vs. ' + esc(selEval.previous.date) + ') · Alvo clínico definido por ' + esc(selected.doctorOwner) + ' (somente leitura)</div></div><span class="status-cell status-' + selEval.statusCode + '">' + esc(selEval.statusLabel) + '</span></div>' + Charts.renderRangeGauge(selected) + Charts.renderLabPremiumChart(selected) +
           '<div class="grid-3" style="gap:8px;margin-top:10px;"><div class="surface-tint"><div class="metric-label">HOMA-IR</div><div class="metric-value tabular delta-up" style="font-size:1.1rem;">' + idx.homaIr + '</div></div><div class="surface-tint"><div class="metric-label">TG / HDL</div><div class="metric-value tabular delta-up" style="font-size:1.1rem;">' + idx.tgHdl + '</div></div><div class="surface-tint"><div class="metric-label">Padrão Lab</div><div class="metric-value tabular" style="font-size:1rem;">' + esc(Data.formatRange(selected.labMin, selected.labMax, "")) + '</div></div></div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;"><span class="section-meta">Apenas seu médico altera alvos clínicos.</span><button type="button" class="btn btn-subtle btn-sm" data-action="request-target-review" data-id="' + selected.id + '">Solicitar revisão ao médico</button></div></section>' +
-      '</div>'
+      '</div>' +
+      (window.EncorpeiClinical ? window.EncorpeiClinical.renderLabAiChatAndNotes(s) : '')
     );
   }
 
@@ -2403,7 +2409,8 @@
             return '<div class="list-row" style="align-items:flex-start;gap:8px;"><div style="flex:1;min-width:0;"><div><strong>' + esc(a.patientName) + '</strong> <span class="section-meta">· ' + catLbl + '</span></div><div class="section-meta">' + esc(a.title) + '</div><div style="margin-top:4px;"><span class="status-cell ' + st.cls + '">' + st.label + '</span></div></div>' + (st.next ? '<button type="button" class="btn btn-secondary btn-sm" data-action="advance-alert-stage" data-id="' + a.id + '">' + st.btn + '</button>' : '') + '</div>';
           }).join("") +
         '</div></section>' +
-      '</div>'
+      '</div>' +
+      (window.EncorpeiClinical ? window.EncorpeiClinical.renderWhoopUniteSquadBoard(s) : '')
     );
   }
 
@@ -2615,9 +2622,11 @@
   }
 
   function renderProProntuario() {
-    var s = Data.state, p = s.patient, spec = s.ui.proSpecialty, rbac = Data.SPECIALTY_RBAC[spec];
+    var s = Data.state, spec = s.ui.proSpecialty, rbac = Data.SPECIALTY_RBAC[spec];
+    if (window.EncorpeiClinical) window.EncorpeiClinical.ensureSelectedPatientLoaded(s);
+    var p = s.patient;
     var selectedPt = s.portfolio.find(function (x) { return x.id === s.ui.proSelectedPatientId; }) || s.portfolio[0];
-    var isLive = selectedPt.isLiveSynced, totals = Data.computeNutritionTotals(s), proj = Data.computeWeightGoalProjection(p);
+    var isLive = true, totals = Data.computeNutritionTotals(s), proj = Data.computeWeightGoalProjection(p);
 
     // Guarantee current tab belongs to specialty's allowedTabs
     var validTab = rbac.allowedTabs.some(function (t) { return t.id === s.ui.proRecordTab; });
@@ -2668,8 +2677,11 @@
       bodyHtml = '<section class="surface"><div class="section-head"><h2 class="section-title">Mural Multidisciplinar (Care Team)</h2></div><div class="list-stack" style="margin-bottom:10px;">' + p.careTeamNotes.map(function (n) { return '<div class="list-row"><div><strong class="text-gold">' + esc(n.author) + '</strong> <span class="section-meta">· ' + esc(n.date) + '</span><div>' + esc(n.text) + '</div></div></div>'; }).join("") + '</div><form id="care-note-form" style="display:flex;gap:8px;"><input type="text" id="care-note-input" class="input" style="flex:1;" placeholder="Publicar nota interdisciplinar..."><button type="submit" class="btn btn-primary btn-sm">Publicar</button></form></section>';
     }
 
+    if (window.EncorpeiClinical) bodyHtml += window.EncorpeiClinical.renderSpecialtyTabEnhancement(s, spec, tab);
+    var haloHtml = window.EncorpeiClinical ? window.EncorpeiClinical.renderHaloPreVisitCopilot(s, spec) : "";
     return '<div class="page-header"><div><h1 class="page-title">' + esc(selectedPt.name) + ' · Visão ' + esc(s.specialties[spec].label) + '</h1><p class="page-subtitle">' + selectedPt.age + ' anos · ' + esc(selectedPt.program) + ' · ' + (selectedPt.status === "sem_dados" ? "Sem dados recentes" : "Prontidão " + selectedPt.readiness + "/100") + '</p></div><div class="header-controls"><button type="button" class="btn btn-secondary btn-sm" data-action="open-monthly-report">Resumo do Mês (PDF)</button><select class="select select-compact" id="record-patient-select">' + s.portfolio.map(function (pt) { return '<option value="' + pt.id + '" ' + (pt.id === selectedPt.id ? "selected" : "") + '>' + esc(pt.name) + '</option>'; }).join("") + '</select></div></div>' +
       '<div class="scope-shield"><span><strong>LGPD · Perfil ' + esc(s.specialties[spec].label) + ':</strong> Ocultos automaticamente: ' + esc(rbac.hiddenByLgpd.join(" · ")) + '</span><span class="text-gold">Acesso Auditado</span></div>' +
+      haloHtml +
       (isLive ? '<div class="subtabs">' + tabsHtml + '</div>' : '') + bodyHtml;
   }
 
@@ -2684,7 +2696,8 @@
 
   function renderProProtocolos() {
     var s = Data.state;
-    return '<div class="page-header"><div><h1 class="page-title">Protocolos e Padrões da Clínica</h1></div></div><div class="grid-3">' + s.protocols.map(function (pr) { return '<section class="surface" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><h2 class="section-title">' + esc(pr.name) + '</h2><p class="section-meta" style="margin-top:4px;">' + esc(pr.description) + '</p><div class="divider"></div><div class="list-stack">' + Object.keys(pr.targets).map(function (k) { var mk = s.patient.labs.biomarkers.find(function (b) { return b.id === k; }); var t = pr.targets[k]; return '<div class="list-row" style="padding:5px 0;"><span>' + esc(mk ? mk.name : k) + '</span><strong class="tabular text-gold">' + esc(Data.formatRange(t.min, t.max, mk ? mk.unit : "")) + '</strong></div>'; }).join("") + '</div></div><button type="button" class="btn btn-primary btn-sm" data-action="apply-protocol" data-id="' + pr.id + '">Aplicar a Carlos Eduardo</button></section>'; }).join("") + '</div>';
+    return '<div class="page-header"><div><h1 class="page-title">Protocolos, Jornadas e Padrões da Clínica</h1></div></div><div class="grid-3">' + s.protocols.map(function (pr) { return '<section class="surface" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><h2 class="section-title">' + esc(pr.name) + '</h2><p class="section-meta" style="margin-top:4px;">' + esc(pr.description) + '</p><div class="divider"></div><div class="list-stack">' + Object.keys(pr.targets).map(function (k) { var mk = s.patient.labs.biomarkers.find(function (b) { return b.id === k; }); var t = pr.targets[k]; return '<div class="list-row" style="padding:5px 0;"><span>' + esc(mk ? mk.name : k) + '</span><strong class="tabular text-gold">' + esc(Data.formatRange(t.min, t.max, mk ? mk.unit : "")) + '</strong></div>'; }).join("") + '</div></div><button type="button" class="btn btn-primary btn-sm" data-action="apply-protocol" data-id="' + pr.id + '">Aplicar a ' + esc(s.patient.name.split(" ")[0]) + '</button></section>'; }).join("") + '</div>' +
+      (window.EncorpeiClinical ? window.EncorpeiClinical.renderAutomatedJourneysPro(s) : '');
   }
 
   function renderProClinica() {
@@ -2881,7 +2894,8 @@
         '<div class="surface surface-tight"><div class="metric-label">Pacientes</div><div class="metric-value tabular">' + c.seatsUsed + '/' + c.seatsLimit + '</div><div class="section-meta">27% capacidade</div></div>' +
         '<div class="surface surface-tight"><div class="metric-label">Pulseiras H59</div><div class="metric-value tabular">' + c.h59Allocated + ' ativas</div><div class="section-meta">' + c.h59Stock + ' estoque</div></div>' +
         '<div class="surface surface-tight"><div class="metric-label">Receita programas</div><div class="metric-value tabular delta-up">R$ ' + c.monthlyProgramRevenue.toLocaleString("pt-BR") + '</div><div class="section-meta">ROI 37x</div></div>' +
-      '</div>'
+      '</div>' +
+      (window.EncorpeiClinical ? window.EncorpeiClinical.renderClinicOpsSuite(s) : '')
     );
   }
 
@@ -2947,6 +2961,7 @@
 
   function renderMain() {
     var s = Data.state;
+    if (window.EncorpeiClinical) window.EncorpeiClinical.ensureClinicalState(s);
     applyThemeFromClinic();
     syncPortfolioLivePatient();
 
@@ -3540,7 +3555,7 @@
     }
     else if (action === "open-add-med") { openModal("Adicionar item", '<form id="med-modal-form" style="display:flex;flex-direction:column;gap:10px;"><div class="field-group"><label class="field-label">Nome e dose</label><input type="text" name="name" class="input" required></div><div class="grid-2"><div class="field-group"><label class="field-label">Tipo</label><select name="kind" class="select"><option value="suplemento">Suplemento</option><option value="medicamento">Medicamento</option></select></div><div class="field-group"><label class="field-label">Horário</label><input type="text" name="schedule" class="input" value="Manhã" required></div></div><div class="modal-actions"><button type="button" class="btn btn-subtle" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Salvar</button></div></form>'); }
     else if (action === "simulate-doc-upload") { s.patient.wellbeing.documents.unshift({ id: "doc-" + Date.now(), date: "Hoje", title: "Teste Ergométrico (PDF)", kind: "Cardio", aiSummary: "Capacidade 12,4 METs, resposta fisiológica ao esforço sem alterações isquêmicas." }); Data.save(); renderMain(); showToast("Laudo resumido por IA."); }
-    else if (action === "open-patient-record") { s.ui.proSelectedPatientId = actEl.getAttribute("data-id"); s.ui.proPage = "prontuario"; s.ui.proRecordTab = Data.SPECIALTY_RBAC[s.ui.proSpecialty].allowedTabs[0].id; Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" }); }
+    else if (action === "open-patient-record") { var targetPtId = actEl.getAttribute("data-id"); if (window.EncorpeiClinical) window.EncorpeiClinical.switchActivePatient(s, targetPtId); else s.ui.proSelectedPatientId = targetPtId; s.ui.proPage = "prontuario"; s.ui.proRecordTab = Data.SPECIALTY_RBAC[s.ui.proSpecialty].allowedTabs[0].id; Data.save(); renderMain(); window.scrollTo({ top: 0, behavior: "instant" }); }
     else if (action === "open-specialty-cta") { s.ui.proSelectedPatientId = "pac-carlos"; s.ui.proPage = "prontuario"; s.ui.proRecordTab = Data.SPECIALTY_RBAC[s.ui.proSpecialty].ctaTab; Data.save(); renderMain(); }
     else if (action === "select-builder-day") { s.ui.proBuilderDayKey = actEl.getAttribute("data-day"); Data.save(); renderMain(); }
     else if (action === "builder-remove-ex") { s.patient.workouts.days[s.ui.proBuilderDayKey || "seg"].exercises.splice(Number(actEl.getAttribute("data-index")), 1); Data.save(); renderMain(); showToast("Exercício removido."); }
@@ -3772,7 +3787,7 @@
       return;
     }
     if (t.id === "exercise-prog-select") { s.ui.selectedExerciseId = t.value; Data.save(); renderMain(); return; }
-    if (t.id === "record-patient-select") { s.ui.proSelectedPatientId = t.value; Data.save(); renderMain(); return; }
+    if (t.id === "record-patient-select") { if (window.EncorpeiClinical) window.EncorpeiClinical.switchActivePatient(s, t.value); else s.ui.proSelectedPatientId = t.value; Data.save(); renderMain(); return; }
     if (t.id === "builder-muscle-filter") { s.ui.builderMuscleFilter = t.value; Data.save(); renderMain(); return; }
     if (t.id === "template-apply-select") {
       var tpl = Data.WORKOUT_TEMPLATES[t.value];
@@ -4185,5 +4200,8 @@
   document.getElementById("mobile-sheet-root").addEventListener("click", function (e) { if (e.target.id === "mobile-sheet-root") closeMobileSheet(); });
   window.addEventListener("scroll", updateLandingNavScroll, { passive: true });
 
+  if (window.EncorpeiClinical && window.EncorpeiClinical.init) {
+    window.EncorpeiClinical.init({ renderMain: renderMain, openModal: openModal, closeModal: closeModal, showToast: showToast, esc: esc });
+  }
   renderMain();
 })();
