@@ -1082,36 +1082,38 @@
 
     var heroHtml =
       '<section class="landing-hero-cinema is-with-strip">' +
-        '<div id="hero-cinema-slides" class="hero-cinema-slides" aria-live="off">' + slidesHtml + '</div>' +
-        '<div id="hero-motion-sheen" class="hero-motion-sheen" aria-hidden="true"></div>' +
-        '<canvas id="hero-bio-canvas" class="hero-cinema-canvas" aria-hidden="true"></canvas>' +
-        '<div class="hero-cinema-scrim" aria-hidden="true"></div>' +
+        '<div class="hero-visual-stage">' +
+          '<div id="hero-cinema-slides" class="hero-cinema-slides" aria-live="off">' + slidesHtml + '</div>' +
+          '<div id="hero-motion-sheen" class="hero-motion-sheen" aria-hidden="true"></div>' +
+          '<canvas id="hero-bio-canvas" class="hero-cinema-canvas" aria-hidden="true"></canvas>' +
+          '<div class="hero-cinema-scrim" aria-hidden="true"></div>' +
+          '<div class="hero-live-rail">' +
+            '<div class="hero-live-rail-inner">' +
+              '<div class="hero-live-pulse">' +
+                '<span class="live-dot-ring" aria-hidden="true"></span>' +
+                '<span id="hero-live-status">' + esc(initMeta.label) + '</span>' +
+                '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
+                '<strong id="hero-live-bpm" class="tabular">' + esc(initMeta.metricText) + '</strong>' +
+              '</div>' +
+              '<div id="hero-slide-dots" class="hero-slide-dots" role="tablist" aria-label="Escolher cena de fundo">' + slideBarsHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
         '<div class="hero-cinema-inner">' +
           '<div class="hero-cinema-copy">' +
             '<div class="spec-badge-pill" style="color:' + specAccent + ';border-color:' + specAccent + '66;background:' + pack.soft + ';">' + esc(pack.badge) + '</div>' +
             '<h1 class="hero-cinema-h1">' + content.heroHeadlineHtml + '</h1>' +
             '<p class="hero-cinema-sub">' + esc(content.heroPathLead) + '</p>' +
             '<div class="hero-path-chooser" role="tablist" aria-label="Escolher caminho nesta especialidade">' +
-              '<button type="button" role="tab" aria-selected="' + (journey === "medico" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "medico" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="medico">' + esc(specPathCfg.medico.label) + '</button>' +
-              '<button type="button" role="tab" aria-selected="' + (journey === "profissional" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "profissional" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="profissional">' + esc(specPathCfg.profissional.label) + '</button>' +
-              '<button type="button" role="tab" aria-selected="' + (journey === "sozinho" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "sozinho" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="sozinho">' + esc(specPathCfg.sozinho.label) + '</button>' +
+              '<button type="button" role="tab" aria-selected="' + (journey === "medico" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "medico" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="medico"><span class="hero-path-full">' + esc(specPathCfg.medico.label) + '</span><span class="hero-path-short">Painel</span></button>' +
+              '<button type="button" role="tab" aria-selected="' + (journey === "profissional" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "profissional" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="profissional"><span class="hero-path-full">' + esc(specPathCfg.profissional.label) + '</span><span class="hero-path-short">App Paciente</span></button>' +
+              '<button type="button" role="tab" aria-selected="' + (journey === "sozinho" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "sozinho" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="sozinho"><span class="hero-path-full">' + esc(specPathCfg.sozinho.label) + '</span><span class="hero-path-short">White-Label</span></button>' +
             '</div>' +
             '<p class="hero-path-desc">' + esc(activeSpecPath.desc) + '</p>' +
             '<div class="hero-cinema-cta">' +
               '<button type="button" class="btn btn-primary btn-lg" ' + activeSpecPath.actionAttr + '>' + esc(activeSpecPath.cta) + '</button>' +
               activeSpecPath.auxHtml +
             '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="hero-live-rail">' +
-          '<div class="hero-live-rail-inner">' +
-            '<div class="hero-live-pulse">' +
-              '<span class="live-dot-ring" aria-hidden="true"></span>' +
-              '<span id="hero-live-status">' + esc(initMeta.label) + '</span>' +
-              '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
-              '<strong id="hero-live-bpm" class="tabular">' + esc(initMeta.metricText) + '</strong>' +
-            '</div>' +
-            '<div id="hero-slide-dots" class="hero-slide-dots" role="tablist" aria-label="Escolher cena de fundo">' + slideBarsHtml + '</div>' +
           '</div>' +
         '</div>' +
       '</section>';
@@ -1600,37 +1602,39 @@
     }).join("");
 
     var heroHtml =
-      '<section class="landing-hero-cinema">' +
-        '<div id="hero-cinema-slides" class="hero-cinema-slides" aria-live="off">' + heroSlidesHtml + '</div>' +
-        '<div id="hero-motion-sheen" class="hero-motion-sheen" aria-hidden="true"></div>' +
-        '<canvas id="hero-bio-canvas" class="hero-cinema-canvas" aria-hidden="true"></canvas>' +
-        '<div class="hero-cinema-scrim" aria-hidden="true"></div>' +
+      '<section class="landing-hero-cinema is-with-strip">' +
+        '<div class="hero-visual-stage">' +
+          '<div id="hero-cinema-slides" class="hero-cinema-slides" aria-live="off">' + heroSlidesHtml + '</div>' +
+          '<div id="hero-motion-sheen" class="hero-motion-sheen" aria-hidden="true"></div>' +
+          '<canvas id="hero-bio-canvas" class="hero-cinema-canvas" aria-hidden="true"></canvas>' +
+          '<div class="hero-cinema-scrim" aria-hidden="true"></div>' +
+          '<div class="hero-live-rail">' +
+            '<div class="hero-live-rail-inner">' +
+              '<div class="hero-live-pulse">' +
+                '<span class="live-dot-ring" aria-hidden="true"></span>' +
+                '<span id="hero-live-status">' + esc(initSlideMeta.label) + '</span>' +
+                '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
+                '<strong id="hero-live-bpm" class="tabular">' + initSlideMeta.bpm + ' bpm</strong>' +
+              '</div>' +
+              '<div id="hero-slide-dots" class="hero-slide-dots" role="tablist" aria-label="Escolher cena esportiva de fundo">' +
+                heroSlideBarsHtml +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
         '<div class="hero-cinema-inner">' +
           '<div class="hero-cinema-copy">' +
             '<h1 class="hero-cinema-h1">Seja o CEO da sua própria <span class="saude-grad">saúde.</span></h1>' +
             '<p class="hero-cinema-sub">Escolha como você quer começar hoje:</p>' +
             '<div class="hero-path-chooser" role="tablist" aria-label="Como você quer usar a Encorpei Saúde">' +
-              '<button type="button" role="tab" aria-selected="' + (journey === "medico" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "medico" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="medico">Quero acompanhamento médico</button>' +
-              '<button type="button" role="tab" aria-selected="' + (journey === "profissional" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "profissional" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="profissional">Quero ajuda de um profissional</button>' +
-              '<button type="button" role="tab" aria-selected="' + (journey === "sozinho" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "sozinho" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="sozinho">Quero tocar minha vida sozinho</button>' +
+              '<button type="button" role="tab" aria-selected="' + (journey === "medico" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "medico" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="medico"><span class="hero-path-full">Quero acompanhamento médico</span><span class="hero-path-short">Com médico</span></button>' +
+              '<button type="button" role="tab" aria-selected="' + (journey === "profissional" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "profissional" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="profissional"><span class="hero-path-full">Quero ajuda de um profissional</span><span class="hero-path-short">Profissional</span></button>' +
+              '<button type="button" role="tab" aria-selected="' + (journey === "sozinho" ? "true" : "false") + '" class="hero-path-btn ' + (journey === "sozinho" ? "is-active" : "") + '" data-action="set-landing-journey" data-value="sozinho"><span class="hero-path-full">Quero tocar minha vida sozinho</span><span class="hero-path-short">Sozinho</span></button>' +
             '</div>' +
             '<p class="hero-path-desc">' + esc(activeJourney.desc) + '</p>' +
             '<div class="hero-cinema-cta">' +
               '<button type="button" class="btn btn-primary btn-lg" ' + activeJourney.actionAttr + '>' + esc(activeJourney.cta) + '</button>' +
               activeJourney.auxHtml +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="hero-live-rail">' +
-          '<div class="hero-live-rail-inner">' +
-            '<div class="hero-live-pulse">' +
-              '<span class="live-dot-ring" aria-hidden="true"></span>' +
-              '<span id="hero-live-status">' + esc(initSlideMeta.label) + '</span>' +
-              '<span class="hero-rail-sep" aria-hidden="true">·</span>' +
-              '<strong id="hero-live-bpm" class="tabular">' + initSlideMeta.bpm + ' bpm</strong>' +
-            '</div>' +
-            '<div id="hero-slide-dots" class="hero-slide-dots" role="tablist" aria-label="Escolher cena esportiva de fundo">' +
-              heroSlideBarsHtml +
             '</div>' +
           '</div>' +
         '</div>' +

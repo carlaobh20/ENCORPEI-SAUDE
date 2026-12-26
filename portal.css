@@ -4210,3 +4210,429 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== V30.0: ULTRA-CLEAN MOBILE OVERLAYS (ALL 10 LANDINGS) ==================== */
+.hero-visual-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-path-short {
+  display: none;
+}
+
+.landing-nav.spec-nav {
+  height: auto;
+}
+
+.landing-nav.spec-nav .landing-nav-inner {
+  height: 64px;
+}
+
+@media (max-width: 860px) {
+  /* Header fixo preciso no mobile */
+  .landing-nav.spec-nav {
+    height: auto;
+    background-color: var(--topbar-bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .landing-nav.spec-nav .landing-nav-inner {
+    height: 54px;
+  }
+
+  /* Hero split limpo: foto 100% livre no topo + controles compactos abaixo */
+  .landing-hero-cinema,
+  .landing-hero-cinema.is-with-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding-top: 95px;
+    background-color: var(--bg-canvas);
+  }
+
+  [data-theme="light"] .landing-hero-cinema,
+  [data-theme="light"] .landing-hero-cinema.is-with-strip {
+    background-color: #F7F4EE;
+  }
+
+  .hero-visual-stage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(248px, 35dvh, 324px);
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #080E16;
+  }
+
+  [data-theme="light"] .hero-visual-stage {
+    background-color: #E6ECF2;
+  }
+
+  .hero-cinema-slide {
+    object-position: center 22%;
+  }
+
+  .hero-cinema-scrim {
+    background: linear-gradient(180deg, rgba(8, 14, 22, 0) 64%, rgba(8, 14, 22, 0.52) 100%);
+  }
+
+  [data-theme="light"] .hero-cinema-scrim {
+    background: linear-gradient(180deg, rgba(14, 24, 36, 0) 68%, rgba(14, 24, 36, 0.24) 100%);
+  }
+
+  .hero-live-rail {
+    border-top: none;
+    background: rgba(8, 14, 22, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  [data-theme="light"] .hero-live-rail {
+    background: rgba(250, 247, 241, 0.90);
+    border-top: 1px solid rgba(24, 39, 58, 0.08);
+  }
+
+  .hero-live-rail-inner {
+    padding: 7px 14px;
+    gap: 10px;
+  }
+
+  .hero-live-pulse {
+    font-size: 0.74rem;
+    gap: 6px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-slide-dots {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .hero-slide-bar {
+    min-width: 18px;
+    padding: 4px 0;
+  }
+
+  .hero-slide-bar-label {
+    display: none;
+  }
+
+  .hero-cinema-inner {
+    padding: 18px 16px 22px;
+    background-color: var(--bg-canvas);
+  }
+
+  [data-theme="light"] .hero-cinema-inner {
+    background-color: #F7F4EE;
+  }
+
+  .hero-cinema-copy {
+    max-width: 100%;
+    gap: 11px;
+  }
+
+  .spec-badge-pill {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+
+  .hero-cinema-h1 {
+    font-size: clamp(1.68rem, 7vw, 2.15rem);
+    line-height: 1.06;
+    max-width: 18ch;
+    color: var(--text-primary);
+  }
+
+  [data-theme="light"] .hero-cinema-h1 {
+    color: #101B29;
+  }
+
+  .hero-cinema-sub {
+    display: none;
+  }
+
+  .hero-path-full {
+    display: none;
+  }
+
+  .hero-path-short {
+    display: inline;
+  }
+
+  .hero-path-chooser {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    max-width: 100%;
+    padding: 4px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+  }
+
+  [data-theme="light"] .hero-path-chooser {
+    background: #EFEAE0;
+    border-color: rgba(24, 39, 58, 0.12);
+  }
+
+  .hero-path-btn {
+    justify-content: center;
+    text-align: center;
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    background: transparent;
+    backdrop-filter: none;
+    color: var(--text-secondary);
+    box-shadow: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-path-btn::after {
+    display: none;
+  }
+
+  .hero-path-btn:hover {
+    transform: none;
+  }
+
+  .hero-path-btn.is-active {
+    background: var(--bg-surface-2);
+    border-color: var(--border-gold);
+    color: var(--accent);
+    box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+  }
+
+  [data-theme="light"] .hero-path-btn {
+    background: transparent;
+    border-color: transparent;
+    color: #36495D;
+  }
+
+  [data-theme="light"] .hero-path-btn.is-active {
+    background: #101B29;
+    border-color: #101B29;
+    color: #FAF6EE;
+    box-shadow: 0 4px 12px -4px rgba(16, 27, 41, 0.28);
+  }
+
+  .hero-path-desc {
+    font-size: 0.84rem;
+    line-height: 1.44;
+    color: var(--text-secondary);
+    max-width: 100%;
+  }
+
+  .hero-cinema-cta {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    margin-top: 2px;
+  }
+
+  .hero-cinema-cta .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
+  }
+
+  .hero-aux-link {
+    align-self: center;
+    font-size: 0.82rem;
+    padding: 2px 0;
+    color: var(--text-secondary);
+    border-bottom-color: var(--border-strong);
+  }
+
+  [data-theme="light"] .hero-aux-link {
+    color: #2E3E50;
+    border-bottom-color: rgba(47, 100, 137, 0.35);
+  }
+
+  /* Faixa Marquee mais leve */
+  .telemetry-marquee {
+    padding: 9px 0;
+  }
+
+  .telemetry-track {
+    gap: 22px;
+  }
+
+  .telemetry-item {
+    font-size: 0.76rem;
+    gap: 7px;
+  }
+
+  /* Mosaico de 4 fotos sem texto sobre foto */
+  .life-mosaic-head {
+    border-bottom: none;
+  }
+
+  .life-mosaic-head-inner {
+    padding: 28px 16px 16px;
+    gap: 8px;
+  }
+
+  .life-mosaic-grid {
+    grid-template-columns: 1fr;
+    padding: 0 16px 28px;
+    gap: 16px;
+  }
+
+  .life-mosaic-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    aspect-ratio: auto;
+    min-height: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-grad);
+    box-shadow: var(--shadow-soft);
+  }
+
+  [data-theme="light"] .life-mosaic-tile {
+    background: #FCFBF8;
+    border-color: rgba(24, 39, 58, 0.10);
+  }
+
+  .life-mosaic-tile img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 24%;
+  }
+
+  .life-mosaic-scrim {
+    display: none;
+  }
+
+  .life-mosaic-copy {
+    position: relative;
+    padding: 14px 16px 16px;
+    max-width: 100%;
+    gap: 4px;
+  }
+
+  .life-mosaic-title {
+    font-size: 1.06rem;
+    line-height: 1.18;
+    color: var(--text-primary);
+  }
+
+  .life-mosaic-sub {
+    font-size: 0.83rem;
+    line-height: 1.44;
+    color: var(--text-secondary);
+  }
+
+  /* Faixas Medico e Pulseira sem texto sobre foto */
+  .cinema-full-band,
+  .pulseira-cinema-band {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    background-color: var(--bg-canvas);
+  }
+
+  [data-theme="light"] .cinema-full-band,
+  [data-theme="light"] .pulseira-cinema-band {
+    background-color: #F7F4EE;
+  }
+
+  .cinema-full-img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 62% 22%;
+    flex-shrink: 0;
+  }
+
+  .pulseira-cinema-img {
+    object-position: center center;
+  }
+
+  .cinema-full-scrim {
+    display: none;
+  }
+
+  .cinema-full-inner {
+    padding: 20px 16px 26px;
+  }
+
+  .cinema-full-copy {
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .cinema-full-h2 {
+    font-size: clamp(1.42rem, 6.2vw, 1.85rem);
+    line-height: 1.08;
+    color: var(--text-primary);
+  }
+
+  .cinema-full-sub {
+    font-size: 0.88rem;
+    line-height: 1.48;
+    color: var(--text-secondary);
+    max-width: 100%;
+  }
+
+  .doctor-live-indicator {
+    font-size: 0.74rem;
+    padding: 5px 11px;
+    gap: 7px;
+  }
+
+  .doctor-inline-telemetry {
+    width: 100%;
+    padding: 9px 12px;
+    gap: 6px;
+    font-size: 0.78rem;
+    background: var(--bg-surface);
+    border-color: var(--border);
+    color: var(--text-secondary);
+    backdrop-filter: none;
+  }
+
+  .doctor-realtime-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+
+  .doctor-realtime-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 11px 16px;
+    font-size: 0.88rem;
+  }
+
+  .split-text-link {
+    align-self: center;
+    font-size: 0.84rem;
+  }
+}
