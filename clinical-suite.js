@@ -695,10 +695,23 @@
     ensureClinicalState(state);
     var c = state.patient.clinical, mp = c.mealPlan || {};
     var slotLabels = { cafe: "Café da manhã", almoco: "Almoço", lanche: "Lanche", jantar: "Jantar" };
+    // Dynamic shopping list derived from active mealPlan items & swaps
+    var proteinItems = ["Peito de frango (1,2 kg)", "Ovos caipiras (2 dúzias)"];
+    var carbItems = ["Arroz integral / Quinoa", "Pão integral artesanal"];
+    var produceItems = ["Brócolis e aspargos", "Azeite extra virgem"];
+    var allText = Object.keys(mp).map(function (k) { return (mp[k].main || "") + " " + (mp[k].swaps || []).join(" "); }).join(" ").toLowerCase();
+    if (allText.indexOf("salm") !== -1 || allText.indexOf("peixe") !== -1 || allText.indexOf("til") !== -1) proteinItems.push("Filé de salmão / peixe (600 g)");
+    if (allText.indexOf("iogurte") !== -1 || allText.indexOf("whey") !== -1) proteinItems.push("Iogurte proteico (6 un.)");
+    if (allText.indexOf("patinho") !== -1 || allText.indexOf("carne") !== -1) proteinItems.push("Patinho moído magro (700 g)");
+    if (allText.indexOf("batata") !== -1) carbItems.push("Batata-doce (1 kg)");
+    if (allText.indexOf("aveia") !== -1) carbItems.push("Aveia em flocos");
+    if (allText.indexOf("tapioca") !== -1 || allText.indexOf("crepioca") !== -1) carbItems.push("Goma de tapioca");
+    if (allText.indexOf("mam") !== -1 || allText.indexOf("fruta") !== -1 || allText.indexOf("banana") !== -1) produceItems.push("Mamão, banana e frutas vermelhas");
+    if (allText.indexOf("castanha") !== -1 || allText.indexOf("abacate") !== -1) produceItems.push("Castanhas mix (200 g) e abacate");
     var shopItems = [
-      { aisle: "Proteínas", items: ["Peito de frango (1,2 kg)", "Filé de salmão (600 g)", "Ovos caipiras (2 dúzias)", "Iogurte proteico (6 un.)"] },
-      { aisle: "Carboidratos & Fibras", items: ["Arroz integral / Quinoa", "Batata-doce (1 kg)", "Pão integral artesanal", "Aveia em flocos"] },
-      { aisle: "Hortifruti & Gorduras", items: ["Brócolis e aspargos", "Mamão e frutas vermelhas", "Castanhas mix (200 g)", "Azeite extra virgem"] }
+      { aisle: "Proteínas", items: proteinItems },
+      { aisle: "Carboidratos & Fibras", items: carbItems },
+      { aisle: "Hortifruti & Gorduras", items: produceItems }
     ];
     return (
       '<section class="cs-section">' +
@@ -990,11 +1003,20 @@
     /* 1. CARDIOLOGISTA */
     if (spec === "cardiologista" && tab === "cardio_ecg") {
       var prevScore = c.preventRisk.scorePct;
+      var lowHrAlert = (p.wearable.restingHr || 60) < 48;
       extra =
         '<section class="cs-section">' +
-          '<div class="cs-section-head"><div><div class="cs-kicker">CARDIOLOGIA · PADRÃO CADENCE &amp; MRPA</div><h2 class="cs-title">Curva MRPA 7 Dias (Manhã vs Noite) &amp; Risco CV (PREVENT)</h2></div><span class="cs-badge-us">Risco 10a estimado: ' + prevScore + '%</span></div>' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">CARDIOLOGIA · PADRÃO CADENCE &amp; MRPA</div><h2 class="cs-title">Curva MRPA 7 Dias (Manhã vs Noite) &amp; Risco CV (PREVENT)</h2></div><div class="cs-action-row"><span class="cs-badge-us">Risco 10a estimado: ' + prevScore + '%</span><button type="button" class="btn btn-subtle btn-sm" data-cs-action="export-cardio-mrpa">Exportar MRPA PDF</button></div></div>' +
+          (lowHrAlert ? '<div class="cs-muscle-shield is-alert" style="margin-bottom:10px;"><div><strong>Alerta de Bradicardia / Ritmo:</strong> FC de repouso em ' + p.wearable.restingHr + ' bpm. Confirmar correlação clínica (atleta vs. bloqueio/FA).</div></div>' : '') +
           '<div class="cs-grid-2">' +
-            '<div>' + Charts.renderMrpaDualChart(c.mrpa7d) + '</div>' +
+            '<div>' + Charts.renderMrpaDualChart(c.mrpa7d) +
+              '<form id="cs-mrpa-add-form" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;">' +
+                '<input type="text" name="day" class="input" value="Hoje" required aria-label="Dia">' +
+                '<input type="number" name="amSys" class="input" value="122" required aria-label="Manhã sistólica">' +
+                '<input type="number" name="amDia" class="input" value="78" required aria-label="Manhã diastólica">' +
+                '<button type="submit" class="btn btn-secondary btn-sm">+ MRPA</button>' +
+              '</form>' +
+            '</div>' +
             '<div style="display:flex;flex-direction:column;gap:9px;">' +
               '<div class="cs-kpi-pill"><span>Calculadora PREVENT / SCORE2 (10 anos)</span><strong class="text-gold">' + prevScore + '% · ' + (prevScore < 5 ? "Risco Baixo" : (prevScore < 10 ? "Risco Intermediário" : "Alto Risco")) + '</strong></div>' +
               '<div class="cs-action-row">' +
@@ -1035,16 +1057,27 @@
     }
     if (spec === "endocrinologista" && tab === "exames") {
       var f4 = computeFib4(p.age, c.fib4Inputs.ast, c.fib4Inputs.alt, c.fib4Inputs.platelets);
+      var thyroidList = c.thyroidNodules || [];
       extra =
         '<section class="cs-section">' +
           '<div class="cs-section-head"><div><div class="cs-kicker">CGM &amp; TRIAGEM HEPÁTICA</div><h2 class="cs-title">Tempo no Alvo (TIR 70 a 180) &amp; Calculadora FIB-4</h2></div><span class="status-cell ' + f4.cls + '">FIB-4: ' + f4.score + '</span></div>' +
           '<div class="cs-grid-2">' +
-            '<div>' + Charts.renderCgmTirBar(c.cgmTir) + '<div class="section-meta" style="margin-top:6px;">Origem: ' + esc(c.cgmTir.source) + '</div></div>' +
+            '<div>' + Charts.renderCgmTirBar(c.cgmTir) +
+              '<form id="cs-cgm-form" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+                '<input type="number" name="tight" class="input" style="width:74px;" value="' + c.cgmTir.tight + '" aria-label="Ótimo %">' +
+                '<input type="number" name="target" class="input" style="width:74px;" value="' + c.cgmTir.target + '" aria-label="Alvo %">' +
+                '<input type="number" name="high" class="input" style="width:74px;" value="' + c.cgmTir.high + '" aria-label="Hiper %">' +
+                '<button type="submit" class="btn btn-secondary btn-sm">Ajustar CGM %</button>' +
+              '</form>' +
+            '</div>' +
             '<form id="cs-fib4-form" style="display:flex;flex-direction:column;gap:8px;">' +
               '<div class="cs-grid-3"><div class="field-group"><label class="field-label">AST</label><input type="number" name="ast" class="input" value="' + c.fib4Inputs.ast + '"></div><div class="field-group"><label class="field-label">ALT</label><input type="number" name="alt" class="input" value="' + c.fib4Inputs.alt + '"></div><div class="field-group"><label class="field-label">Plaquetas</label><input type="number" name="platelets" class="input" value="' + c.fib4Inputs.platelets + '"></div></div>' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="section-meta">' + esc(f4.label) + '</span><button type="submit" class="btn btn-secondary btn-sm">Recalcular FIB-4</button></div>' +
             '</form>' +
           '</div>' +
+          '<div class="divider"></div>' +
+          '<div class="cs-section-head" style="margin-bottom:8px;"><div><strong style="font-size:0.86rem;">Nódulos Tireoidianos &amp; Ultrassom (TI-RADS)</strong><div class="section-meta">Acompanhamento seriado por ciclo trimestral/anual</div></div><button type="button" class="btn btn-secondary btn-sm" data-cs-action="open-add-thyroid">+ Registrar US Tireoide</button></div>' +
+          (thyroidList.length ? '<div class="list-stack">' + thyroidList.map(function (th) { return '<div class="list-row"><div><strong>' + esc(th.date) + ' · ' + esc(th.location) + '</strong><div class="section-meta">' + esc(th.size) + ' · ' + esc(th.note) + '</div></div><span class="status-cell status-info">' + esc(th.tirads) + '</span></div>'; }).join("") + '</div>' : '<div class="section-meta">Nenhum nódulo registrado. Use o botão acima para acompanhar achados de ultrassom.</div>') +
         '</section>';
     }
 
@@ -1053,7 +1086,7 @@
       extra =
         renderPatientMealPlanAndShop(state) +
         '<section class="cs-section cs-section-compact">' +
-          '<div class="cs-section-head"><div><div class="cs-kicker">ANAMNESE &amp; HISTÓRICO 7 DIAS</div><h2 class="cs-title">Preferências Alimentares &amp; Diário Recente</h2></div><button type="button" class="btn btn-secondary btn-sm" data-cs-action="open-add-swap">+ Adicionar substituição</button></div>' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">ANAMNESE &amp; PRESCRIÇÃO CRN</div><h2 class="cs-title">Preferências Alimentares, Diário 7d &amp; Suplementos</h2></div><div class="cs-action-row"><button type="button" class="btn btn-secondary btn-sm" data-cs-action="open-edit-anamnese">Editar anamnese</button><button type="button" class="btn btn-secondary btn-sm" data-cs-action="open-add-swap">+ Substituição</button><button type="button" class="btn btn-primary btn-sm" data-cs-action="open-crn-supp">+ Prescrever suplemento</button></div></div>' +
           '<div class="cs-grid-2">' +
             '<div class="list-stack"><div class="list-row"><span>Alergias</span><strong>' + esc(c.anamnese.allergies) + '</strong></div><div class="list-row"><span>Intolerâncias</span><strong>' + esc(c.anamnese.intolerances) + '</strong></div><div class="list-row"><span>Aversões</span><strong>' + esc(c.anamnese.aversions) + '</strong></div><div class="list-row"><span>Pico de fome</span><strong>' + esc(c.anamnese.hungerPeak) + '</strong></div></div>' +
             '<div class="list-stack">' + (c.mealHistory7d || []).map(function (d) { return '<div class="list-row"><div><strong>' + esc(d.day) + '</strong><div class="section-meta">' + esc(d.cafe + " · " + d.almoco + " · " + d.jantar) + '</div></div><strong class="text-gold tabular">' + d.kcal + ' kcal</strong></div>'; }).join("") + '</div>' +
@@ -1078,13 +1111,19 @@
         '</section>';
     }
     if (spec === "fisioterapeuta" && tab === "fisio_adm") {
+      var dashTxt = c.orthoScores.dash <= 20 ? "Ótima função" : (c.orthoScores.dash <= 40 ? "Limitação leve" : "Atenção");
+      var koosTxt = c.orthoScores.koos >= 80 ? "Excelente" : (c.orthoScores.koos >= 65 ? "Em evolução" : "Atenção");
+      var oswTxt = c.orthoScores.oswestry <= 20 ? "Mínima incapacidade" : "Moderada";
+      var misses = c.physioMisses || 0;
       extra =
         '<section class="cs-section">' +
-          '<div class="cs-section-head"><div><div class="cs-kicker">EVOLUÇÃO CLÍNICA VALIDADA</div><h2 class="cs-title">Curva Histórica EVA (8 sem) &amp; Questionários DASH / KOOS / Oswestry</h2></div></div>' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">EVOLUÇÃO CLÍNICA VALIDADA (CREFITO)</div><h2 class="cs-title">Curva Histórica EVA (8 sem), Pacote de Sessões &amp; DASH / KOOS / Oswestry</h2></div><button type="button" class="btn btn-subtle btn-sm" data-cs-action="export-crefito">Exportar CREFITO PDF</button></div>' +
           '<div class="cs-grid-2">' +
-            '<div>' + Charts.renderPremiumLineChart(c.evaHistory8w, { height: 162, unit: "/10", color: "warn" }) + '</div>' +
+            '<div>' + Charts.renderPremiumLineChart(c.evaHistory8w, { height: 162, unit: "/10", color: "warn" }) +
+              '<div class="cs-action-row" style="margin-top:8px;"><span class="status-cell status-info">Faltas/reagend.: ' + misses + '</span><button type="button" class="btn btn-secondary btn-sm" data-cs-action="physio-add-miss">+1 falta</button><button type="button" class="btn btn-subtle btn-sm" data-cs-action="physio-reset-miss">Zerar</button></div>' +
+            '</div>' +
             '<form id="cs-ortho-scores-form" style="display:flex;flex-direction:column;gap:9px;">' +
-              '<div class="cs-grid-3"><div class="field-group"><label class="field-label">DASH (Ombro)</label><input type="number" name="dash" class="input" value="' + c.orthoScores.dash + '"></div><div class="field-group"><label class="field-label">KOOS (Joelho)</label><input type="number" name="koos" class="input" value="' + c.orthoScores.koos + '"></div><div class="field-group"><label class="field-label">Oswestry (%)</label><input type="number" name="oswestry" class="input" value="' + c.orthoScores.oswestry + '"></div></div>' +
+              '<div class="cs-grid-3"><div class="field-group"><label class="field-label">DASH (Ombro)</label><input type="number" name="dash" class="input" value="' + c.orthoScores.dash + '"><span class="section-meta">' + dashTxt + '</span></div><div class="field-group"><label class="field-label">KOOS (Joelho)</label><input type="number" name="koos" class="input" value="' + c.orthoScores.koos + '"><span class="section-meta">' + koosTxt + '</span></div><div class="field-group"><label class="field-label">Oswestry (%)</label><input type="number" name="oswestry" class="input" value="' + c.orthoScores.oswestry + '"><span class="section-meta">' + oswTxt + '</span></div></div>' +
               '<button type="submit" class="btn btn-primary btn-sm">Atualizar escores funcionais</button>' +
               '<div class="surface-tint" style="font-size:0.78rem;">Check-in pós-exercício mais recente: <strong>EVA ' + c.postExerciseCheckin.lastScore + '/10</strong> (' + esc(c.postExerciseCheckin.note) + ')</div>' +
             '</form>' +
@@ -1094,10 +1133,12 @@
 
     /* 5. PERSONAL TRAINER */
     if (spec === "personal" && (tab === "perf_cargas" || tab === "visao360")) {
+      var billing = c.personalBilling || { plan: "Consultoria Premium", fee: 350, dueDays: 8, status: "Em dia" };
       extra =
         renderPatientTrainingEnhancement(state) +
         '<section class="cs-section cs-section-compact">' +
-          '<div class="cs-section-head"><div><div class="cs-kicker">PERIODIZAÇÃO &amp; RETENÇÃO</div><h2 class="cs-title">Check-ins Semanais (RPE / Fadiga) &amp; Renovação de Ficha</h2></div><button type="button" class="btn btn-primary btn-sm" data-cs-action="renew-mesocycle">Renovar ficha (+8 sem)</button></div>' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">PERIODIZAÇÃO &amp; RETENÇÃO</div><h2 class="cs-title">Check-ins Semanais (RPE / Fadiga) &amp; Consultoria Online</h2></div><div class="cs-action-row"><button type="button" class="btn btn-secondary btn-sm" data-cs-action="open-add-checkin">+ Novo Check-in</button><button type="button" class="btn btn-primary btn-sm" data-cs-action="renew-mesocycle">Renovar ficha (+8 sem)</button></div></div>' +
+          '<div class="cs-muscle-shield is-ok" style="margin-bottom:10px;"><div><strong>' + esc(billing.plan) + ' · R$ ' + billing.fee + '/mês</strong><div class="section-meta">Status: ' + esc(billing.status) + ' · Vencimento em ' + billing.dueDays + ' dias</div></div><button type="button" class="btn btn-secondary btn-sm" data-cs-action="mark-personal-paid">Confirmar pagamento</button></div>' +
           '<div class="list-stack">' + (c.weeklyCheckins || []).map(function (ck) { return '<div class="list-row"><div><strong>' + esc(ck.wk) + '</strong> · RPE ' + ck.rpe + ' · Fadiga ' + esc(ck.fatigue) + '<div class="section-meta">' + esc(ck.note) + '</div></div><span class="status-cell status-ok">' + esc(ck.adherence) + '</span></div>'; }).join("") + '</div>' +
         '</section>';
     }
@@ -1126,10 +1167,10 @@
       var hasStatin = p.medsAndSupps.some(function (m) { return m.name.toLowerCase().indexOf("statin") !== -1; });
       extra =
         '<section class="cs-section">' +
-          '<div class="cs-section-head"><div><div class="cs-kicker">MANIPULADOS &amp; SUPLEMENTAÇÃO</div><h2 class="cs-title">Protocolo por Horário &amp; Scanner de Interações</h2></div><button type="button" class="btn btn-primary btn-sm" data-cs-action="open-rx-modal">Gerar PDF da Fórmula</button></div>' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">MANIPULADOS &amp; SUPLEMENTAÇÃO</div><h2 class="cs-title">Protocolo por Horário &amp; Scanner de Interações</h2></div><div class="cs-action-row"><button type="button" class="btn btn-secondary btn-sm" data-cs-action="open-add-formula">+ Adicionar ativo</button><button type="button" class="btn btn-primary btn-sm" data-cs-action="preview-formula-pdf">Gerar PDF da Fórmula</button></div></div>' +
           (hasStatin ? '<div class="cs-muscle-shield is-ok" style="margin-bottom:10px;"><div><strong>Scanner de interação:</strong> Uso de estatina detectado. Sugestão clínica: avaliar adição de CoQ10 (100 mg/dia) para conforto muscular.</div></div>' : '') +
           '<div class="list-stack">' + c.supplementsSchedule.map(function (sp) {
-            return '<div class="list-row"><div><strong>' + esc(sp.slot) + ' · ' + esc(sp.name) + '</strong><div class="section-meta">' + esc(sp.purpose) + '</div></div><span class="status-cell ' + (sp.active ? "status-ok" : "status-neutral") + '">' + (sp.active ? "Ativo" : "Opcional") + '</span></div>';
+            return '<div class="list-row"><label class="check-row"><input type="checkbox" class="check-box" data-cs-toggle="supp-active" data-id="' + sp.id + '" ' + (sp.active ? "checked" : "") + '><div><strong>' + esc(sp.slot) + ' · ' + esc(sp.name) + '</strong><div class="section-meta">' + esc(sp.purpose) + '</div></div></label><span class="status-cell ' + (sp.active ? "status-ok" : "status-neutral") + '">' + (sp.active ? "Na fórmula" : "Opcional") + '</span></div>';
           }).join("") + '</div>' +
         '</section>';
     }
@@ -1170,6 +1211,7 @@
       var proto = POST_OP_PROTOCOLS[protoKey] || POST_OP_PROTOCOLS.lca;
       var wc = c.woundCheck;
       var infRisk = wc.red || wc.heat || wc.discharge || wc.fever;
+      var ortoThread = c.ortoFisioThread || [{ author: "Dr. Gustavo (Orto)", text: "Manter extensão 0° e aguardar edema baixar para evoluir carga." }];
       extra =
         '<section class="cs-section">' +
           '<div class="cs-section-head"><div><div class="cs-kicker">PROTOCOLOS PÓS-OPERATÓRIOS (D7 A D90)</div><h2 class="cs-title">' + esc(proto.name) + '</h2></div>' +
@@ -1178,6 +1220,13 @@
           '<div class="cs-milestone-rail">' + proto.milestones.map(function (ms) {
             return '<div class="cs-milestone-step ' + (ms.done ? "is-done" : (ms.code === c.postOp.activeMilestone ? "is-active" : "")) + '" data-cs-action="set-postop-ms" data-code="' + ms.code + '"><strong>' + esc(ms.code) + ' · ' + esc(ms.label) + '</strong><span>' + esc(ms.desc) + '</span></div>';
           }).join("") + '</div>' +
+          '<div class="cs-action-row" style="margin-bottom:10px;">' +
+            '<label class="check-row" style="font-size:0.78rem;"><input type="checkbox" class="check-box" data-cs-toggle="postop-stitches" ' + (c.postOp.stitchesRemoved ? "checked" : "") + '><span>Pontos retirados</span></label>' +
+            '<button type="button" class="btn btn-subtle btn-sm" data-cs-action="cycle-brace">Órtese/Muleta: ' + esc(c.postOp.braceStatus) + '</button>' +
+            '<label class="btn btn-secondary btn-sm" style="cursor:pointer;">↑ Foto da ferida<input type="file" id="cs-wound-photo-upload" accept="image/*" style="display:none;"></label>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-cs-action="release-phase-fisio">Liberar fase p/ Fisioterapia</button>' +
+          '</div>' +
+          (wc.photoUrl ? '<div style="margin-bottom:10px;"><img src="' + wc.photoUrl + '" alt="Foto da ferida operatória" style="max-height:140px;border-radius:10px;border:1px solid var(--border);"><div class="section-meta">Enviada em: ' + esc(wc.date) + '</div></div>' : '') +
           '<div class="cs-muscle-shield ' + (infRisk ? "is-alert" : "is-ok") + '">' +
             '<div><strong>Triagem de Ferida Operatória:</strong> ' + (infRisk ? "Sinal de alerta marcado! Avaliar infecção e antibiótico." : "Cicatriz sem sinais de infecção.") + '</div>' +
             '<div class="cs-action-row">' +
@@ -1187,12 +1236,16 @@
               }).join("") +
             '</div>' +
           '</div>' +
+          '<div class="divider"></div>' +
+          '<div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;">Canal Bilateral Ortopedia ↔ Fisioterapia</div>' +
+          '<div class="list-stack" style="margin-bottom:8px;">' + ortoThread.slice(0, 3).map(function (m) { return '<div class="list-row" style="padding:5px 0;"><span><strong>' + esc(m.author) + ':</strong> ' + esc(m.text) + '</span></div>'; }).join("") + '</div>' +
+          '<form id="cs-ortofisio-form" style="display:flex;gap:8px;"><input type="text" name="msg" class="input" style="flex:1;" placeholder="Alinhar carga ou transição com o fisioterapeuta..." required><button type="submit" class="btn btn-secondary btn-sm">Enviar</button></form>' +
         '</section>';
     }
     if (spec === "ortopedista" && tab === "exames") {
       extra =
         '<section class="cs-section">' +
-          '<div class="cs-section-head"><div><div class="cs-kicker">IMAGEM &amp; PACS / DICOM</div><h2 class="cs-title">Galeria de Laudos &amp; Links de Ressonância / Raio-X</h2></div></div>' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">IMAGEM &amp; PACS / DICOM</div><h2 class="cs-title">Galeria de Laudos &amp; Links de Ressonância / Raio-X</h2></div><button type="button" class="btn btn-secondary btn-sm" data-cs-action="open-add-imaging">+ Anexar PACS / Link</button></div>' +
           '<div class="list-stack">' + c.imagingGallery.map(function (im) {
             return '<div class="list-row"><div><strong>' + esc(im.title) + '</strong><div class="section-meta">' + esc(im.lab) + ' · ' + esc(im.date) + ' · ' + esc(im.status) + '</div></div><span class="status-cell status-info">DICOM/PACS pronto</span></div>';
           }).join("") + '</div>' +
@@ -1210,7 +1263,7 @@
       ];
       extra =
         '<section class="cs-section">' +
-          '<div class="cs-section-head"><div><div class="cs-kicker">ENCORPEI PERFORMANCE · CORPO + MENTE</div><h2 class="cs-title">Radar Integrado, Provas-Alvo (Taper) &amp; DEXA de Temporada</h2></div><span class="cs-badge-us">VO₂ max ' + c.ergospirometry.vo2Max + '</span></div>' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">ENCORPEI PERFORMANCE · CORPO + MENTE</div><h2 class="cs-title">Radar Integrado, Provas-Alvo (Taper) &amp; DEXA de Temporada</h2></div><div class="cs-action-row"><span class="cs-badge-us">VO₂ max ' + c.ergospirometry.vo2Max + '</span><button type="button" class="btn btn-secondary btn-sm" data-cs-action="open-add-race">+ Nova Prova-Alvo</button></div></div>' +
           '<div class="cs-grid-2">' +
             '<div>' + Charts.renderRadarChart(perfAxes, { color: "#F26430" }) + '</div>' +
             '<div style="display:flex;flex-direction:column;gap:8px;">' +
@@ -1224,11 +1277,23 @@
           '</div>' +
         '</section>';
     }
+    if (spec === "performance" && tab === "perf_cargas") {
+      extra =
+        '<section class="cs-section">' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">GESTÃO DE ELENCO &amp; CLUBES</div><h2 class="cs-title">Risco de Lesão &amp; Prontidão do Elenco</h2></div></div>' +
+          '<div class="table-wrap"><table class="data-table"><thead><tr><th>Atleta / Paciente</th><th>Programa</th><th>Prontidão</th><th>Status</th></tr></thead><tbody>' +
+            state.portfolio.map(function (pt) {
+              var cl = pt.status === "critico" ? "status-alert" : (pt.status === "atencao" ? "status-warn" : (pt.status === "sem_dados" ? "status-neutral" : "status-ok"));
+              return '<tr class="is-selectable" data-action="open-patient-record" data-id="' + pt.id + '"><td><strong>' + esc(pt.name) + '</strong></td><td>' + esc(pt.program) + '</td><td class="tabular">' + (pt.status === "sem_dados" ? "-" : pt.readiness + "/100") + '</td><td><span class="status-cell ' + cl + '">' + esc(pt.labFlag) + '</span></td></tr>';
+            }).join("") +
+          '</tbody></table></div>' +
+        '</section>';
+    }
     if (spec === "performance" && tab === "cardio_ecg") {
       var er = c.ergospirometry;
       extra =
         '<section class="cs-section">' +
-          '<div class="cs-section-head"><div><div class="cs-kicker">FISIOLOGIA DE LABORATÓRIO</div><h2 class="cs-title">Ergoespirometria (VO₂ / VCO₂ / VT1 / VT2) &amp; Zonas</h2></div><span class="cs-badge-us">VO₂ max: ' + er.vo2Max + ' mL/kg/min</span></div>' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">FISIOLOGIA DE LABORATÓRIO</div><h2 class="cs-title">Ergoespirometria (VO₂ / VCO₂ / VT1 / VT2) &amp; Zonas</h2></div><div class="cs-action-row"><span class="cs-badge-us">VO₂ max: ' + er.vo2Max + ' mL/kg/min</span><button type="button" class="btn btn-secondary btn-sm" data-cs-action="open-edit-ergo">Atualizar laudo VO₂</button></div></div>' +
           '<div class="cs-grid-2">' +
             '<div>' + Charts.renderErgospirometryChart(er) + '</div>' +
             '<div class="list-stack">' +
@@ -1244,17 +1309,17 @@
       var pv = c.psychVault, ps = c.psychiatryVault;
       extra =
         '<section class="cs-section">' +
-          '<div class="cs-section-head"><div><div class="cs-kicker">COFRES SIGILOSOS · LGPD / CFP / CFM</div><h2 class="cs-title">Sub-Painéis Isolados: Psicólogo Esportivo &amp; Psiquiatra / Sono</h2><p class="cs-sub">Conteúdo clínico protegido por sigilo profissional. Apenas o profissional habilitado destrava as notas.</p></div></div>' +
+          '<div class="cs-section-head"><div><div class="cs-kicker">COFRES SIGILOSOS · LGPD / CFP / CFM</div><h2 class="cs-title">Sub-Painéis Isolados: Psicólogo Esportivo &amp; Psiquiatra / Sono</h2><p class="cs-sub">Conteúdo clínico protegido por sigilo profissional. Apenas o profissional habilitado destrava e edita as notas.</p></div></div>' +
           '<div class="cs-grid-2">' +
             '<div class="cs-vault-card ' + (pv.unlocked ? "is-unlocked" : "") + '">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>Psicólogo Esportivo (CFP)</strong><button type="button" class="btn btn-secondary btn-sm" data-cs-action="toggle-vault" data-vault="psych">' + (pv.unlocked ? "Bloquear cofre" : "Abrir cofre CFP") + '</button></div>' +
               '<div class="cs-grid-3"><div class="cs-kpi-pill"><span>CSAI-2 Cog</span><strong>' + pv.csaiCog + '</strong></div><div class="cs-kpi-pill"><span>CSAI-2 Som</span><strong>' + pv.csaiSom + '</strong></div><div class="cs-kpi-pill"><span>Confiança</span><strong class="delta-up">' + pv.csaiConf + '</strong></div></div>' +
-              (pv.unlocked ? '<div class="surface-tint" style="font-size:0.8rem;"><strong>Nota sigilosa (' + esc(pv.lastSession) + '):</strong> ' + esc(pv.privateNote) + '</div>' : '<div class="section-meta">🔒 Notas de psicoterapia criptografadas e ocultas para comissão técnica e demais médicos.</div>') +
+              (pv.unlocked ? '<form id="cs-psych-vault-form" style="display:flex;flex-direction:column;gap:7px;"><textarea name="note" class="textarea" rows="2">' + esc(pv.privateNote) + '</textarea><div class="cs-grid-3"><input type="number" name="cog" class="input" value="' + pv.csaiCog + '"><input type="number" name="som" class="input" value="' + pv.csaiSom + '"><input type="number" name="conf" class="input" value="' + pv.csaiConf + '"></div><button type="submit" class="btn btn-primary btn-sm">Salvar nota sigilosa CFP</button></form>' : '<div class="section-meta">🔒 Notas de psicoterapia criptografadas e ocultas para comissão técnica e demais médicos.</div>') +
             '</div>' +
             '<div class="cs-vault-card ' + (ps.unlocked ? "is-unlocked" : "") + '">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>Psiquiatra &amp; Sono (CFM)</strong><button type="button" class="btn btn-secondary btn-sm" data-cs-action="toggle-vault" data-vault="psychiatry">' + (ps.unlocked ? "Bloquear cofre" : "Abrir cofre CFM") + '</button></div>' +
               '<div class="cs-grid-2"><div class="cs-kpi-pill"><span>PSQI Sono</span><strong class="delta-up">' + ps.psqi + '/21</strong></div><div class="cs-kpi-pill"><span>Burnout</span><strong>' + ps.burnoutScore + '/100</strong></div></div>' +
-              (ps.unlocked ? '<div class="surface-tint" style="font-size:0.8rem;"><strong>Nota sigilosa (' + esc(ps.lastSession) + '):</strong> ' + esc(ps.privateNote) + '</div>' : '<div class="section-meta">🔒 Prontuário psiquiátrico e eventual farmacoterapia restritos ao médico psiquiatra.</div>') +
+              (ps.unlocked ? '<form id="cs-psychiatry-vault-form" style="display:flex;flex-direction:column;gap:7px;"><textarea name="note" class="textarea" rows="2">' + esc(ps.privateNote) + '</textarea><div class="cs-grid-2"><input type="number" name="psqi" class="input" value="' + ps.psqi + '"><input type="number" name="burnout" class="input" value="' + ps.burnoutScore + '"></div><button type="submit" class="btn btn-primary btn-sm">Salvar nota sigilosa CFM</button></form>' : '<div class="section-meta">🔒 Prontuário psiquiátrico e eventual farmacoterapia restritos ao médico psiquiatra.</div>') +
             '</div>' +
           '</div>' +
         '</section>';
@@ -1431,6 +1496,110 @@
         s.clinicOps.commercialTier = el.getAttribute("data-tier");
         window.EncorpeiData.save(); _ctx.renderMain();
         _ctx.showToast("Plano comercial atualizado!");
+      } else if (act === "open-edit-bio-note") {
+        var bid = el.getAttribute("data-id");
+        var bm = s.patient.labs.biomarkers.find(function (b) { return b.id === bid; });
+        var curNote = (c.biomarkerNotes && c.biomarkerNotes[bid]) || "";
+        _ctx.openModal("Nota Clínica · " + (bm ? bm.name : bid),
+          '<form id="cs-bio-note-form" data-id="' + esc(bid) + '" style="display:flex;flex-direction:column;gap:10px;">' +
+            '<textarea name="note" class="textarea" rows="3" placeholder="Explique ao paciente o significado deste resultado..." required>' + esc(curNote) + '</textarea>' +
+            '<div class="modal-actions"><button type="button" class="btn btn-subtle" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Publicar no App do Paciente</button></div>' +
+          '</form>'
+        );
+      } else if (act === "export-cardio-mrpa") {
+        openRxModal({ title: "Relatório MRPA 7 Dias · " + s.patient.name, items: (c.mrpa7d || []).map(function (r) { return r.day + ": Manhã " + r.amSys + "x" + r.amDia + " · Noite " + r.pmSys + "x" + r.pmDia + " mmHg"; }) });
+      } else if (act === "open-add-thyroid") {
+        _ctx.openModal("Registrar Ultrassom de Tireoide",
+          '<form id="cs-thyroid-form" style="display:flex;flex-direction:column;gap:9px;">' +
+            '<div class="cs-grid-2"><input type="text" name="location" class="input" placeholder="Lobo direito / istmo" required><input type="text" name="size" class="input" placeholder="Ex: 0,8 cm" required></div>' +
+            '<select name="tirads" class="select"><option>TI-RADS 1 (Benigno)</option><option>TI-RADS 2</option><option>TI-RADS 3 (Leve)</option><option>TI-RADS 4 (Moderado)</option></select>' +
+            '<input type="text" name="note" class="input" placeholder="Conduta (ex.: repetir US em 12 meses)">' +
+            '<div class="modal-actions"><button type="submit" class="btn btn-primary">Salvar achado</button></div>' +
+          '</form>'
+        );
+      } else if (act === "open-edit-anamnese") {
+        _ctx.openModal("Editar Anamnese Alimentar",
+          '<form id="cs-anamnese-form" style="display:flex;flex-direction:column;gap:9px;">' +
+            '<input type="text" name="allergies" class="input" value="' + esc(c.anamnese.allergies) + '" placeholder="Alergias">' +
+            '<input type="text" name="intolerances" class="input" value="' + esc(c.anamnese.intolerances) + '" placeholder="Intolerâncias">' +
+            '<input type="text" name="aversions" class="input" value="' + esc(c.anamnese.aversions) + '" placeholder="Aversões">' +
+            '<input type="text" name="hungerPeak" class="input" value="' + esc(c.anamnese.hungerPeak) + '" placeholder="Horário de maior fome">' +
+            '<div class="modal-actions"><button type="submit" class="btn btn-primary">Salvar anamnese</button></div>' +
+          '</form>'
+        );
+      } else if (act === "open-crn-supp") {
+        _ctx.openModal("Prescrever Suplemento (CRN)",
+          '<form id="cs-crn-supp-form" style="display:flex;flex-direction:column;gap:9px;">' +
+            '<input type="text" name="name" class="input" placeholder="Ex.: Whey Isolado 30 g" required>' +
+            '<input type="text" name="schedule" class="input" value="Pós-treino (18:00)" required>' +
+            '<div class="modal-actions"><button type="submit" class="btn btn-primary">Publicar no App</button></div>' +
+          '</form>'
+        );
+      } else if (act === "physio-add-miss") {
+        c.physioMisses = (c.physioMisses || 0) + 1; window.EncorpeiData.save(); _ctx.renderMain();
+      } else if (act === "physio-reset-miss") {
+        c.physioMisses = 0; window.EncorpeiData.save(); _ctx.renderMain();
+      } else if (act === "export-crefito") {
+        openRxModal({ title: "Relatório de Evolução Fisioterapêutica (CREFITO)", items: ["Tratamento: " + s.patient.physiotherapy.treatmentPlan.title, "Sessões: " + s.patient.physiotherapy.treatmentPlan.sessionsDone + "/" + s.patient.physiotherapy.treatmentPlan.sessionsTotal + " (Faltas: " + (c.physioMisses || 0) + ")", "DASH: " + c.orthoScores.dash + " · KOOS: " + c.orthoScores.koos + " · Oswestry: " + c.orthoScores.oswestry + "%", "Dor EVA atual: " + s.patient.workouts.painEva + "/10"] });
+      } else if (act === "open-add-checkin") {
+        _ctx.openModal("Registrar Check-in Semanal",
+          '<form id="cs-personal-ck-form" style="display:flex;flex-direction:column;gap:9px;">' +
+            '<div class="cs-grid-3"><input type="text" name="wk" class="input" value="Sem 5" required><input type="number" step="0.1" name="rpe" class="input" value="7.9" required><input type="text" name="adherence" class="input" value="95%" required></div>' +
+            '<select name="fatigue" class="select"><option>Baixa</option><option>Moderada</option><option>Alta (avaliar Deload)</option></select>' +
+            '<input type="text" name="note" class="input" placeholder="Feedback de energia e cargas...">' +
+            '<div class="modal-actions"><button type="submit" class="btn btn-primary">Salvar check-in</button></div>' +
+          '</form>'
+        );
+      } else if (act === "mark-personal-paid") {
+        c.personalBilling = { plan: "Consultoria Premium", fee: 350, dueDays: 30, status: "Pago hoje ✓" };
+        window.EncorpeiData.save(); _ctx.renderMain(); _ctx.showToast("Mensalidade renovada por 30 dias!");
+      } else if (act === "open-add-formula") {
+        _ctx.openModal("Adicionar Ativo / Manipulado",
+          '<form id="cs-formula-form" style="display:flex;flex-direction:column;gap:9px;">' +
+            '<select name="slot" class="select"><option>Manhã</option><option>Almoço</option><option>Pré-Treino</option><option>Noite</option></select>' +
+            '<input type="text" name="name" class="input" placeholder="Ex.: Coenzima Q10 100 mg" required>' +
+            '<input type="text" name="purpose" class="input" placeholder="Finalidade clínica" required>' +
+            '<div class="modal-actions"><button type="submit" class="btn btn-primary">Adicionar à fórmula</button></div>' +
+          '</form>'
+        );
+      } else if (act === "preview-formula-pdf") {
+        var activeItems = (c.supplementsSchedule || []).filter(function (x) { return x.active; }).map(function (x) { return "[" + x.slot + "] " + x.name + " (" + x.purpose + ")"; });
+        openRxModal({ title: "Fórmula Magistral / Suplementação", items: activeItems.length ? activeItems : ["Nenhum ativo selecionado."] });
+      } else if (act === "cycle-brace") {
+        var opts = ["Com muleta", "Sem muleta em casa", "Uso livre (liberado)"];
+        var nextI = (opts.indexOf(c.postOp.braceStatus) + 1) % opts.length;
+        c.postOp.braceStatus = opts[nextI]; window.EncorpeiData.save(); _ctx.renderMain();
+      } else if (act === "release-phase-fisio") {
+        c.ortoFisioThread = c.ortoFisioThread || [];
+        c.ortoFisioThread.unshift({ author: "Dr. Gustavo (Orto)", text: "Fase " + c.postOp.activeMilestone + " liberada para progressão segura na Fisioterapia." });
+        s.patient.physiotherapy.clearanceStatus = "Fase " + c.postOp.activeMilestone + " liberada (Ortopedia)";
+        window.EncorpeiData.save(); _ctx.renderMain(); _ctx.showToast("Transição de fase liberada para a Fisioterapia!");
+      } else if (act === "open-add-imaging") {
+        _ctx.openModal("Anexar Exame de Imagem / PACS",
+          '<form id="cs-imaging-form" style="display:flex;flex-direction:column;gap:9px;">' +
+            '<input type="text" name="title" class="input" placeholder="Ex.: RM Ombro Direito" required>' +
+            '<input type="text" name="lab" class="input" value="Fleury" required>' +
+            '<input type="url" name="url" class="input" placeholder="https://portal-pacs.exemplo.com/exame">' +
+            '<div class="modal-actions"><button type="submit" class="btn btn-primary">Anexar exame</button></div>' +
+          '</form>'
+        );
+      } else if (act === "open-edit-ergo") {
+        var erCur = c.ergospirometry;
+        _ctx.openModal("Atualizar Laudo de Ergoespirometria",
+          '<form id="cs-ergo-form" style="display:flex;flex-direction:column;gap:9px;">' +
+            '<div class="cs-grid-3"><div class="field-group"><label class="field-label">VO₂ max</label><input type="number" step="0.1" name="vo2Max" class="input" value="' + erCur.vo2Max + '" required></div><div class="field-group"><label class="field-label">VT1 (bpm)</label><input type="number" name="vt1Hr" class="input" value="' + erCur.vt1Hr + '" required></div><div class="field-group"><label class="field-label">VT2 (bpm)</label><input type="number" name="vt2Hr" class="input" value="' + erCur.vt2Hr + '" required></div></div>' +
+            '<div class="cs-grid-3"><div class="field-group"><label class="field-label">FC máx</label><input type="number" name="maxHr" class="input" value="' + erCur.maxHr + '"></div><div class="field-group"><label class="field-label">Pace VT1</label><input type="text" name="vt1Pace" class="input" value="' + esc(erCur.vt1Pace) + '"></div><div class="field-group"><label class="field-label">Pace VT2</label><input type="text" name="vt2Pace" class="input" value="' + esc(erCur.vt2Pace) + '"></div></div>' +
+            '<div class="modal-actions"><button type="submit" class="btn btn-primary">Recalcular curvas e zonas</button></div>' +
+          '</form>'
+        );
+      } else if (act === "open-add-race") {
+        _ctx.openModal("Adicionar Prova-Alvo",
+          '<form id="cs-race-form" style="display:flex;flex-direction:column;gap:9px;">' +
+            '<input type="text" name="name" class="input" placeholder="Ex.: Ironman 70.3 Maceió" required>' +
+            '<div class="cs-grid-3"><input type="text" name="date" class="input" value="10/08/2027" required><input type="number" name="daysLeft" class="input" value="220" required><input type="text" name="goal" class="input" value="Sub 5h00" required></div>' +
+            '<div class="modal-actions"><button type="submit" class="btn btn-primary">Salvar prova</button></div>' +
+          '</form>'
+        );
       }
     });
 
@@ -1441,7 +1610,19 @@
       var t = e.target;
       if (t.id === "cs-1rm-select") { c.selected1rmExId = t.value; window.EncorpeiData.save(); _ctx.renderMain(); return; }
       if (t.id === "cs-postop-select") { c.postOp.protocolKey = t.value; window.EncorpeiData.save(); _ctx.renderMain(); return; }
+      if (t.id === "cs-wound-photo-upload" && t.files && t.files[0]) {
+        var wr = new FileReader();
+        wr.onload = function (ev) { c.woundCheck.photoUrl = ev.target.result; c.woundCheck.date = nowTime(); window.EncorpeiData.save(); _ctx.renderMain(); _ctx.showToast("Foto da ferida operatória anexada!"); };
+        wr.readAsDataURL(t.files[0]);
+        return;
+      }
       var tg = t.getAttribute("data-cs-toggle");
+      if (tg === "postop-stitches") { c.postOp.stitchesRemoved = t.checked; window.EncorpeiData.save(); _ctx.renderMain(); return; }
+      if (tg === "supp-active") {
+        var spIt = (c.supplementsSchedule || []).find(function (x) { return x.id === t.getAttribute("data-id"); });
+        if (spIt) { spIt.active = t.checked; window.EncorpeiData.save(); _ctx.renderMain(); }
+        return;
+      }
       if (tg === "shop-item") {
         c.shoppingChecks[t.getAttribute("data-item")] = t.checked;
         window.EncorpeiData.save(); _ctx.renderMain();
@@ -1510,6 +1691,55 @@
         if (unit && ptObj) { unit.patientId = ptObj.id; unit.patientName = ptObj.name; unit.status = "Pareada"; unit.lastSync = "Agora"; }
         window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain();
         _ctx.showToast("Unidade " + f.serial.value.trim() + " vinculada a " + (ptObj ? ptObj.name : "") + "!");
+      } else if (f.id === "cs-bio-note-form") {
+        var bId = f.getAttribute("data-id");
+        c.biomarkerNotes = c.biomarkerNotes || {};
+        c.biomarkerNotes[bId] = f.note.value.trim();
+        window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain();
+        _ctx.showToast("Nota clínica publicada em Meus Exames do paciente!");
+      } else if (f.id === "cs-mrpa-add-form") {
+        c.mrpa7d.push({ day: f.day.value.trim(), amSys: Number(f.amSys.value) || 122, amDia: Number(f.amDia.value) || 78, pmSys: Math.max(90, (Number(f.amSys.value) || 122) - 2), pmDia: Math.max(55, (Number(f.amDia.value) || 78) - 1) });
+        if (c.mrpa7d.length > 7) c.mrpa7d = c.mrpa7d.slice(-7);
+        window.EncorpeiData.save(); _ctx.renderMain(); _ctx.showToast("MRPA adicionada à curva 7d!");
+      } else if (f.id === "cs-cgm-form") {
+        var ti = Number(f.tight.value) || 68, tgVal = Number(f.target.value) || 22, hi = Number(f.high.value) || 8;
+        c.cgmTir.tight = ti; c.cgmTir.target = tgVal; c.cgmTir.high = hi; c.cgmTir.low = Math.max(0, 100 - ti - tgVal - hi);
+        window.EncorpeiData.save(); _ctx.renderMain(); _ctx.showToast("CGM Tempo no Alvo atualizado!");
+      } else if (f.id === "cs-thyroid-form") {
+        c.thyroidNodules = c.thyroidNodules || [];
+        c.thyroidNodules.unshift({ date: nowTime().slice(0, 5), location: f.location.value.trim(), size: f.size.value.trim(), tirads: f.tirads.value, note: f.note.value.trim() || "Acompanhamento" });
+        window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain(); _ctx.showToast("Achado de tireoide salvo!");
+      } else if (f.id === "cs-anamnese-form") {
+        c.anamnese = { allergies: f.allergies.value.trim(), intolerances: f.intolerances.value.trim(), aversions: f.aversions.value.trim(), hungerPeak: f.hungerPeak.value.trim(), goalNote: c.anamnese.goalNote };
+        window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain(); _ctx.showToast("Anamnese alimentar atualizada!");
+      } else if (f.id === "cs-crn-supp-form") {
+        s.patient.medsAndSupps.push({ id: "crn-" + Date.now(), name: f.name.value.trim(), kind: "suplemento", schedule: f.schedule.value.trim(), taken: false, adherence30d: 100, stockLeft: 30, unit: "doses" });
+        window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain(); _ctx.showToast("Suplemento publicado no App do Paciente!");
+      } else if (f.id === "cs-personal-ck-form") {
+        c.weeklyCheckins.unshift({ wk: f.wk.value.trim(), rpe: Number(f.rpe.value) || 8, fatigue: f.fatigue.value, adherence: f.adherence.value.trim(), note: f.note.value.trim() || "Sem intercorrências" });
+        window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain(); _ctx.showToast("Check-in semanal salvo!");
+      } else if (f.id === "cs-formula-form") {
+        c.supplementsSchedule.push({ id: "cs-" + Date.now(), slot: f.slot.value, name: f.name.value.trim(), purpose: f.purpose.value.trim(), active: true });
+        window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain(); _ctx.showToast("Ativo adicionado à fórmula!");
+      } else if (f.id === "cs-ortofisio-form") {
+        c.ortoFisioThread = c.ortoFisioThread || [];
+        c.ortoFisioThread.unshift({ author: "Dr. Gustavo (Orto)", text: f.msg.value.trim() });
+        window.EncorpeiData.save(); _ctx.renderMain(); _ctx.showToast("Mensagem enviada ao fisioterapeuta!");
+      } else if (f.id === "cs-imaging-form") {
+        c.imagingGallery.unshift({ id: "img-" + Date.now(), date: nowTime().slice(0, 5), title: f.title.value.trim(), lab: f.lab.value.trim(), status: "Link anexado", url: f.url.value.trim() });
+        window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain(); _ctx.showToast("Exame de imagem anexado!");
+      } else if (f.id === "cs-ergo-form") {
+        c.ergospirometry = { date: nowTime().slice(0, 5), vo2Max: Number(f.vo2Max.value) || 55, vt1Hr: Number(f.vt1Hr.value) || 148, vt2Hr: Number(f.vt2Hr.value) || 170, maxHr: Number(f.maxHr.value) || 188, vt1Pace: f.vt1Pace.value.trim(), vt2Pace: f.vt2Pace.value.trim(), vo2Watts: c.ergospirometry.vo2Watts || 360 };
+        window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain(); _ctx.showToast("Ergoespirometria e 5 zonas atualizadas!");
+      } else if (f.id === "cs-race-form") {
+        c.targetRaces.push({ id: "rc-" + Date.now(), name: f.name.value.trim(), date: f.date.value.trim(), daysLeft: Number(f.daysLeft.value) || 90, taperStartDays: 14, goal: f.goal.value.trim() });
+        window.EncorpeiData.save(); _ctx.closeModal(); _ctx.renderMain(); _ctx.showToast("Prova-alvo adicionada ao calendário!");
+      } else if (f.id === "cs-psych-vault-form") {
+        c.psychVault.privateNote = f.note.value.trim(); c.psychVault.csaiCog = Number(f.cog.value) || 12; c.psychVault.csaiSom = Number(f.som.value) || 10; c.psychVault.csaiConf = Number(f.conf.value) || 32; c.psychVault.lastSession = nowTime();
+        window.EncorpeiData.save(); _ctx.renderMain(); _ctx.showToast("Nota sigilosa CFP salva!");
+      } else if (f.id === "cs-psychiatry-vault-form") {
+        c.psychiatryVault.privateNote = f.note.value.trim(); c.psychiatryVault.psqi = Number(f.psqi.value) || 4; c.psychiatryVault.burnoutScore = Number(f.burnout.value) || 18; c.psychiatryVault.lastSession = nowTime();
+        window.EncorpeiData.save(); _ctx.renderMain(); _ctx.showToast("Nota sigilosa CFM salva!");
       }
     });
   }
