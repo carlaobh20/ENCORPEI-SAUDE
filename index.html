@@ -4,16 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="/">
-  <title>Encorpei Saúde · Seja o CEO da sua própria saúde</title>
-  <meta name="theme-color" content="#0B121B">
-  <link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
-  <link rel="apple-touch-icon" href="assets/brand/coroa-vital-360-512.png">
+  <title>Encorpei Care · Seja o CEO da sua própria saúde</title>
+  <meta name="theme-color" content="#0A0B0F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Encorpei Care">
+  <link rel="manifest" href="/manifest.webmanifest?v=31.0">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/encorpei-care/favicon-escuro.svg?v=31.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/encorpei-care/pwa-icon-192.png?v=31.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/encorpei-care/apple-touch-icon-180.png?v=31.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=30.0">
-  <link rel="stylesheet" href="portal.css?v=30.0">
-  <link rel="stylesheet" href="clinical-suite.css?v=30.0">
+  <link rel="stylesheet" href="styles.css?v=31.0">
+  <link rel="stylesheet" href="portal.css?v=31.0">
+  <link rel="stylesheet" href="clinical-suite.css?v=31.0">
 </head>
 <body>
   <div class="portal-root" id="portal-root" style="display:none;"></div>
@@ -21,10 +27,13 @@
   <header class="topbar" id="topbar" style="display:none;">
     <div class="topbar-inner">
       <button type="button" class="brand-group brand-btn" data-action="go-landing" title="Voltar à página inicial">
-        <span class="brand-mark brand-mark-cv" id="brand-mark-slot" aria-hidden="true">
-          <img src="assets/logos/logo-09.jpg" alt="" />
+        <span class="brand-mark is-ec-care" id="brand-mark-slot" aria-hidden="true">
+          <span class="ec-logo-swap">
+            <img class="ec-img-dark" src="assets/brand/encorpei-care/logo-horizontal-escuro.png" alt="Encorpei Care" style="height:25px;width:auto;" />
+            <img class="ec-img-light" src="assets/brand/encorpei-care/logo-horizontal-claro.png" alt="Encorpei Care" style="height:25px;width:auto;" />
+          </span>
         </span>
-        <span class="brand-name" id="brand-name">Encorpei <span class="saude-grad">Saúde</span></span>
+        <span class="brand-name" id="brand-name" style="display:none;">Encorpei Care</span>
       </button>
 
       <div class="platform-identity" id="platform-identity"></div>
@@ -47,13 +56,13 @@
   <div class="toast-root" id="toast-root" aria-live="polite"></div>
   <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true"></div>
 
-  <script src="data.js?v=30.0"></script>
-  <script src="charts.js?v=30.0"></script>
-  <script src="clinical-suite.js?v=30.0"></script>
-  <script src="lifestyle-engine.js?v=30.0"></script>
-  <script src="wearable-h59.js?v=30.0"></script>
-  <script src="supabase-client.js?v=30.0"></script>
-  <script src="portal.js?v=30.0"></script>
-  <script src="app.js?v=30.0"></script>
+  <script src="data.js?v=31.0"></script>
+  <script src="charts.js?v=31.0"></script>
+  <script src="clinical-suite.js?v=31.0"></script>
+  <script src="lifestyle-engine.js?v=31.0"></script>
+  <script src="wearable-h59.js?v=31.0"></script>
+  <script src="supabase-client.js?v=31.0"></script>
+  <script src="portal.js?v=31.0"></script>
+  <script src="app.js?v=31.0"></script>
 </body>
 </html>

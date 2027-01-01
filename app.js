@@ -247,10 +247,25 @@
     if (ivEl && ivEl.value.trim()) s.clinic.inviteCode = ivEl.value.trim().toUpperCase();
   }
 
+  function renderEcCareIconHtml(size) {
+    var s = size || 26;
+    return (
+      '<span class="ec-icon-swap" style="width:' + s + 'px;height:' + s + 'px;" aria-hidden="true">' +
+        '<img class="ec-img-dark" src="assets/brand/encorpei-care/icone-escuro-512.png" alt="" />' +
+        '<img class="ec-img-light" src="assets/brand/encorpei-care/icone-claro-512.png" alt="" />' +
+      '</span>'
+    );
+  }
+
   function renderBrandMarkHtml(brand, size) {
     var s = size || 28;
     if (!brand || !brand.isWhiteLabel) {
-      return '<img src="assets/logos/logo-09.jpg" alt="Encorpei Saúde" />';
+      return (
+        '<span class="ec-logo-swap">' +
+          '<img class="ec-img-dark" src="assets/brand/encorpei-care/logo-horizontal-escuro.png" alt="Encorpei Care" style="height:' + Math.min(26, s) + 'px;width:auto;" />' +
+          '<img class="ec-img-light" src="assets/brand/encorpei-care/logo-horizontal-claro.png" alt="Encorpei Care" style="height:' + Math.min(26, s) + 'px;width:auto;" />' +
+        '</span>'
+      );
     }
     if (brand.logoDataUrl) {
       return '<img src="' + esc(brand.logoDataUrl) + '" alt="' + esc(brand.name) + '" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />';
@@ -266,7 +281,7 @@
       ? (brand.logoDataUrl
           ? '<span class="wl-logo-medallion" style="width:26px;height:26px;border-color:' + esc(brand.accent) + ';"><img src="' + esc(brand.logoDataUrl) + '" alt="" /></span>'
           : '<span class="wl-mono-medallion" style="width:26px;height:26px;background:' + esc(brand.accent) + ';font-size:10px;">' + esc(brand.initials) + '</span>')
-      : '<span class="wl-logo-medallion" style="width:26px;height:26px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>';
+      : renderEcCareIconHtml(26);
     var subParts = [];
     if (brand.isWhiteLabel && brand.showPoweredBy) subParts.push("Tecnologia Encorpei Saúde");
     if (exp.origin === "b2b") subParts.push(exp.hasWearable ? "Pulseira H59 habilitada" : "100% no celular (sem pulseira)");
@@ -310,16 +325,22 @@
     var markSlot = document.getElementById("brand-mark-slot");
     if (markSlot) {
       markSlot.classList.toggle("is-wl", brand.isWhiteLabel);
-      markSlot.innerHTML = renderBrandMarkHtml(brand, 28);
+      markSlot.classList.toggle("is-ec-care", !brand.isWhiteLabel);
+      markSlot.innerHTML = renderBrandMarkHtml(brand, 25);
     }
     var brandEl = document.getElementById("brand-name");
     if (brandEl) {
-      if (!brand.isWhiteLabel) brandEl.innerHTML = 'Encorpei <span class="saude-grad">Saúde</span>';
-      else brandEl.textContent = brand.name;
+      if (!brand.isWhiteLabel) {
+        brandEl.style.display = "none";
+        brandEl.textContent = "Encorpei Care";
+      } else {
+        brandEl.style.display = "";
+        brandEl.textContent = brand.name;
+      }
     }
     document.title = brand.isWhiteLabel
       ? brand.name + " · Saúde 360º"
-      : "Encorpei Saúde · Seja o CEO da sua própria saúde";
+      : "Encorpei Care · Seja o CEO da sua própria saúde";
   }
 
   function syncPortfolioLivePatient() {
@@ -2733,12 +2754,12 @@
       ? (brand.logoDataUrl
           ? '<span class="wl-logo-medallion" style="width:42px;height:42px;border-color:' + esc(brand.accent) + ';"><img src="' + esc(brand.logoDataUrl) + '" alt="" /></span>'
           : '<span class="wl-mono-medallion" style="width:42px;height:42px;background:' + esc(brand.accent) + ';font-size:15px;">' + esc(brand.initials) + '</span>')
-      : '<span class="wl-logo-medallion" style="width:42px;height:42px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>';
+      : renderEcCareIconHtml(42);
     var miniSmallMark = brand.isWhiteLabel
       ? (brand.logoDataUrl
           ? '<span class="wl-logo-medallion" style="width:24px;height:24px;border-color:' + esc(brand.accent) + ';"><img src="' + esc(brand.logoDataUrl) + '" alt="" /></span>'
           : '<span class="wl-mono-medallion" style="width:24px;height:24px;background:' + esc(brand.accent) + ';font-size:10px;">' + esc(brand.initials) + '</span>')
-      : '<span class="wl-logo-medallion" style="width:24px;height:24px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>';
+      : renderEcCareIconHtml(24);
 
     return (
       renderModulePhotoHero({
@@ -3057,7 +3078,7 @@
       ? (activeBrandTop.logoDataUrl
           ? '<span class="wl-logo-medallion" style="width:20px;height:20px;border-color:' + esc(activeBrandTop.accent) + ';"><img src="' + esc(activeBrandTop.logoDataUrl) + '" alt="" /></span>'
           : '<span class="wl-mono-medallion" style="width:20px;height:20px;background:' + esc(activeBrandTop.accent) + ';font-size:8.5px;">' + esc(activeBrandTop.initials) + '</span>')
-      : '<span class="wl-logo-medallion" style="width:20px;height:20px;"><img src="assets/logos/logo-09.jpg" alt="" /></span>';
+      : renderEcCareIconHtml(20);
     if (route === "patient") {
       var expRoute = getPatientExp();
       if (expRoute.allowedPages.indexOf(s.ui.patientPage) === -1) s.ui.patientPage = "hoje";

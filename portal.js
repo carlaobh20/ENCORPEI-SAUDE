@@ -466,17 +466,29 @@
   }
 
   function brandWordmarkHtml(name) {
-    if (!name || name === "Encorpei Saúde") {
-      return 'Encorpei <span class="saude-grad">Saúde</span>';
+    if (!name || name === "Encorpei Saúde" || name === "Encorpei Care") {
+      return 'Encorpei <span class="saude-grad">Care</span>';
     }
     return esc(name);
+  }
+
+  function brandHorizontalLogoHtml(heightPx, alt) {
+    var h = heightPx || 30;
+    var label = alt || "Encorpei Care";
+    return (
+      '<span class="ec-logo-swap">' +
+        '<img class="ec-img-dark" src="assets/brand/encorpei-care/logo-horizontal-escuro.png" alt="' + esc(label) + '" style="height:' + h + 'px;width:auto;" />' +
+        '<img class="ec-img-light" src="assets/brand/encorpei-care/logo-horizontal-claro.png" alt="' + esc(label) + '" style="height:' + h + 'px;width:auto;" />' +
+      '</span>'
+    );
   }
 
   function brandMarkSvg(size) {
     var s = size || 34;
     return (
-      '<span class="cv-medallion" style="width:' + s + 'px;height:' + s + 'px;" aria-hidden="true">' +
-        '<img src="assets/logos/logo-09.jpg" alt="" />' +
+      '<span class="ec-icon-swap" style="width:' + s + 'px;height:' + s + 'px;" aria-hidden="true">' +
+        '<img class="ec-img-dark" src="assets/brand/encorpei-care/icone-escuro-512.png" alt="" />' +
+        '<img class="ec-img-light" src="assets/brand/encorpei-care/icone-claro-512.png" alt="" />' +
       '</span>'
     );
   }
@@ -936,8 +948,7 @@
                   '</div>' +
                   '<div class="real-app-topbar">' +
                     '<div class="real-app-brand">' +
-                      brandMarkSvg(20) +
-                      '<span>' + topBrandHtml + '</span>' +
+                      (opts.brandHtml ? (brandMarkSvg(20) + '<span>' + topBrandHtml + '</span>') : brandHorizontalLogoHtml(18, "Encorpei Care")) +
                     '</div>' +
                     '<div class="real-app-topbar-right">' +
                       '<span class="real-app-page-lbl">' + esc(headerLabel) + '</span>' +
@@ -1490,7 +1501,7 @@
     var closingHtml =
       '<section class="closing-full-band">' +
         '<div class="closing-full-inner reveal-on-scroll">' +
-          '<span class="cv-auto-wrap"><img class="cv-blend" src="assets/logos/logo-09.jpg" alt="Coroa Vital 360°" width="74" height="74" style="width:74px;height:74px;"></span>' +
+          brandMarkSvg(68) +
           '<h2 class="closing-full-h2">Comece em ' + esc(pack.label) + '.</h2>' +
           '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">' +
             '<button type="button" class="btn btn-primary btn-lg" data-action="launch-specialty-pro" data-spec="' + specKey + '">Abrir Painel ' + esc(pack.proTitle) + '</button>' +
@@ -1516,7 +1527,7 @@
 
     var footerHtml =
       '<footer class="landing-footer">' +
-        '<div style="display:flex;align-items:center;gap:10px;">' + brandMarkSvg(26) + '<span><strong>Encorpei ' + esc(pack.label) + '</strong> · Base única White-Label · LGPD Art. 11</span></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' + brandMarkSvg(26) + '<span><strong>Encorpei ' + esc(pack.label) + '</strong> · Uma empresa do Grupo Encorpei · Base única White-Label · LGPD Art. 11</span></div>' +
         '<button type="button" class="footer-link-btn" data-action="copy-vertical-link" data-slug="' + esc(pack.slug) + '">Copiar link /' + esc(pack.slug) + '</button>' +
       '</footer>';
 
@@ -1542,8 +1553,7 @@
       '<header class="landing-nav spec-nav" id="landing-nav">' +
         '<div class="landing-nav-inner">' +
           '<button type="button" class="landing-brand" data-action="go-landing">' +
-            brandMarkSvg(34) +
-            '<span class="landing-brand-title">' + brandWordmarkHtml(s.clinic.name) + '</span>' +
+            brandHorizontalLogoHtml(30, "Encorpei Care") +
           '</button>' +
           '<nav class="landing-links" aria-label="Navegação da página">' +
             '<a class="landing-link" href="#vida">Vida ativa</a>' +
@@ -1949,7 +1959,7 @@
     var closingHtml =
       '<section class="closing-full-band">' +
         '<div class="closing-full-inner reveal-on-scroll">' +
-          '<span class="cv-auto-wrap"><img class="cv-blend" src="assets/logos/logo-09.jpg" alt="Coroa Vital 360°" width="76" height="76" style="width:76px;height:76px;"></span>' +
+          brandMarkSvg(68) +
           '<h2 class="closing-full-h2">Comece hoje.</h2>' +
           '<div class="segmented" role="group" aria-label="Escolher tipo de acesso">' +
             '<button type="button" class="segmented-btn ' + (closingRole === "patient" ? "is-active" : "") + '" data-action="set-landing-closing-role" data-value="patient">Para você</button>' +
@@ -1961,7 +1971,7 @@
 
     var footerHtml =
       '<footer class="landing-footer">' +
-        '<div style="display:flex;align-items:center;gap:10px;">' + brandMarkSvg(26) + '<span><strong>' + brandWordmarkHtml(s.clinic.name) + '</strong> · LGPD Art. 11 · CFM 2.454/26</span></div>' +
+        '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' + brandHorizontalLogoHtml(22, "Encorpei Care") + '<span>Uma empresa do Grupo Encorpei · LGPD Art. 11 · CFM 2.454/26</span></div>' +
         '<button type="button" class="footer-link-btn" data-action="go-plan">Ver Mapa Executivo e Simulador MRR</button>' +
       '</footer>';
 
@@ -1999,7 +2009,13 @@
 
     var loginBrandLogoHtml = brand.isWhiteLabel
       ? brandMarkForBrand(brand, 68)
-      : '<span class="cv-auto-wrap"><img class="cv-blend" src="assets/logos/logo-09.jpg" alt="Coroa Vital 360°" width="70" height="70" style="width:70px;height:70px;"></span>';
+      : brandMarkSvg(64);
+    var loginVisualBrandHtml = brand.isWhiteLabel
+      ? (brandMarkForBrand(brand, 26) + '<span>' + brandWordmarkHtml(brand.name) + '</span>')
+      : brandHorizontalLogoHtml(24, "Encorpei Care");
+    var loginHeadingHtml = brand.isWhiteLabel
+      ? '<h1 class="login-heading" style="text-align:center;">' + brandWordmarkHtml(brand.name) + '</h1>'
+      : '<h1 class="login-heading" style="text-align:center;line-height:0;" aria-label="Encorpei Care">' + brandHorizontalLogoHtml(32, "Encorpei Care") + '</h1><span class="ec-group-note">Uma empresa do Grupo Encorpei</span>';
 
     var loginWlSwitchHtml =
       '<div class="login-wl-bar" role="group" aria-label="Alternar modo de marca">' +
@@ -2044,7 +2060,7 @@
         '<aside class="login-visual">' +
           '<img class="login-visual-img" src="' + themedAsset("assets/login-editorial.jpg", s.ui.theme) + '" alt="Atrium arquitetural Encorpei Saúde">' +
           '<div class="login-visual-scrim" aria-hidden="true"></div>' +
-          '<div class="login-visual-top"><button type="button" class="login-back-btn" data-action="go-landing">← Voltar ao site</button><span class="login-visual-brand" style="display:inline-flex;align-items:center;gap:8px;">' + brandMarkForBrand(brand, 26) + '<span>' + brandWordmarkHtml(brand.name) + '</span></span></div>' +
+          '<div class="login-visual-top"><button type="button" class="login-back-btn" data-action="go-landing">← Voltar ao site</button><span class="login-visual-brand" style="display:inline-flex;align-items:center;gap:8px;">' + loginVisualBrandHtml + '</span></div>' +
           '<div class="login-visual-bottom"><h2 class="login-visual-title">' + esc(visualTitle) + '</h2><p class="login-visual-sub">' + esc(visualSub) + '</p>' + visualMetaHtml + '</div>' +
         '</aside>' +
         '<main class="login-panel">' +
@@ -2052,7 +2068,7 @@
           '<div class="login-vault">' +
             '<div class="login-brand-stack">' +
               loginBrandLogoHtml +
-              '<h1 class="login-heading" style="text-align:center;">' + brandWordmarkHtml(brand.name) + '</h1>' +
+              loginHeadingHtml +
               (brand.isWhiteLabel ? '<p class="wl-login-tagline">' + esc(brand.tagline) + '</p>' : '') +
               '<p class="login-sub" style="text-align:center;">Acesso de teste (Paciente e Profissional): <strong>teste@teste.com.br</strong> · Senha: <strong>123456</strong></p>' +
             '</div>' +
@@ -2070,7 +2086,7 @@
 
   function renderPlanStandalone(state, innerPlanHtml) {
     return (
-      '<header class="plan-standalone-bar"><div class="plan-standalone-inner"><div style="display:flex;align-items:center;gap:12px;"><button type="button" class="btn btn-subtle btn-sm" data-action="go-landing">← Voltar ao site</button>' + brandMarkSvg(26) + '<strong style="font-family:var(--font-display);font-size:0.95rem;">' + brandWordmarkHtml(state.clinic.name) + ' · Plano Executivo</strong></div><div style="display:flex;align-items:center;gap:10px;">' + themeSwitchHtml(state.ui.theme) + '<button type="button" class="btn btn-primary btn-sm" data-action="go-login">Entrar na plataforma</button></div></div></header>' +
+      '<header class="plan-standalone-bar"><div class="plan-standalone-inner"><div style="display:flex;align-items:center;gap:12px;"><button type="button" class="btn btn-subtle btn-sm" data-action="go-landing">← Voltar ao site</button>' + brandHorizontalLogoHtml(24, "Encorpei Care") + '<strong style="font-family:var(--font-display);font-size:0.95rem;">· Plano Executivo</strong></div><div style="display:flex;align-items:center;gap:10px;">' + themeSwitchHtml(state.ui.theme) + '<button type="button" class="btn btn-primary btn-sm" data-action="go-login">Entrar na plataforma</button></div></div></header>' +
       '<main class="plan-standalone-body">' + innerPlanHtml + '</main>'
     );
   }

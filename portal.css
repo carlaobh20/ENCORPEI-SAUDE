@@ -4636,3 +4636,20 @@
     font-size: 0.84rem;
   }
 }
+
+/* ==================== V31.0: ENCORPEI CARE LOGO SIZING ==================== */
+.landing-brand .ec-logo-swap img {
+  height: 30px;
+  width: auto;
+}
+
+.real-app-brand .ec-logo-swap img {
+  height: 18px;
+  width: auto;
+}
+
+@media (max-width: 860px) {
+  .landing-brand .ec-logo-swap img {
+    height: 24px;
+  }
+}
